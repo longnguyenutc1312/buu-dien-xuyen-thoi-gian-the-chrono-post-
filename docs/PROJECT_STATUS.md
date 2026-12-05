@@ -53,19 +53,19 @@
 ## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`
 
 ### Code chạy Web Game
-- [index.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/index.html): Giao diện chính, 10 `<symbol>` SVG X-ray, tem thư/dấu mộc SVG, màn hình mở đầu 3 bước (Ảnh bìa → Hoàn cảnh → Hướng dẫn), Sổ cái tổng kết, Bảng Điều Tra, nút bật/tắt Debug `F2`.
-- [styles.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/styles.css): Layout 3 cột, bảng màu 1998, hộc tủ gỗ, sổ tay kẻ dòng, tooltip công cụ, modal vintage, responsive breakpoints (`1120px`, `960px`, `720px`).
+- [index.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/index.html): Giao diện chính, 10 `<symbol>` SVG X-ray, tem thư/dấu mộc SVG, màn hình mở đầu 3 bước + nút đọc lại **Hướng dẫn**, modal **Bản Đồ & Bút Chì Đỏ** (`#map-modal`), Sổ cái tổng kết, Bảng Điều Tra, nút bật/tắt Debug `F2`.
+- [styles.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/styles.css): Layout 3 cột, bảng màu 1998, hộc tủ gỗ, sổ tay kẻ dòng, modal Bản đồ & nét bút chì đỏ, responsive breakpoints (`1120px`, `960px`, `720px`).
 - [css/tactile-vfx.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/css/tactile-vfx.css): Quầng sáng X-ray theo chuột/cảm ứng, `.mail-drag-ghost`, `.town-bin.drag-over`, `--steam-progress`, `stampSlam`, `deskShake`, `strikeRed`, `triad-solved`.
-- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
+- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `evaluateMapDeduction`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
 - [js/audio-synth.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/audio-synth.js): Class `PostalAudioSynth` tổng hợp Web Audio API (nhạc nền Noir, mưa + đồng hồ `1Hz`, xe cộ/còi/chim đêm, tiếng giấy 3 niên đại, hơi nước, mở phong bì, đóng dấu, kéo ngăn kéo).
-- [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư xem tự do, thời gian nhân vật (`15–18/11/1998`), hiệu ứng hạt hơi nước, kết thúc Chương 1 & chơi lại.
-- `dist/`: Bản đóng gói web sạch (19 file) sẵn sàng để upload GitHub Pages / Netlify / Itch.io.
+- [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư xem tự do, thời gian nhân vật (`15–18/11/1998`), tương tác Bản đồ Bút chì đỏ (4 bẫy), phiếu quyết toán lương động Đêm 4, hiệu ứng hạt hơi nước, kết thúc Chương 1 & chơi lại.
+- `dist/`: Bản đóng gói web sạch (20 file, gồm `Model_Props 2D/ban_do_dia_hinh_1998.jpg`) triển khai tự động lên **Cloudflare Pages** (`https://tram-1998.pages.dev`) và `gh-pages`.
 
 ### Dữ liệu, Tài liệu & Kiểm thử
 - [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json)
-- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (27 thư qua 4 ngày, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
-- [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md), [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md) & [docs/Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md)
-- [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 3–4, Pinboard, và 4 kết cục.
+- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (39 thư qua 4 ngày gồm các nhánh, bản đồ 7 hotspot + 4 bẫy Spatial Deception, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
+- [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md), [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md), [docs/Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md) & [Cot_truyen_C1.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Cot_truyen_C1.html)
+- [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 2–4, Hồ sơ 4 mảnh, Pinboard, 4 bẫy Bản đồ và 4 kết cục.
 
 ---
 
