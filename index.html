@@ -84,8 +84,9 @@
     <div class="hud-title">BƯU ĐIỆN XUYÊN THỜI GIAN</div>
     <div class="hud-stats">
       <div class="stat">Ca đêm · Thời gian: <strong id="hud-char-date">15/11/1998 (Ca 1)</strong></div>
-      <div class="stat">Ngân quỹ: <strong id="hud-money">35.000đ</strong></div>
-      <div class="stat">Than sưởi: <strong id="hud-heat">-25.000đ/ngày</strong></div>
+      <div class="stat">Ngân quỹ: <strong id="hud-money">0đ</strong></div>
+      <div class="stat">Quỹ bé An: <strong id="hud-family">0đ / 40.000đ</strong></div>
+      <div class="stat">Lò than: <strong id="hud-heat">Ấm (-20.000đ)</strong></div>
       <div class="stat stat-steam">
         <svg class="hud-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="currentColor" opacity="0.85"/>
@@ -174,10 +175,14 @@
       </div>
 
       <div id="desk-stage" class="desk-stage">
+        <div id="desk-frost-overlay" class="desk-frost-overlay hidden" aria-hidden="true"></div>
         <div id="steam-particles" class="steam-particles"></div>
         <div id="desk-sensory-note" class="desk-sensory-note"></div>
         <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
         <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
+          <div id="magnifier-lens" class="magnifier-lens hidden" aria-hidden="true">
+            <span class="magnifier-lens-tag">2.5×</span>
+          </div>
           <div class="mail-postage-decor" aria-hidden="true">
             <svg viewBox="0 0 110 64" width="110" height="64">
               <!-- Dấu bưu điện tròn mờ -->
@@ -222,10 +227,12 @@
             <p id="mail-body-text"></p>
           </div>
 
+          <div id="micro-clues-box" class="micro-clues-box hidden"></div>
+
           <div class="mail-actions">
             <button id="btn-flip-postcard" class="btn hidden">Lật mặt sau (Miễn phí)</button>
             <button id="btn-inspect-lamp" class="btn">Soi Đèn Bàn</button>
-            <button id="btn-inspect-mag" class="btn">Soi Kính Lúp</button>
+            <button id="btn-inspect-mag" class="btn">Kính Lúp: Tắt</button>
             <button id="btn-steam-hold" class="btn btn-warn">Giữ để Hơ Nước</button>
           </div>
 
@@ -261,9 +268,15 @@
   <!-- Modal Tổng kết cuối ngày -->
   <div id="ledger-modal" class="modal hidden">
     <div class="modal-card">
-      <h2>Tổng Kết Ca Trực — Ngày <span id="ledger-day">1</span></h2>
+      <h2>Sổ Chi Tiêu Ca Đêm — Ngày <span id="ledger-day">1</span></h2>
+      <div id="ledger-coal-choice-box" class="ledger-coal-choice">
+        <label class="coal-toggle-label">
+          <input type="checkbox" id="chk-coal-tonight" checked />
+          <span><strong>Đốt lò than giữ ấm ca này (-20.000đ)</strong> — Bỏ chọn để tắt lò than (0đ), tiết kiệm tiền gửi về quê nhưng ca sau tay run &amp; phòng lạnh cóng.</span>
+        </label>
+      </div>
       <div id="ledger-lines" class="ledger-lines"></div>
-      <div class="ledger-total">Ngân quỹ còn lại: <strong id="ledger-balance">0đ</strong></div>
+      <div class="ledger-total">Ngân quỹ hiện tại: <strong id="ledger-balance">0đ</strong> · Quỹ bé An: <strong id="ledger-family">0đ / 40.000đ</strong></div>
       <div id="chapter-ending-box" class="ending-box hidden"></div>
       <div class="modal-actions">
         <button id="btn-ledger-pinboard" class="btn">Mở Bảng Điều Tra (Pinboard)</button>

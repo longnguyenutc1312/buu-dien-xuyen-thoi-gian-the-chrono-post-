@@ -10,8 +10,9 @@ const data = JSON.parse(
 // 1. Day 1 & Day 2 sack counts
 const d1 = ChronoEngine.buildDaySack(data, 1, { dam_warned: false, foreman_exposed: false, clinic_rescued: false });
 const d2 = ChronoEngine.buildDaySack(data, 2, { dam_warned: false, foreman_exposed: false, clinic_rescued: false });
-assert.strictEqual(d1.length, 7, "Day 1 should have 7 letters (4 open, 3 sealed)");
+assert.strictEqual(d1.length, 8, "Day 1 should have 8 letters (5 open incl. family letter, 3 sealed)");
 assert.strictEqual(d2.length, 9, "Day 2 should have 9 letters (6 open, 3 sealed)");
+assert(d1.some((l) => l.id === "d1_family_letter_1"), "Day 1 must include family letter 1");
 assert(!d2.some((l) => l.id === "d3_env_future_harbor_tragedy"), "Harbor 2004 tragedy letter must not appear on Day 2");
 
 // 2. Day 3 branching: no intervention
@@ -39,7 +40,12 @@ assert.strictEqual(
 assert(d3BothIds.includes("d3_env_butterfly_harbor_cut"), "Butterfly guilt triggers in Xom Cang");
 assert(d3BothIds.includes("d3_env_foreman_arrested"), "Foreman arrested if exposed");
 assert(d3BothIds.includes("d3_env_past_secret_warehouse"), "Secret warehouse doc appears");
+assert(d3BothIds.includes("d3_family_letter_2"), "Day 3 must include family letter 2");
 assert(d3BothIds.includes("d3_env_seized_funds_order"), "Secret seized funds order appears");
+assert(
+  d3BothIds.indexOf("d3_family_letter_2") < d3BothIds.indexOf("d3_env_seized_funds_order"),
+  "Family letter 2 must appear before the hidden 3rd reroute decision"
+);
 
 // 4. Day 4 branching: all 4 endings (4-piece dossier each)
 const d4A = ChronoEngine.buildDaySack(data, 4, { dam_warned: false, foreman_exposed: false, clinic_rescued: false }).map((l) => l.id);
@@ -101,5 +107,25 @@ assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "circle", ["kho_ba
 assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "circle", ["nga_ba_tinh_ly"]).deduction.id, "trap_3_escape_highway");
 assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["nga_ba_tinh_ly", "xom_cang"]).deduction.id, "trap_4_high_road_meds");
 assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["khu_mo_cu", "xom_cang"]).matched, false);
+
+// 9. Shift Ledger & Family Economy (4 nights * 35k = 140k)
+const warmShift = ChronoEngine.calculateShiftLedger({ shiftPay: 35, coalLitTonight: true, coalCost: 20, reroutePenalty: 0 });
+assert.strictEqual(warmShift.net, 15);
+const coldShift = ChronoEngine.calculateShiftLedger({ shiftPay: 35, coalLitTonight: false, coalCost: 20, reroutePenalty: 15 });
+assert.strictEqual(coldShift.net, 20);
+assert.strictEqual(coldShift.coalSpent, 0);
+
+// 3 reroutes (-45k) + 2 warm nights (-40k) + 2 cold nights (0k) = 140 - 45 - 40 = 55k -> >= 40k for Be An
+const trueEndBalance = 140 - 45 - 40;
+assert(trueEndBalance >= 40, "Turning off coal 2 nights allows full 40k family fund even with 3 reroutes");
+assert.strictEqual(ChronoEngine.resolveFamilyOutcome(40, 40).metGoal, true);
+assert.strictEqual(ChronoEngine.resolveFamilyOutcome(15, 40).metGoal, false);
+
+// 10. Micro-clues on Chapter 1 letters
+const getLetter = (id) => data.letters.find((l) => l.id === id);
+assert(getLetter("d1_post_foreman_greeting").microClues.some((m) => m.revealedText.includes("08:15")));
+assert(getLetter("d2_post_foreman_moving_slip").microClues.some((m) => m.revealedText.includes("Ngã Ba Tỉnh Lỵ")));
+assert(getLetter("d2_doc_trong_sick_leave").microClues.some((m) => m.revealedText.includes("14/11/1998")));
+assert(getLetter("d1_env_past_cement_1992").microClues.some((m) => m.revealedText.includes("sổ cái")));
 
 console.log("ALL CHAPTER 1 ENGINE TESTS PASSED!");

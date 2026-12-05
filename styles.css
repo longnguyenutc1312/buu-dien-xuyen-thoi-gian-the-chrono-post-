@@ -1778,3 +1778,149 @@ body::after {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* === Nâng cấp Kính Lúp Vi Chi Tiết & Hiệu Ứng Lạnh Cóng === */
+.btn.is-active {
+  background: #d97706;
+  color: #fff;
+  border-color: #b45309;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+}
+
+.desk-frost-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse at center, transparent 48%, rgba(186, 230, 253, 0.22) 82%, rgba(125, 211, 252, 0.42) 100%);
+  backdrop-filter: blur(0.6px);
+}
+
+.desk-frost-overlay.hidden {
+  display: none;
+}
+
+.mail-card.magnifier-active {
+  cursor: none;
+}
+
+.magnifier-lens {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid #92400e;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    inset 0 0 14px rgba(254, 243, 199, 0.55);
+  background: radial-gradient(circle, rgba(255, 251, 235, 0.28) 0%, rgba(254, 240, 138, 0.1) 70%, rgba(146, 64, 14, 0.16) 100%);
+  backdrop-filter: contrast(1.15) brightness(1.06);
+  transform: translate(-50%, -50%) scale(1.06);
+  pointer-events: none;
+  z-index: 15;
+  left: var(--mag-x, 50%);
+  top: var(--mag-y, 50%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+}
+
+.magnifier-lens.hidden {
+  display: none;
+}
+
+.magnifier-lens-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #78350f;
+  background: rgba(255, 251, 235, 0.85);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+@keyframes cold-shiver {
+  0%, 100% { transform: translate(-50%, -50%) scale(1.06) translate(0, 0); }
+  25% { transform: translate(-50%, -50%) scale(1.06) translate(-2.5px, 1.5px); }
+  50% { transform: translate(-50%, -50%) scale(1.06) translate(2px, -2px); }
+  75% { transform: translate(-50%, -50%) scale(1.06) translate(-1.5px, -1px); }
+}
+
+.magnifier-lens.is-cold {
+  border-color: #0284c7;
+  animation: cold-shiver 0.18s infinite;
+}
+
+.micro-clues-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px dashed #a16207;
+  border-radius: 6px;
+  background: rgba(254, 243, 199, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.micro-clues-box.hidden {
+  display: none;
+}
+
+.micro-clue-spot {
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(146, 64, 14, 0.25);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.micro-clue-spot .micro-clue-blur {
+  filter: blur(2.6px);
+  user-select: none;
+  opacity: 0.65;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.micro-clue-spot.is-revealed {
+  background: #fffbeb;
+  border-color: #d97706;
+  box-shadow: 0 1px 4px rgba(180, 83, 9, 0.15);
+}
+
+.micro-clue-spot.is-revealed .micro-clue-blur {
+  filter: none;
+  opacity: 1;
+  font-weight: 600;
+  color: #7c2d12;
+}
+
+/* Sổ Chi Tiêu Ca Đêm (Lò than & Quỹ bé An) */
+.ledger-coal-choice {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(254, 243, 199, 0.65);
+  border: 1px solid #d97706;
+}
+
+.ledger-coal-choice.hidden {
+  display: none;
+}
+
+.coal-toggle-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.coal-toggle-label input[type="checkbox"] {
+  margin-top: 3px;
+  transform: scale(1.15);
+}
