@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chronopost.local/schemas/town-state.schema.json",
+  "title": "CampaignStateConfig",
+  "description": "Schema cho kinh tế sinh tồn, danh sách thị trấn, và State Flags (bao gồm hệ quả Butterfly Guilt).",
+  "type": "object",
+  "required": ["economy", "towns", "flags"],
+  "properties": {
+    "economy": {
+      "type": "object",
+      "required": [
+        "startingMoney",
+        "basePayPerItem",
+        "dailyHeatingCost",
+        "dailySteamLimit",
+        "maxPrivateDrawerItems",
+        "drawerOverflowPenalty"
+      ],
+      "properties": {
+        "startingMoney": { "type": "integer", "minimum": 0 },
+        "basePayPerItem": { "type": "integer", "minimum": 0 },
+        "dailyHeatingCost": { "type": "integer", "minimum": 0 },
+        "dailySteamLimit": { "type": "integer", "minimum": 1 },
+        "maxPrivateDrawerItems": { "type": "integer", "minimum": 1 },
+        "drawerOverflowPenalty": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "towns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "binColor"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "binColor": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "flags": {
+      "type": "object",
+      "description": "Từ điển State Flags toàn cục (khuyến nghị 2–3 flag mỗi thị trấn).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["townId", "defaultValue", "description"],
+        "properties": {
+          "townId": { "type": "string" },
+          "defaultValue": { "type": "boolean" },
+          "description": { "type": "string" },
+          "butterflySideEffect": {
+            "type": "string",
+            "description": "Hệ quả ngoài ý muốn sang thị trấn khác khi flag này chuyển thành true (Omission Bias / Butterfly Guilt)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

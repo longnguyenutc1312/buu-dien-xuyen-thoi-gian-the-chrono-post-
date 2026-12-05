@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chronopost.local/schemas/letter.schema.json",
+  "title": "MailItem",
+  "description": "Schema cho một bưu phẩm (bưu thiếp, tờ rơi, hoặc phong bì kín) trong The Chrono Post.",
+  "type": "object",
+  "required": [
+    "id",
+    "day",
+    "itemType",
+    "era",
+    "townId",
+    "exterior",
+    "body"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_\\-]+$",
+      "description": "ID duy nhất của bưu phẩm (ví dụ: d1_env_dam_warning)."
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Ngày xuất hiện dự kiến."
+    },
+    "itemType": {
+      "type": "string",
+      "enum": ["postcard", "flyer", "envelope"],
+      "description": "Loại bưu phẩm: postcard/flyer đọc trực tiếp không tốn hơi nước; envelope phải hơ ấm nước."
+    },
+    "era": {
+      "type": "string",
+      "enum": ["past", "present", "future"],
+      "description": "Mốc thời gian của bưu phẩm (ảnh hưởng chất liệu giấy & âm thanh sột soạt)."
+    },
+    "townId": {
+      "type": "string",
+      "description": "ID thị trấn đích ghi trên bưu phẩm."
+    },
+    "appearIf": {
+      "type": "object",
+      "description": "Điều kiện State Flags để bưu phẩm xuất hiện trong ca trực.",
+      "properties": {
+        "allFlagsTrue": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "allFlagsFalse": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "exterior": {
+      "type": "object",
+      "required": ["senderName", "recipientName", "addressText", "postmarkYear"],
+      "properties": {
+        "senderName": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "addressText": { "type": "string" },
+        "postmarkYear": { "type": "integer" },
+        "stampNote": {
+          "type": "string",
+          "description": "Ghi chú hiển thị khi soi bằng Kính lúp (tem hiếm, mực nhòe, dấu lạ)."
+        },
+        "xrayObject": {
+          "type": "object",
+          "description": "Vật thể bóng mờ hiện ra khi kéo qua Đèn bàn.",
+          "required": ["shapeId", "hintText"],
+          "properties": {
+            "shapeId": { "type": "string" },
+            "hintText": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "body": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Nội dung chính (mặt sau bưu thiếp hoặc thư bên trong phong bì)."
+        },
+        "hiddenClueId": {
+          "type": "string",
+          "description": "ID manh mối mở khóa trên Pinboard sau khi đọc."
+        },
+        "updatesMapNote": {
+          "type": "string",
+          "description": "Thông tin cập nhật bản đồ / đổi tên đường (cho Invisible Tutorial)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "rerouteOptions": {
+      "type": "array",
+      "description": "Danh sách nhân vật có thể dán nhãn Re-routing đè lên phong bì.",
+      "items": {
+        "type": "object",
+        "required": ["targetCharacterId", "targetLabel", "setsFlag", "salaryPenalty"],
+        "properties": {
+          "targetCharacterId": { "type": "string" },
+          "targetLabel": { "type": "string" },
+          "setsFlag": { "type": "string" },
+          "salaryPenalty": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Tiền phạt lỗi nghiệp vụ (Pricing Kindness)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

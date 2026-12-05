@@ -1,0 +1,63 @@
+# The Chrono Post (Bưu Điện Xuyên Thời Gian) — System Design Spec v1.1
+
+> Tài liệu khóa thiết kế hệ thống (Giai đoạn 1: Pre-production) tích hợp Spec v1.0, 6 cơ chế tâm lý học hành vi và lộ trình phát triển 6 giai đoạn.
+
+---
+
+## 1. Vòng lặp cốt lõi (Core Loop)
+
+Mỗi ngày trực ca gồm **3 pha**:
+
+1. **Pha 1 — Ca Trực Bàn Làm Việc (Desk Phase):**
+   - Rút bưu phẩm từ bao tải lên mặt bàn.
+   - Phân loại & kiểm tra bằng bộ công cụ:
+     - **Bưu thiếp / Tờ rơi (`postcard` / `flyer`):** Lật mặt sau đọc trực tiếp (0 tốn tài nguyên). Đóng vai trò *Invisible Tutorial* (cập nhật đổi tên đường, đổi chủ tiệm, tin đồn thị trấn).
+     - **Phong bì kín (`envelope`):**
+       1. **Đèn bàn (Lamp X-Ray):** Kéo phong bì qua vùng sáng để thấy bóng mờ vật thể bên trong (chìa khóa, nửa tấm ảnh rách, lọ thuốc...) — tạo *Information Gap / Zeigarnik Effect*.
+       2. **Kính lúp (Magnifier):** Soi tem, dấu bưu điện (năm gửi), nét chữ, vết mực mờ bên ngoài.
+       3. **Ấm nước (Kettle Steam):** Giữ chuột hơ hơi nước để bóc trộm đọc nội dung bên trong. Giới hạn **2–3 lượt/ngày** (tài nguyên khan hiếm).
+   - Xử lý bưu phẩm:
+     - Thả vào **Hộc Thị Trấn** (giao đúng địa chỉ ghi trên bì).
+     - Dán **Nhãn Chuyển Hướng (`Re-routing Label`)** chọn đích danh người nhận ở hiện tại rồi thả vào hộc -> kích hoạt `State Flag` của thị trấn.
+     - Cất vào **Ngăn Kéo Riêng (`Private Drawer`)** để giữ qua đêm (tối đa **2 phong bì**).
+
+2. **Pha 2 — Tổng Kết Ca & Kinh Tế Sinh Tồn (End-of-Day Ledger):**
+   - Tính **Lương cơ bản** theo số bưu phẩm giao đúng quy định.
+   - Trừ **Phạt Nghiệp Vụ (*Pricing Kindness*)** cho mỗi lần dán nhãn Re-routing ("giao sai địa chỉ quy định").
+   - Trừ **Phạt Thanh Tra** nếu Ngăn Kéo Riêng vượt quá 2 phong bì hoặc giữ thư quá hạn quy định.
+   - Chi tiêu bắt buộc: **Than sưởi ấm trạm** (nếu không đủ tiền trả -> giảm nhiệt độ phòng / cảnh báo đóng cửa) hoặc **Nâng cấp ấm nước / mua thêm nhãn**.
+
+3. **Pha 3 — Bảng Điều Tra (Pinboard — Rule of Three):**
+   - Ghim các manh mối đã thu thập vào hồ sơ bí mật.
+   - **Quy tắc Bộ 3 (Anti-Brute-Force):** Không báo Đúng/Sai khi ghim 1 hoặc 2 mảnh. Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật, sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`.
+   - Khi một `State Flag` thay đổi dòng thời gian, các manh mối cũ bị vô hiệu hóa sẽ tự động **gạch đỏ / cập nhật ghi chú**.
+
+---
+
+## 2. Bản đồ 6 Thủ thuật Tâm lý học -> Cơ chế Hệ thống
+
+| # | Thủ thuật Tâm lý | Tham chiếu | Cơ chế trong Game |
+| :--- | :--- | :--- | :--- |
+| 1 | **Information Gap & Zeigarnik Effect** | Zeigarnik (1927), UX Guidelines | Đèn bàn soi thấy bóng vật thể lạ khi Ấm nước đã hết hơi -> buộc phải giao thư đi và chờ hồi âm ở ngày sau. |
+| 2 | **Pricing Kindness & Moral Cognition** | Sicart (2018), MDPI `education-13-00929-v2` | Dán nhãn Re-routing cứu người bị hệ thống trừ lương ("lỗi nghiệp vụ"), cạnh tranh trực tiếp với tiền mua than sưởi ấm. |
+| 3 | **IKEA Effect & Rule of Three** | *Return of the Obra Dinn* | Pinboard chỉ xác nhận `Solved` khi đủ bộ 3 mảnh (Quá khứ + Hiện tại + Tương lai), triệt tiêu đoán mò. |
+| 4 | **Loss Aversion & Regret Anticipation** | Kahneman & Tversky (1979) | Ngăn Kéo Riêng tối đa 2 thư qua đêm + 2–3 lượt hơi nước/ngày -> ép người chơi phải từ bỏ manh mối cũ để giữ manh mối mới. |
+| 5 | **Juicy Skeuomorphism** | MIT CSAIL (`3613904.3642656`) | Âm thanh giấy sột soạt khác nhau theo niên đại (`past`/`present`/`future`), mép phong bì cong theo nhiệt độ hơi nước, screen shake 1–2px khi đóng dấu. |
+| 6 | **Omission Bias & Butterfly Guilt** | Baron & Ritov (1994) | Can thiệp cứu 1 thị trấn (ví dụ: gia cố đập Khu Mỏ) sẽ cắt ngân sách của thị trấn khác (Xóm Cảng), tạo hệ quả bi kịch chéo. |
+
+---
+
+## 3. Cấu trúc Dữ liệu (JSON Schemas)
+
+Toàn bộ nội dung kịch bản tách khỏi code UI, quản lý qua 3 schema trong `schemas/`:
+- `schemas/letter.schema.json`: Định nghĩa bưu phẩm (`postcard`, `flyer`, `envelope`), thông tin mặt ngoài, bóng X-ray, chi tiết kính lúp, nội dung ẩn, điều kiện `appearIf`, và `rerouteOptions`.
+- `schemas/pinboard.schema.json`: Định nghĩa các cụm suy luận 3 mảnh (`past`, `present`, `future`) và quy tắc `invalidatedByFlag`.
+- `schemas/town-state.schema.json`: Định nghĩa thị trấn, các `State Flags` (2–3 biến boolean/thị trấn), hệ quả *Butterfly Guilt* chéo, và tham số kinh tế ngày.
+
+---
+
+## 4. Nguyên tắc Thiết kế Kịch bản (Narrative & Puzzle Rules)
+
+1. **Reverse Plotting (Viết ngược từ Đáp án về Manh mối):** Luôn viết kết cục thảm họa ở Tương lai trước, sau đó bẻ nhỏ nguyên nhân thành các lá thư rải ngược về Hiện tại và Quá khứ để đảm bảo 100% mảnh ghép khớp nhau, không sinh manh mối thừa.
+2. **Three Clue Rule (Quy tắc 3 Manh mối):** Mỗi sự thật quan trọng (ví dụ: đổi tên đường) phải có ít nhất **3 nguồn gợi ý khác nhau** (Danh bạ, Bưu thiếp/Tờ rơi, lời kể cư dân) để tránh soft-lock nếu người chơi lỡ bỏ qua 1 lá thư.
+3. **Hoàn thành 1 Thị trấn trước khi nhân bản:** Hoàn thiện trọn vẹn chuỗi bí mật của **Khu Mỏ Cũ** trong Vertical Slice trước khi mở rộng sang 3 thị trấn còn lại.

@@ -1,0 +1,836 @@
+// The Chrono Post — Phase 3 Vertical Slice
+// State Engine + Pinboard Rule of Three + 3-Day Khu Mỏ Cũ Campaign
+
+const FALLBACK_DATA = {
+  campaign: {
+    economy: {
+      startingMoney: 30,
+      basePayPerItem: 10,
+      dailyHeatingCost: 25,
+      dailySteamLimit: 2,
+      maxPrivateDrawerItems: 2,
+      drawerOverflowPenalty: 30
+    },
+    towns: [
+      { id: "khu_mo", name: "Khu Mỏ Cũ", binColor: "#b45309" },
+      { id: "xom_cang", name: "Xóm Cảng", binColor: "#0369a1" }
+    ],
+    flags: {
+      dam_warned: { townId: "khu_mo", defaultValue: false, description: "Kỹ sư trưởng nhận được thư cảnh báo nứt đập." },
+      foreman_exposed: { townId: "khu_mo", defaultValue: false, description: "Sổ sách gian lận của cai mỏ bị phanh phui." }
+    }
+  },
+  letters: [
+    {
+      id: "d1_post_street_rename",
+      day: 1,
+      itemType: "postcard",
+      era: "present",
+      townId: "khu_mo",
+      exterior: {
+        senderName: "Bà Tư Tạp Hóa",
+        recipientName: "Chú Ba Thợ Mỏ",
+        addressText: "Số 12 Phố Đập Cũ, Khu Mỏ Cũ",
+        postmarkYear: 1998,
+        stampNote: "Tem phổ thông 1998, mực đóng dấu còn rất mới."
+      },
+      body: {
+        text: "Chú Ba nhớ ghé tiệm mới nhé, Phố Đập Cũ mới đổi tên thành Đường Bình Minh tuần trước rồi đấy!",
+        updatesMapNote: "Phố Đập Cũ (1998) -> Đường Bình Minh"
+      }
+    },
+    {
+      id: "d1_env_dam_crack",
+      day: 1,
+      itemType: "envelope",
+      era: "future",
+      townId: "khu_mo",
+      exterior: {
+        senderName: "Lưu trữ Bưu cục TW",
+        recipientName: "Kỹ sư Trần Minh",
+        addressText: "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
+        postmarkYear: 2004,
+        stampNote: "Dấu bưu điện mờ nhòe: 'KHẨN - NĂM 2004'. Giấy sờn lạnh.",
+        xrayObject: {
+          shapeId: "broken_blueprint_key",
+          hintText: "Bóng mờ của một mảnh bản vẽ kỹ thuật gấp tư và chìa khóa đồng."
+        }
+      },
+      body: {
+        text: "Báo cáo điều tra sự cố vỡ đập năm 1998: vết nứt ở cửa xả số 3 đã xuất hiện từ tháng 11/1998 nhưng bị cai mỏ giấu nhẹm.",
+        hiddenClueId: "clue_future_dam_report"
+      },
+      rerouteOptions: [
+        {
+          targetCharacterId: "eng_tran_minh_1998",
+          targetLabel: "Kỹ sư Trần Minh (Hiện tại - 1998)",
+          setsFlag: "dam_warned",
+          salaryPenalty: 15
+        }
+      ]
+    },
+    {
+      id: "d1_env_harbor_meds",
+      day: 1,
+      itemType: "envelope",
+      era: "present",
+      townId: "xom_cang",
+      exterior: {
+        senderName: "Kho Dược Tỉnh",
+        recipientName: "Y sĩ Lan",
+        addressText: "Trạm Xá Xóm Cảng",
+        postmarkYear: 1998,
+        stampNote: "Tem chữ thập đỏ, gửi bảo đảm.",
+        xrayObject: {
+          shapeId: "medicine_vial",
+          hintText: "Bóng mờ của 2 ống thủy tinh nhỏ."
+        }
+      },
+      body: {
+        text: "Lô thuốc kháng sinh tháng này bị cắt giảm một nửa nếu ngân sách tỉnh chuyển sang gia cố đập Khu Mỏ.",
+        hiddenClueId: "clue_present_harbor_budget"
+      }
+    }
+  ]
+};
+
+const state = {
+  data: null,
+  day: 1,
+  money: 30,
+  steamLeft: 2,
+  flags: {},
+  sack: [],
+  activeMail: null,
+  drawer: [],
+  mapNotes: [],
+  clues: [],
+  solvedClusters: [],
+  pinSelection: { past: null, present: null, future: null },
+  dayStats: { sortedCount: 0, reroutePenalty: 0 }
+};
+
+let steamTimer = null;
+let steamProgress = 0;
+const audioSynth = typeof PostalAudioSynth !== "undefined" ? new PostalAudioSynth() : null;
+let ambienceEnabled = false;
+
+async function init() {
+  try {
+    const res = await fetch("data/vertical_slice_khu_mo.json");
+    if (!res.ok) throw new Error("Fetch failed");
+    state.data = await res.json();
+  } catch {
+    state.data = FALLBACK_DATA;
+  }
+
+  const eco = state.data.campaign.economy;
+  state.money = eco.startingMoney;
+  state.steamLeft = eco.dailySteamLimit;
+  for (const [k, v] of Object.entries(state.data.campaign.flags)) {
+    state.flags[k] = v.defaultValue;
+  }
+
+  setupDropZones();
+  bindEvents();
+  startDay(1);
+}
+
+function formatVnd(amount) {
+  if (!amount) return "0đ";
+  const sign = amount < 0 ? "-" : "";
+  return `${sign}${Math.abs(amount)}.000đ`;
+}
+
+function getSensoryMotif(dayNum, money) {
+  const dayNotes = {
+    1: "Mưa phùn lất phất gõ mái tôn. Bếp than còn ấm, tiếng nước thượng nguồn xa xăm.",
+    2: "Mưa nặng hạt dần, gió bắc lùa qua khe cửa gỗ. Nhiệt độ ngoài trời giảm sâu.",
+    3: "Gió bão giật mạnh trên mái tôn, tiếng rì rầm từ phía đập vọng về mỗi lúc một rõ.",
+    4: "02:15 cận kề — mưa xối xả, hơi lạnh thấm qua từng kẽ ngón tay."
+  };
+  const base = dayNotes[dayNum] || dayNotes[1];
+  if (money < 0) {
+    return `${base} [Cạn tiền than: hơi thở bốc khói, ngón tay tê cóng đóng dấu lệch góc]`;
+  }
+  return base;
+}
+
+function getCharacterDateLabel(dayNum) {
+  const baseDay = 14 + dayNum; // Ngày 1 = 15/11/1998
+  return `${baseDay}/11/1998 (Ca ${dayNum})`;
+}
+
+function startDay(dayNum) {
+  state.day = dayNum;
+  state.steamLeft = state.data.campaign.economy.dailySteamLimit;
+  state.dayStats = { sortedCount: 0, reroutePenalty: 0 };
+  state.sack = ChronoEngine.buildDaySack(state.data, dayNum, state.flags);
+  state.activeMail = null;
+  resetToolOutputs();
+  renderAll();
+}
+
+function returnActiveDrawerItemIfNeeded() {
+  if (!state.activeMail) return;
+  const inTray = state.sack.some((m) => m.id === state.activeMail.id);
+  if (!inTray) {
+    state.drawer.push(state.activeMail);
+  }
+}
+
+function selectMailFromTray(index) {
+  const picked = state.sack[index];
+  if (!picked) return;
+  returnActiveDrawerItemIfNeeded();
+  state.activeMail = picked;
+  if (audioSynth) audioSynth.playPaper(picked.era);
+  resetToolOutputs();
+  renderAll();
+}
+
+function removeActiveMailFromTray() {
+  if (!state.activeMail) return;
+  const idx = state.sack.findIndex((m) => m.id === state.activeMail.id);
+  if (idx !== -1) {
+    state.sack.splice(idx, 1);
+  }
+}
+
+function resetToolOutputs() {
+  document.getElementById("lamp-output").textContent = "Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ";
+  document.getElementById("magnifier-output").textContent = "Kiểm tra tem & dấu bưu điện";
+  document.getElementById("kettle-output").textContent = "Giữ chuột để hơ mở phong bì (-1 hơi nước)";
+  document.getElementById("steam-progress").style.width = "0%";
+  document.getElementById("desk-stage").classList.remove("lamp-lit");
+  document.getElementById("zone-lamp").classList.remove("tool-active");
+  document.getElementById("xray-preview").classList.add("hidden");
+  document.getElementById("envelope-xray-layer").classList.remove("visible");
+  document.getElementById("active-mail-card").classList.remove("steam-holding");
+  document.getElementById("zone-kettle").classList.remove("tool-active");
+  document.getElementById("active-mail-card").style.setProperty("--steam-progress", "0");
+  document.getElementById("active-mail-card").style.setProperty("--curl-deg", "0deg");
+  document.getElementById("stamp-overlay").classList.add("hidden");
+}
+
+function inspectLamp() {
+  if (!state.activeMail) return;
+  const xray = state.activeMail.exterior.xrayObject;
+  const desk = document.getElementById("desk-stage");
+  const preview = document.getElementById("xray-preview");
+  const xrayLayer = document.getElementById("envelope-xray-layer");
+  const xrayUse = document.getElementById("envelope-xray-use");
+
+  if (xray) {
+    desk.classList.add("lamp-lit");
+    document.getElementById("zone-lamp").classList.add("tool-active");
+    preview.classList.remove("hidden");
+    xrayUse.setAttribute("href", `#${xray.shapeId}`);
+    xrayLayer.classList.add("visible");
+    document.getElementById("xray-svg-wrap").innerHTML = `<svg viewBox="0 0 120 80" class="xray-svg"><use href="#${xray.shapeId}"></use></svg>`;
+    document.getElementById("xray-hint-text").textContent = xray.hintText;
+    document.getElementById("lamp-output").textContent = `X-RAY: ${xray.hintText}`;
+  } else {
+    desk.classList.remove("lamp-lit");
+    document.getElementById("zone-lamp").classList.remove("tool-active");
+    preview.classList.add("hidden");
+    xrayLayer.classList.remove("visible");
+    document.getElementById("lamp-output").textContent =
+      "Không thấy vật thể lạ bên trong (hoặc là bưu thiếp).";
+  }
+  if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+}
+
+function pulseTool(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove("tool-pulse");
+  void el.offsetWidth;
+  el.classList.add("tool-pulse");
+}
+
+function inspectMagnifier() {
+  if (!state.activeMail) return;
+  pulseTool("zone-magnifier");
+  const ext = state.activeMail.exterior;
+  document.getElementById("magnifier-output").textContent =
+    `Năm ${ext.postmarkYear} — ${ext.stampNote || "Không có dấu hiệu bất thường."}`;
+  if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+}
+
+function flipPostcard() {
+  if (!state.activeMail || state.activeMail.itemType === "envelope") return;
+  if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+  openActiveMail(false);
+}
+
+function spawnSteamPuff() {
+  const container = document.getElementById("steam-particles");
+  if (!container) return;
+  const img = document.createElement("img");
+  const puffIdx = Math.floor(Math.random() * 5);
+  img.src = `Model_Props 2D/PNG/White puff/whitePuff0${puffIdx}.png`;
+  img.className = "steam-puff";
+  img.style.left = `${40 + Math.random() * 20}%`;
+  img.style.top = `${52 + Math.random() * 12}%`;
+  container.appendChild(img);
+  setTimeout(() => img.remove(), 1100);
+}
+
+function startSteamHold() {
+  if (!state.activeMail || state.activeMail.itemType !== "envelope" || state.activeMail._opened) return;
+  if (state.steamLeft <= 0) {
+    document.getElementById("kettle-output").textContent = "Hết hơi nước hôm nay! Hãy giao thư đi hoặc cất ngăn kéo.";
+    return;
+  }
+  steamProgress = 0;
+  clearInterval(steamTimer);
+  document.getElementById("zone-kettle").classList.add("tool-active");
+  document.getElementById("active-mail-card").classList.add("steam-holding");
+  steamTimer = setInterval(() => {
+    steamProgress += 8;
+    const pct = Math.min(100, steamProgress);
+    const norm = pct / 100;
+    document.getElementById("steam-progress").style.width = `${pct}%`;
+    document.getElementById("active-mail-card").style.setProperty("--steam-progress", String(norm));
+    document.getElementById("active-mail-card").style.setProperty("--curl-deg", `${norm * 14}deg`);
+    if (audioSynth) audioSynth.updateSteamHiss(norm);
+    if (pct % 24 === 0) spawnSteamPuff();
+    if (steamProgress >= 100) {
+      clearInterval(steamTimer);
+      openActiveMail(true);
+    }
+  }, 90);
+}
+
+function cancelSteamHold() {
+  clearInterval(steamTimer);
+  if (audioSynth) audioSynth.stopSteamHiss();
+  document.getElementById("zone-kettle").classList.remove("tool-active");
+  document.getElementById("active-mail-card").classList.remove("steam-holding");
+  if (steamProgress < 100) {
+    steamProgress = 0;
+    document.getElementById("steam-progress").style.width = "0%";
+    document.getElementById("active-mail-card").classList.remove("steam-holding");
+  document.getElementById("zone-kettle").classList.remove("tool-active");
+  document.getElementById("active-mail-card").style.setProperty("--steam-progress", "0");
+    document.getElementById("active-mail-card").style.setProperty("--curl-deg", "0deg");
+  }
+}
+
+function openActiveMail(consumeSteam) {
+  if (!state.activeMail || state.activeMail._opened) return;
+  if (consumeSteam) {
+    state.steamLeft -= 1;
+    if (audioSynth) audioSynth.playEnvelopeOpen();
+  }
+  state.activeMail._opened = true;
+  document.getElementById("active-mail-card").classList.remove("steam-holding");
+  document.getElementById("zone-kettle").classList.remove("tool-active");
+  document.getElementById("active-mail-card").style.setProperty("--steam-progress", "0");
+  document.getElementById("active-mail-card").style.setProperty("--curl-deg", "0deg");
+
+  const body = state.activeMail.body;
+  if (body.updatesMapNote && !state.mapNotes.includes(body.updatesMapNote)) {
+    state.mapNotes.push(body.updatesMapNote);
+  }
+  if (body.hiddenClueId && !state.clues.includes(body.hiddenClueId)) {
+    state.clues.push(body.hiddenClueId);
+  }
+  renderAll();
+}
+
+function triggerStampAndShake(labelText, isReroute) {
+  const desk = document.getElementById("desk-stage");
+  const stamp = document.getElementById("stamp-overlay");
+  stamp.textContent = labelText;
+  stamp.classList.remove("hidden", "stamp-normal", "stamp-crooked");
+  if (!isReroute) stamp.classList.add("stamp-normal");
+  if (state.money < 0) stamp.classList.add("stamp-crooked");
+  desk.classList.remove("shake", "desk-shake-active");
+  void desk.offsetWidth;
+  desk.classList.add("desk-shake-active");
+  if (audioSynth) audioSynth.playStampThud();
+}
+
+function applyReroute() {
+  if (!state.activeMail || !state.activeMail.rerouteOptions) return;
+  const idx = Number(document.getElementById("reroute-select").value);
+  const opt = state.activeMail.rerouteOptions[idx];
+  if (!opt) return;
+  state.activeMail._rerouted = opt;
+  triggerStampAndShake("CHUYỂN HƯỚNG", true);
+  renderAll();
+}
+
+function sortActiveMailToTown(townId) {
+  if (!state.activeMail) return;
+  const mail = state.activeMail;
+
+  if (mail._rerouted) {
+    state.dayStats.reroutePenalty += mail._rerouted.salaryPenalty;
+    state.flags[mail._rerouted.setsFlag] = true;
+  }
+  if (mail.townId === townId) {
+    state.dayStats.sortedCount += 1;
+  }
+
+  triggerStampAndShake(mail._rerouted ? "CHUYỂN HƯỚNG" : "ĐÃ PHÂN LOẠI", Boolean(mail._rerouted));
+  setTimeout(() => {
+    removeActiveMailFromTray();
+    state.activeMail = null;
+    resetToolOutputs();
+    renderAll();
+  }, 150);
+}
+
+function storeInDrawer() {
+  if (!state.activeMail) return;
+  if (audioSynth) audioSynth.playDrawerSlide();
+  removeActiveMailFromTray();
+  state.drawer.push(state.activeMail);
+  state.activeMail = null;
+  resetToolOutputs();
+  renderAll();
+}
+
+function pullFromDrawer(index) {
+  const picked = state.drawer.splice(index, 1)[0];
+  if (!picked) return;
+  if (audioSynth) audioSynth.playDrawerSlide();
+  returnActiveDrawerItemIfNeeded();
+  state.activeMail = picked;
+  resetToolOutputs();
+  renderAll();
+}
+
+function endDay() {
+  const eco = state.data.campaign.economy;
+  const baseEarned = state.dayStats.sortedCount * eco.basePayPerItem;
+  const overflow = Math.max(0, state.drawer.length - eco.maxPrivateDrawerItems);
+  const drawerPenalty = overflow > 0 ? eco.drawerOverflowPenalty : 0;
+  const net = baseEarned - state.dayStats.reroutePenalty - drawerPenalty - eco.dailyHeatingCost;
+
+  state.money += net;
+
+  const lines = [
+    [`Lương phân loại (${state.dayStats.sortedCount} thư × ${formatVnd(eco.basePayPerItem)})`, `+${formatVnd(baseEarned)}`],
+    ["Phạt chuyển hướng (Pricing Kindness)", `-${formatVnd(state.dayStats.reroutePenalty)}`],
+    [`Phạt quá tải Ngăn kéo (${state.drawer.length}/${eco.maxPrivateDrawerItems})`, `-${formatVnd(drawerPenalty)}`],
+    ["Tiền than sưởi ấm trạm", `-${formatVnd(eco.dailyHeatingCost)}`]
+  ];
+
+  document.getElementById("ledger-day").textContent = state.day;
+  document.getElementById("ledger-balance").textContent = formatVnd(state.money);
+  document.getElementById("ledger-lines").innerHTML = lines
+    .map(([k, v]) => `<div class="ledger-row"><span>${k}</span><strong>${v}</strong></div>`)
+    .join("");
+
+  const endingBox = document.getElementById("chapter-ending-box");
+  const nextBtn = document.getElementById("btn-next-day");
+  if (state.day >= 4) {
+    const ending = ChronoEngine.resolveChapter1Ending(state.flags, state.money);
+    endingBox.className = `ending-box tone-${ending.tone}`;
+    endingBox.innerHTML = `
+      <strong>${ending.title}</strong>
+      <p>${ending.summary}</p>
+      ${ending.financeNote ? `<div class="ending-finance">${ending.financeNote}</div>` : ""}
+    `;
+    endingBox.classList.remove("hidden");
+    nextBtn.textContent = "Chơi lại Chương 1";
+  } else {
+    endingBox.classList.add("hidden");
+    endingBox.innerHTML = "";
+    nextBtn.textContent = "Sang Ngày Tiếp Theo";
+  }
+
+  document.getElementById("ledger-modal").classList.remove("hidden");
+}
+
+function resetCampaign() {
+  const eco = state.data.campaign.economy;
+  state.money = eco.startingMoney;
+  state.steamLeft = eco.dailySteamLimit;
+  for (const [k, v] of Object.entries(state.data.campaign.flags)) {
+    state.flags[k] = v.defaultValue;
+  }
+  state.drawer = [];
+  state.mapNotes = [];
+  state.clues = [];
+  state.solvedClusters = [];
+  state.pinSelection = { past: null, present: null, future: null };
+  startDay(1);
+}
+
+function renderAll() {
+  const eco = state.data.campaign.economy;
+  document.getElementById("hud-char-date").textContent = getCharacterDateLabel(state.day);
+  document.getElementById("hud-money").textContent = formatVnd(state.money);
+  document.getElementById("hud-heat").textContent = `-${formatVnd(eco.dailyHeatingCost)}/ngày`;
+  const sensoryEl = document.getElementById("desk-sensory-note");
+  if (sensoryEl) {
+    sensoryEl.textContent = getSensoryMotif(state.day, state.money);
+    sensoryEl.classList.toggle("is-freezing", state.money < 0);
+  }
+  document.getElementById("hud-steam").textContent = `${state.steamLeft} / ${eco.dailySteamLimit}`;
+  document.getElementById("hud-drawer").textContent = `${state.drawer.length} / ${eco.maxPrivateDrawerItems}`;
+  document.getElementById("sack-count").textContent = state.sack.length;
+
+  const activeIsInTray = state.activeMail && state.sack.some((m) => m.id === state.activeMail.id);
+  document.getElementById("btn-end-day").disabled = state.sack.length > 0 || (Boolean(state.activeMail) && !activeIsInTray);
+  document.getElementById("btn-store-drawer").disabled = !state.activeMail;
+
+  document.getElementById("mail-tray-list").innerHTML = state.sack.length
+    ? state.sack
+        .map((m, idx) => {
+          const isAct = state.activeMail && state.activeMail.id === m.id;
+          return `
+            <li class="tray-item ${isAct ? "active" : ""}" onclick="selectMailFromTray(${idx})">
+              <div class="tray-item-top">
+                <span class="badge">${m.itemType.toUpperCase()} • ${m.exterior.postmarkYear}</span>
+                <span class="muted">${m._opened ? "Đã mở" : "Chưa mở"}</span>
+              </div>
+              <div><strong>${m.exterior.recipientName}</strong></div>
+              <div class="muted">${m.exterior.addressText}</div>
+            </li>`;
+        })
+        .join("")
+    : `<li class="muted">Đã xử lý hết thư trong ca.</li>`;
+
+  // Render active mail
+  const card = document.getElementById("active-mail-card");
+  const emptyMsg = document.getElementById("empty-desk-msg");
+  if (!state.activeMail) {
+    card.classList.add("hidden");
+    emptyMsg.classList.remove("hidden");
+  } else {
+    const m = state.activeMail;
+    emptyMsg.classList.add("hidden");
+    card.classList.remove("hidden", "era-past", "era-present", "era-future", "is-flyer");
+    card.classList.add(`era-${m.era}`);
+    card.classList.toggle("is-flyer", m.itemType === "flyer");
+    document.getElementById("mail-type-badge").textContent = m.itemType.toUpperCase();
+    document.getElementById("mail-era-badge").textContent = m.era.toUpperCase();
+    document.getElementById("mail-reroute-badge").classList.toggle("hidden", !m._rerouted);
+    document.getElementById("mail-sender").textContent = m.exterior.senderName;
+    document.getElementById("mail-recipient").textContent = m._rerouted ? m._rerouted.targetLabel : m.exterior.recipientName;
+    document.getElementById("mail-address").textContent = m.exterior.addressText;
+    document.getElementById("mail-year").textContent = m.exterior.postmarkYear;
+
+    document.getElementById("mail-body-box").classList.toggle("hidden", !m._opened);
+    document.getElementById("mail-body-text").textContent = m.body.text;
+
+    const isEnv = m.itemType === "envelope";
+    document.getElementById("btn-flip-postcard").classList.toggle("hidden", isEnv || m._opened);
+    document.getElementById("btn-steam-hold").classList.toggle("hidden", !isEnv || m._opened);
+
+    const reroutePanel = document.getElementById("reroute-panel");
+    if (m.rerouteOptions && m.rerouteOptions.length > 0 && !m._rerouted) {
+      reroutePanel.classList.remove("hidden");
+      document.getElementById("reroute-select").innerHTML = m.rerouteOptions
+        .map((o, i) => `<option value="${i}">${o.targetLabel} (Phạt -${formatVnd(o.salaryPenalty)})</option>`)
+        .join("");
+    } else {
+      reroutePanel.classList.add("hidden");
+    }
+  }
+
+  // Render town bins
+  document.getElementById("town-bins").innerHTML = state.data.campaign.towns
+    .map(
+      (t) => `
+      <div class="town-bin" data-town-id="${t.id}">
+        <div>
+          <strong>${t.name}</strong>
+          <div class="muted">${t.id}</div>
+        </div>
+        <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${state.activeMail ? "" : "disabled"}>Giao vào hộc</button>
+      </div>`
+    )
+    .join("");
+  bindBinDrops();
+
+  // Render drawer
+  document.getElementById("drawer-list").innerHTML = state.drawer
+    .map(
+      (d, idx) => `
+      <li class="drawer-item">
+        <span>${d.exterior.recipientName} (${d.exterior.postmarkYear})</span>
+        <button class="btn" onclick="pullFromDrawer(${idx})">Lấy ra</button>
+      </li>`
+    )
+    .join("");
+
+  // Render notes & flags
+  document.getElementById("map-notes-list").innerHTML = state.mapNotes.length
+    ? state.mapNotes.map((n) => `<li>• ${n}</li>`).join("")
+    : `<li class="muted">Chưa có cập nhật mới.</li>`;
+
+  document.getElementById("clues-list").innerHTML = state.clues.length
+    ? state.clues
+        .map((cid) => {
+          const clueObj = state.data.pinboard.clues.find((item) => item.id === cid);
+          if (!clueObj) return `<li>• ${cid}</li>`;
+          const disp = window.ChronoEngine.getClueDisplayState(clueObj, state.flags);
+          return disp.isInvalidated
+            ? `<li>• <s class="muted">${clueObj.title}</s></li>`
+            : `<li>• ${clueObj.title}</li>`;
+        })
+        .join("")
+    : `<li class="muted">Chưa mở được manh mối nào.</li>`;
+
+  document.getElementById("flags-debug-list").innerHTML = Object.entries(state.flags)
+    .map(([k, v]) => `<li><code>${k}</code>: <strong>${v}</strong></li>`)
+    .join("");
+
+  document.getElementById("solved-count").textContent = state.solvedClusters.length;
+  renderPinboard();
+}
+
+function openPinboard() {
+  renderPinboard();
+  document.getElementById("pinboard-modal").classList.remove("hidden");
+}
+
+function closePinboard() {
+  document.getElementById("pinboard-modal").classList.add("hidden");
+}
+
+function toggleClueSelection(clueId, era) {
+  state.pinSelection[era] = state.pinSelection[era] === clueId ? null : clueId;
+  document.getElementById("pinboard-feedback").textContent = "";
+  renderPinboard();
+}
+
+function verifyPinboardCluster() {
+  const { past, present, future } = state.pinSelection;
+  if (!past || !present || !future) return;
+  const result = ChronoEngine.evaluatePinboardCluster(state.data.pinboard.clusters, [past, present, future]);
+  const fb = document.getElementById("pinboard-feedback");
+
+  if (result.matched && result.cluster) {
+    if (!state.solvedClusters.some((c) => c.id === result.cluster.id)) {
+      state.solvedClusters.push(result.cluster);
+    }
+    state.pinSelection = { past: null, present: null, future: null };
+    fb.textContent = `ĐÃ GIẢI MÃ: ${result.cluster.topicTitle}`;
+    fb.style.color = "#4ade80";
+  } else {
+    fb.textContent = "Chưa khớp thành một chuỗi nhân quả hoàn chỉnh. Hãy kiểm tra lại 3 mốc thời gian.";
+    fb.style.color = "#fbbf24";
+  }
+  document.getElementById("solved-count").textContent = state.solvedClusters.length;
+  renderPinboard();
+}
+
+function renderPinboard() {
+  if (!state.data || !state.data.pinboard) return;
+  const allClues = state.data.pinboard.clues;
+  const unlocked = allClues.filter((c) => state.clues.includes(c.id));
+
+  const getTitle = (id) => (allClues.find((c) => c.id === id) || {}).title || "Chưa chọn";
+  document.getElementById("slot-past").textContent = state.pinSelection.past ? getTitle(state.pinSelection.past) : "Chưa chọn";
+  document.getElementById("slot-present").textContent = state.pinSelection.present ? getTitle(state.pinSelection.present) : "Chưa chọn";
+  document.getElementById("slot-future").textContent = state.pinSelection.future ? getTitle(state.pinSelection.future) : "Chưa chọn";
+
+  const ready = Boolean(state.pinSelection.past && state.pinSelection.present && state.pinSelection.future);
+  document.getElementById("btn-verify-cluster").disabled = !ready;
+
+  const solvedClueIds = new Set();
+  state.solvedClusters.forEach((sc) => {
+    solvedClueIds.add(sc.pastClueId);
+    solvedClueIds.add(sc.presentClueId);
+    solvedClueIds.add(sc.futureClueId);
+  });
+
+  const cluesEl = document.getElementById("pinboard-clues");
+  cluesEl.innerHTML = unlocked.length
+    ? unlocked
+        .map((c) => {
+          const isSel = state.pinSelection[c.era] === c.id;
+          const isTriadSolved = solvedClueIds.has(c.id);
+          const disp = ChronoEngine.getClueDisplayState(c, state.flags);
+          return `
+            <div class="clue-card ${isSel ? "selected" : ""} ${disp.isInvalidated ? "invalidated" : ""} ${isTriadSolved ? "triad-solved" : ""}" onclick="toggleClueSelection('${c.id}', '${c.era}')">
+              <div><span class="badge">${c.era.toUpperCase()}</span> <strong>${c.title}</strong></div>
+              <div class="clue-orig">${c.summary}</div>
+              ${disp.isInvalidated ? `<div class="clue-overwrite">${disp.displaySummary}</div>` : ""}
+            </div>`;
+        })
+        .join("")
+    : `<p class="muted">Chưa có manh mối nào được mở. Hãy hơ nước đọc phong bì hoặc lật bưu thiếp trong ca trực.</p>`;
+
+  document.getElementById("pinboard-solved").innerHTML = state.solvedClusters.length
+    ? state.solvedClusters
+        .map(
+          (sc) => `
+          <div class="solved-card">
+            <strong>${sc.topicTitle}</strong>
+            <p>${sc.resolutionText}</p>
+          </div>`
+        )
+        .join("")
+    : `<p class="muted">Chưa giải mã hồ sơ nào.</p>`;
+}
+
+function setupDropZones() {
+  const card = document.getElementById("active-mail-card");
+  const desk = document.getElementById("desk-stage");
+
+  card.addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", "active-mail");
+    card.classList.add("dragging");
+    document.body.classList.add("drag-active");
+    if (audioSynth && state.activeMail) {
+      audioSynth.playPaper(state.activeMail.era);
+    }
+
+    // Tạo ảnh kéo nhỏ gọn thay cho thẻ thư lớn để không che khuất Hộc Thị Trấn
+    if (state.activeMail && e.dataTransfer.setDragImage) {
+      const ghost = document.createElement("div");
+      ghost.className = "mail-drag-ghost";
+      const label = state.activeMail._rerouted
+        ? state.activeMail._rerouted.targetLabel
+        : state.activeMail.exterior.recipientName;
+      ghost.textContent = `✉ ${label}`;
+      document.body.appendChild(ghost);
+      e.dataTransfer.setDragImage(ghost, 24, 20);
+      setTimeout(() => ghost.remove(), 0);
+    }
+  });
+
+  card.addEventListener("dragend", () => {
+    card.classList.remove("dragging");
+    document.body.classList.remove("drag-active");
+  });
+
+  // Quầng sáng Đèn bàn X-ray di chuyển theo con trỏ chuột hoặc ngón tay
+  const updateSpotlight = (clientX, clientY) => {
+    if (!desk.classList.contains("lamp-lit")) return;
+    const dRect = desk.getBoundingClientRect();
+    const dx = ((clientX - dRect.left) / dRect.width) * 100;
+    const dy = ((clientY - dRect.top) / dRect.height) * 100;
+    desk.style.setProperty("--lamp-x", `${dx.toFixed(1)}%`);
+    desk.style.setProperty("--lamp-y", `${dy.toFixed(1)}%`);
+
+    if (!card.classList.contains("hidden")) {
+      const cRect = card.getBoundingClientRect();
+      const cx = ((clientX - cRect.left) / cRect.width) * 100;
+      const cy = ((clientY - cRect.top) / cRect.height) * 100;
+      card.style.setProperty("--xray-x", `${cx.toFixed(1)}%`);
+      card.style.setProperty("--xray-y", `${cy.toFixed(1)}%`);
+    }
+  };
+
+  desk.addEventListener("pointermove", (e) => {
+    updateSpotlight(e.clientX, e.clientY);
+  });
+
+  desk.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches[0]) {
+        updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    },
+    { passive: true }
+  );
+
+  const makeZone = (id, onDrop) => {
+    const el = document.getElementById(id);
+    el.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      el.classList.add("drag-over");
+    });
+    el.addEventListener("dragleave", (e) => {
+      if (!el.contains(e.relatedTarget)) el.classList.remove("drag-over");
+    });
+    el.addEventListener("drop", (e) => {
+      e.preventDefault();
+      el.classList.remove("drag-over");
+      onDrop();
+    });
+  };
+
+  makeZone("zone-lamp", inspectLamp);
+  makeZone("zone-magnifier", inspectMagnifier);
+  makeZone("zone-drawer", storeInDrawer);
+}
+
+function bindBinDrops() {
+  document.querySelectorAll(".town-bin").forEach((bin) => {
+    bin.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      bin.classList.add("drag-over");
+    });
+    bin.addEventListener("dragleave", (e) => {
+      if (!bin.contains(e.relatedTarget)) bin.classList.remove("drag-over");
+    });
+    bin.addEventListener("drop", (e) => {
+      e.preventDefault();
+      bin.classList.remove("drag-over");
+      sortActiveMailToTown(bin.dataset.townId);
+    });
+  });
+}
+
+function bindEvents() {
+  document.getElementById("btn-start-shift").addEventListener("click", () => {
+    document.getElementById("start-shift-modal").classList.add("hidden");
+    if (audioSynth) {
+      audioSynth.muted = false;
+      audioSynth.init();
+      ambienceEnabled = audioSynth.toggleAmbience(true);
+      document.getElementById("btn-toggle-ambience").textContent = ambienceEnabled
+        ? "Âm thanh: Bật"
+        : "Âm thanh: Tắt";
+    }
+  });
+
+  document.getElementById("btn-toggle-ambience").addEventListener("click", (e) => {
+    if (!audioSynth) return;
+    const nextState = !ambienceEnabled;
+    audioSynth.muted = !nextState;
+    ambienceEnabled = audioSynth.toggleAmbience(nextState);
+    if (!ambienceEnabled) audioSynth.stopSteamHiss();
+    e.target.textContent = ambienceEnabled ? "Âm thanh: Bật" : "Âm thanh: Tắt";
+  });
+  document.getElementById("btn-inspect-lamp").addEventListener("click", inspectLamp);
+  document.getElementById("btn-inspect-mag").addEventListener("click", inspectMagnifier);
+  document.getElementById("btn-flip-postcard").addEventListener("click", flipPostcard);
+  document.getElementById("btn-apply-reroute").addEventListener("click", applyReroute);
+  document.getElementById("btn-store-drawer").addEventListener("click", storeInDrawer);
+  document.getElementById("btn-end-day").addEventListener("click", endDay);
+  document.getElementById("btn-open-pinboard").addEventListener("click", openPinboard);
+  document.getElementById("btn-close-pinboard").addEventListener("click", closePinboard);
+  document.getElementById("btn-ledger-pinboard").addEventListener("click", openPinboard);
+  document.getElementById("btn-verify-cluster").addEventListener("click", verifyPinboardCluster);
+  document.getElementById("btn-next-day").addEventListener("click", () => {
+    document.getElementById("ledger-modal").classList.add("hidden");
+    if (state.day >= 4) {
+      resetCampaign();
+    } else {
+      startDay(state.day + 1);
+    }
+  });
+
+  const bindSteamHoldTarget = (el) => {
+    if (!el) return;
+    el.addEventListener("mousedown", startSteamHold);
+    el.addEventListener("mouseup", cancelSteamHold);
+    el.addEventListener("mouseleave", cancelSteamHold);
+    el.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      startSteamHold();
+    });
+    el.addEventListener("touchend", cancelSteamHold);
+  };
+
+  bindSteamHoldTarget(document.getElementById("btn-steam-hold"));
+  bindSteamHoldTarget(document.getElementById("zone-kettle"));
+
+  document.getElementById("zone-lamp").addEventListener("click", inspectLamp);
+  document.getElementById("zone-magnifier").addEventListener("click", inspectMagnifier);
+}
+
+init();

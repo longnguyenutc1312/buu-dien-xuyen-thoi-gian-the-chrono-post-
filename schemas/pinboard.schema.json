@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chronopost.local/schemas/pinboard.schema.json",
+  "title": "PinboardConfig",
+  "description": "Schema cho Bảng Điều Tra (Pinboard) áp dụng quy tắc Khóa theo Bộ 3 (Quá khứ + Hiện tại + Tương lai).",
+  "type": "object",
+  "required": ["clues", "clusters"],
+  "properties": {
+    "clues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "era", "title", "summary", "sourceLetterId"],
+        "properties": {
+          "id": { "type": "string" },
+          "era": { "type": "string", "enum": ["past", "present", "future"] },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "sourceLetterId": { "type": "string" },
+          "invalidatedByFlag": {
+            "type": "string",
+            "description": "Nếu flag này bật true, manh mối bị gạch đỏ trên Pinboard do dòng thời gian đã đổi."
+          },
+          "overwrittenSummary": {
+            "type": "string",
+            "description": "Nội dung thay thế hiển thị cạnh dòng gạch đỏ."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "description": "Mỗi cụm suy luận chỉ xác nhận Solved khi người chơi ghim đủ đúng 3 manh mối.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "townId",
+          "topicTitle",
+          "pastClueId",
+          "presentClueId",
+          "futureClueId",
+          "resolutionText"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "townId": { "type": "string" },
+          "topicTitle": { "type": "string" },
+          "pastClueId": { "type": "string" },
+          "presentClueId": { "type": "string" },
+          "futureClueId": { "type": "string" },
+          "resolutionText": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

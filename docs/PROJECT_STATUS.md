@@ -1,0 +1,78 @@
+# Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tóm Tắt Tiến Độ Dự Án
+
+> **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
+> **Cập nhật lần cuối:** 2026-12-05  
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Diegetic UI 1998, Game Feel, Ảnh Intro, Nhạc nền Noir + Âm thanh môi trường, Responsive Máy tính & Điện thoại, và bản `dist/` sẵn sàng cho GitHub Pages**. Chưa làm Giai đoạn 5 & 6.
+
+---
+
+## 1. Tổng quan Lộ trình 6 Giai đoạn
+
+| Giai đoạn | Trạng thái | Kết quả chính |
+| :--- | :---: | :--- |
+| **1. Thiết kế Hệ thống & JSON Schema** | Đã xong | Chốt `GDD_v1.1.md`, 6 thủ thuật tâm lý học, 3 nguyên tắc Indie Dev, và 3 JSON Schema. |
+| **2. Greybox Prototype (Core Loop)** | Đã xong | Vòng lặp 1 ngày, kéo-thả/bấm nút dụng cụ, kinh tế sinh tồn, Ngăn kéo riêng (max 2). |
+| **3. State Engine & Pinboard (Vertical Slice)** | Đã xong | Bộ máy nhân quả xuyên ngày, Pinboard Hồ Sơ Vụ Án, kịch bản Chương 1 (4 ngày, 25 lá thư, 4 kết cục). |
+| **4. Đánh bóng Xúc giác, Diegetic UI & Âm thanh** | Đã xong | Giao diện bàn làm việc 1998, ảnh bìa Intro + hướng dẫn 2 bước, 10 SVG X-ray soi theo chuột/cảm ứng, nhạc nền Noir + âm thanh môi trường (xe cộ, còi, chim đêm), responsive Desktop/Mobile, bản đóng gói `dist/`. |
+| **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Chưa làm | Viết thêm 3 thị trấn còn lại (10–14 ngày chiến dịch), cân chỉnh tiền lương/than/hơi nước. |
+| **6. Blind Playtest & Đóng gói Web** | Chưa làm | Playtest mù, lưu tiến độ `localStorage`, tối ưu xuất bản (GitHub Pages / Itch.io). |
+
+---
+
+## 2. Các nâng cấp mới hoàn thiện (2026-12-05)
+
+- **Diegetic UI 1998 đồng bộ:**
+  - Font hỗ trợ 100% tiếng Việt: `IBM Plex Mono` (số liệu, ghi chú, tem mộc) và `Lora` (tiêu đề, nút bấm, nhãn đồng); bố cục gọn trong `100vh` trên máy tính.
+  - Tiêu đề tiếng Việt **BƯU ĐIỆN XUYÊN THỜI GIAN**; tách thông tin `Ca đêm` sang thẻ thời gian; thẻ `Hơi nước` có icon giọt nước.
+  - Cột trái: Khay gỗ đựng hồ sơ xếp chồng, Sổ Tay Địa Lý & Manh Mối bìa da có dòng kẻ ngang (hiển thị tên manh mối tiếng Việt từ JSON thay vì mã kỹ thuật thô), bảng `State Flags (Debug)` ẩn mặc định (bật/tắt qua `[Debug · F2]` hoặc phím `F2`).
+  - Cột phải: Hộc Thị Trấn lõm sâu kèm bảng tên đồng thau (ẩn ID kỹ thuật `khu_mo`/`xom_cang`), Ngăn Kéo Riêng có tay nắm đồng ở mép dưới.
+  - Mặt bàn giữa: Ánh sáng đèn bàn vàng ấm + vignette 4 góc; phong bì/bưu thiếp xoay nhẹ `-0.6deg`, có tem thư & dấu bưu điện tròn mờ SVG (tự ẩn với `FLYER`).
+- **Tương tác & Game Feel:**
+  - 3 thẻ công cụ kim loại & da gọn trên mép bàn (tooltip chỉ hiện khi hover/drag-over, click trực tiếp để soi Đèn bàn / Kính lúp hoặc giữ chuột ở Ấm nước).
+  - Quầng sáng Đèn bàn X-ray (`mask-image` + `--lamp-x/y`, `--xray-x/y`) di chuyển theo con trỏ chuột và cảm ứng (`pointermove` / `touchmove`).
+  - Ảnh kéo nhỏ gọn (`.mail-drag-ghost`) hiển thị `✉ Tên người nhận` khi kéo thư để không che khuất Hộc Thị Trấn; hộc đang trỏ vào phát sáng viền vàng rõ rệt (`.town-bin.drag-over`).
+- **Màn hình Mở đầu, Nhạc nền & Âm thanh môi trường:**
+  - Màn hình bìa dùng ảnh `Model_Props 2D/Dr.Watermark_Gemini_1796460877715.jpg` (bản đã xóa watermark), có nút `Tiếp nhận Ca trực →` (xem hoàn cảnh → hướng dẫn 4 bước → `Bắt đầu Ca trực`) và nút `Bỏ qua hướng dẫn`.
+  - Nhạc nền Noir 1998 (`Dm9 -> Bbmaj7 -> Gm7 -> A7`), mưa + đồng hồ `1Hz`, và âm thanh môi trường ngẫu nhiên (xe chạy qua, còi xe xa, chim đêm/cú kêu). Nút âm thanh rút gọn thành bật/tắt duy nhất (`Âm thanh: Bật` / `Âm thanh: Tắt`).
+- **Responsive Máy tính & Điện thoại + Đóng gói GitHub Pages:**
+  - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
+  - Đã tạo sẵn thư mục `dist/` (19 file, ~4.74 MB) sạch nhẹ để upload lên GitHub Pages (`longnguyenutc1312/buu-dien-xuyen-thoi-gian-the-chrono-post-`).
+
+---
+
+## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`
+
+### Code chạy Web Game
+- [index.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/index.html): Giao diện chính, 10 `<symbol>` SVG X-ray, tem thư/dấu mộc SVG, màn hình mở đầu 3 bước (Ảnh bìa → Hoàn cảnh → Hướng dẫn), Sổ cái tổng kết, Bảng Điều Tra, nút bật/tắt Debug `F2`.
+- [styles.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/styles.css): Layout 3 cột, bảng màu 1998, hộc tủ gỗ, sổ tay kẻ dòng, tooltip công cụ, modal vintage, responsive breakpoints (`1120px`, `960px`, `720px`).
+- [css/tactile-vfx.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/css/tactile-vfx.css): Quầng sáng X-ray theo chuột/cảm ứng, `.mail-drag-ghost`, `.town-bin.drag-over`, `--steam-progress`, `stampSlam`, `deskShake`, `strikeRed`, `triad-solved`.
+- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
+- [js/audio-synth.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/audio-synth.js): Class `PostalAudioSynth` tổng hợp Web Audio API (nhạc nền Noir, mưa + đồng hồ `1Hz`, xe cộ/còi/chim đêm, tiếng giấy 3 niên đại, hơi nước, mở phong bì, đóng dấu, kéo ngăn kéo).
+- [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư xem tự do, thời gian nhân vật (`15–18/11/1998`), hiệu ứng hạt hơi nước, kết thúc Chương 1 & chơi lại.
+- `dist/`: Bản đóng gói web sạch (19 file) sẵn sàng để upload GitHub Pages / Netlify / Itch.io.
+
+### Dữ liệu, Tài liệu & Kiểm thử
+- [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json)
+- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh (25 thư qua 4 ngày, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
+- [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md) & [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md)
+- [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 3–4, Pinboard, và 4 kết cục.
+
+---
+
+## 4. Kết quả Kiểm thử gần nhất
+- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`: **Pass (exit code 0)**.
+- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 ENGINE TESTS PASSED!`** (exit code 0).
+
+---
+
+## 5. Cách chạy lại để chơi thử & Việc cần làm tiếp ở Hội thoại sau
+
+### Chạy chơi thử
+```powershell
+python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
+```
+Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Tiếp nhận Ca trực →** (hoặc **Bỏ qua hướng dẫn**).
+
+### Việc tiếp theo (Giai đoạn 5 & 6)
+1. **Giai đoạn 5:** Thiết kế & viết JSON kịch bản cho **3 thị trấn tiếp theo** (mở rộng chiến dịch lên 10–14 ngày), cân bằng lại thông số kinh tế (`startingMoney`, `dailyHeatingCost`, `salaryPenalty`).
+2. **Giai đoạn 6:** Thêm **Auto-save vào `localStorage`** (lưu ngày, tiền, flags, drawer, pinboard), hoàn thiện trải nghiệm Blind Playtest, và cập nhật bản phát hành lên GitHub Pages / Itch.io.

@@ -1,0 +1,127 @@
+{
+  "campaign": {
+    "economy": {
+      "startingMoney": 30,
+      "basePayPerItem": 10,
+      "dailyHeatingCost": 25,
+      "dailySteamLimit": 2,
+      "maxPrivateDrawerItems": 2,
+      "drawerOverflowPenalty": 30
+    },
+    "towns": [
+      {
+        "id": "khu_mo",
+        "name": "Khu Mỏ Cũ",
+        "binColor": "#b45309",
+        "description": "Thị trấn khai khoáng nằm dưới chân đập thủy điện cũ."
+      },
+      {
+        "id": "xom_cang",
+        "name": "Xóm Cảng",
+        "binColor": "#0369a1",
+        "description": "Làng chài ven vịnh phụ thuộc vào bệnh viện dã chiến địa phương."
+      }
+    ],
+    "flags": {
+      "dam_warned": {
+        "townId": "khu_mo",
+        "defaultValue": false,
+        "description": "Kỹ sư trưởng nhận được thư cảnh báo nứt đập từ tương lai.",
+        "butterflySideEffect": "Ngân sách gia cố đập được rút từ quỹ thuốc men của Bệnh viện Xóm Cảng."
+      },
+      "foreman_exposed": {
+        "townId": "khu_mo",
+        "defaultValue": false,
+        "description": "Sổ sách gian lận của cai mỏ bị phanh phui."
+      }
+    }
+  },
+  "letters": [
+    {
+      "id": "d1_post_street_rename",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Bà Tư Tạp Hóa",
+        "recipientName": "Chú Ba Thợ Mỏ",
+        "addressText": "Số 12 Phố Đập Cũ, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tem phổ thông 1998, mực đóng dấu còn rất mới."
+      },
+      "body": {
+        "text": "Chú Ba nhớ ghé tiệm mới nhé, Phố Đập Cũ mới đổi tên thành Đường Bình Minh tuần trước rồi đấy!",
+        "updatesMapNote": "Phố Đập Cũ (1998) -> Đường Bình Minh"
+      }
+    },
+    {
+      "id": "d1_env_dam_crack",
+      "day": 1,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Lưu trữ Bưu cục TW",
+        "recipientName": "Kỹ sư Trần Minh",
+        "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 2004,
+        "stampNote": "Dấu bưu điện mờ nhòe: 'KHẨN - NĂM 2004'. Giấy sờn lạnh.",
+        "xrayObject": {
+          "shapeId": "broken_blueprint_key",
+          "hintText": "Bóng mờ của một mảnh bản vẽ kỹ thuật gấp tư và chìa khóa đồng."
+        }
+      },
+      "body": {
+        "text": "Báo cáo điều tra sự cố vỡ đập năm 1998: vết nứt ở cửa xả số 3 đã xuất hiện từ tháng 11/1998 nhưng bị cai mỏ giấu nhẹm.",
+        "hiddenClueId": "clue_future_dam_report"
+      },
+      "rerouteOptions": [
+        {
+          "targetCharacterId": "eng_tran_minh_1998",
+          "targetLabel": "Kỹ sư Trần Minh (Hiện tại - 1998)",
+          "setsFlag": "dam_warned",
+          "salaryPenalty": 15
+        }
+      ]
+    }
+  ],
+  "pinboard": {
+    "clues": [
+      {
+        "id": "clue_past_dam_foundation",
+        "era": "past",
+        "title": "Hóa đơn xi măng thiếu hụt (1992)",
+        "summary": "Lô xi măng cửa xả số 3 bị rút ruột 30%.",
+        "sourceLetterId": "d2_env_past_invoice"
+      },
+      {
+        "id": "clue_present_inspection",
+        "era": "present",
+        "title": "Lịch kiểm tra của Kỹ sư Minh (1998)",
+        "summary": "Kỹ sư Minh đang ở Trạm Thủy Lợi đến hết tuần này.",
+        "sourceLetterId": "d2_env_present_schedule"
+      },
+      {
+        "id": "clue_future_dam_report",
+        "era": "future",
+        "title": "Báo cáo vỡ đập (2004)",
+        "summary": "Đập vỡ tháng 11/1998 tại cửa xả số 3.",
+        "sourceLetterId": "d1_env_dam_crack",
+        "invalidatedByFlag": "dam_warned",
+        "overwrittenSummary": "[ĐÃ THAY ĐỔI] Đập được gia cố kịp thời tháng 11/1998."
+      }
+    ],
+    "clusters": [
+      {
+        "id": "cluster_dam_disaster",
+        "townId": "khu_mo",
+        "topicTitle": "Bí mật Cửa xả số 3",
+        "pastClueId": "clue_past_dam_foundation",
+        "presentClueId": "clue_present_inspection",
+        "futureClueId": "clue_future_dam_report",
+        "resolutionText": "Xác nhận: Cai mỏ rút ruột công trình từ 1992; chỉ Kỹ sư Minh mới kịp chặn thảm họa trước tháng 11/1998."
+      }
+    ]
+  }
+}

@@ -1,0 +1,804 @@
+{
+  "campaign": {
+    "economy": {
+      "startingMoney": 35,
+      "basePayPerItem": 10,
+      "dailyHeatingCost": 25,
+      "dailySteamLimit": 2,
+      "maxPrivateDrawerItems": 2,
+      "drawerOverflowPenalty": 30
+    },
+    "towns": [
+      {
+        "id": "khu_mo",
+        "name": "Khu Mỏ Cũ",
+        "binColor": "#b45309",
+        "description": "Thị trấn khai khoáng nằm dưới chân đập thủy điện số 3."
+      },
+      {
+        "id": "xom_cang",
+        "name": "Xóm Cảng",
+        "binColor": "#0369a1",
+        "description": "Làng chài ven vịnh phụ thuộc vào nguồn thuốc men từ ngân sách tỉnh."
+      }
+    ],
+    "flags": {
+      "dam_warned": {
+        "townId": "khu_mo",
+        "defaultValue": false,
+        "description": "Kỹ sư Trần Minh nhận được báo cáo nứt cửa xả số 3 trước khi vỡ đập.",
+        "butterflySideEffect": "Ngân sách gia cố đập khẩn cấp bị rút từ Quỹ Dự Phòng Thiên Tai Tỉnh, cắt mất lô kháng sinh của Trạm Xá Xóm Cảng."
+      },
+      "foreman_exposed": {
+        "townId": "khu_mo",
+        "defaultValue": false,
+        "description": "Sổ sách rút ruột xi măng của Cai Mỏ Hùng bị gửi tới Thanh tra Tỉnh."
+      },
+      "clinic_rescued": {
+        "townId": "xom_cang",
+        "defaultValue": false,
+        "description": "Lệnh giải ngân hoàn quỹ khẩn cấp từ két sắt Cai Mỏ Hùng được chuyển hướng hỏa tốc tới Kho Dược Trung tâm – Chi nhánh Xóm Cảng."
+      }
+    }
+  },
+  "letters": [
+    {
+      "id": "d1_post_street_1",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Bà Tư Tạp Hóa",
+        "recipientName": "Chú Ba Thợ Mỏ",
+        "addressText": "Số 12 Phố Đập Cũ, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tem phổ thông 1998, mực đóng dấu còn mới."
+      },
+      "body": {
+        "text": "Chú Ba nhớ ghé tiệm mới nhé, Phố Đập Cũ vừa đổi tên thành Đường Bình Minh tuần trước rồi! À, nghe đâu thằng Sáu thợ hàn mới bị ông Cai Hùng trừ lương vì tội say xỉn, sáng nay nó đi rêu rao khắp chợ chuyện nước rỉ dưới chân đập đấy.",
+        "updatesMapNote": "Phố Đập Cũ (cũ) -> Đường Bình Minh (1998)"
+      }
+    },
+    {
+      "id": "d1_flyer_directory",
+      "day": 1,
+      "itemType": "flyer",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Ủy Ban Thị Trấn",
+        "recipientName": "Cư dân Khu Mỏ Cũ",
+        "addressText": "Toàn khu vực Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tờ rơi thông báo hành chính."
+      },
+      "body": {
+        "text": "THÔNG BÁO: Từ tháng 10/1998, Trạm Thủy Lợi chuyển về cuối Đường Bình Minh. Kỹ sư trưởng mới nhậm chức là ông Trần Minh.",
+        "updatesMapNote": "Kỹ sư Trần Minh trực tại Trạm Thủy Lợi (Đường Bình Minh)",
+        "hiddenClueId": "clue_present_engineer_post"
+      }
+    },
+    {
+      "id": "d1_post_foreman_greeting",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Cai Mỏ Hùng",
+        "recipientName": "Kỹ sư Trần Minh",
+        "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Thiệp chúc mừng giấy láng, chữ ký mực xanh nắn nót."
+      },
+      "body": {
+        "text": "Chú Minh mới về nhận công tác, mưa gió lạnh lẽo chú giữ sức khỏe. Tôi đã cho anh em kiểm tra kỹ Cửa xả số 3 để chú yên tâm nhận bàn giao. Chiều rảnh ghé phòng trực làm chén trà nóng với tôi nhé!"
+      }
+    },
+    {
+      "id": "d1_post_mine_rumor",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Anh Sáu Thợ Hàn",
+        "recipientName": "Vợ ở Xóm Cảng",
+        "addressText": "Bến Cá, Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Bưu thiếp nhàu góc, viết vội bằng bút bi xanh."
+      },
+      "body": {
+        "text": "Mấy hôm nay nước rỉ ra ở chân Cửa xả số 3 đục ngầu như nước phù sa, nhưng ông Cai Hùng cấm tiệt thợ thuyền bén mảng lại gần."
+      }
+    },
+    {
+      "id": "d1_env_dam_report_2004",
+      "day": 1,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Lưu trữ Bưu cục TW",
+        "recipientName": "Kỹ sư Trần Minh",
+        "addressText": "Trạm Thủy Lợi, Phố Đập Cũ, Khu Mỏ Cũ",
+        "postmarkYear": 2004,
+        "stampNote": "Giấy trắng dày bất thường, mã vạch in laser lạ lẫm, tem mới chưa từng phát hành, góc bì ẩm lạnh mùi nước lũ.",
+        "xrayObject": {
+          "shapeId": "broken_blueprint",
+          "hintText": "Bóng mờ của mảnh bản vẽ kỹ thuật có dấu X đỏ ở cửa xả."
+        }
+      },
+      "body": {
+        "text": "HỒ SƠ SỰ CỐ 11/1998: Đập thủy điện vỡ lúc 02:15 rạng sáng 18/11/1998 tại Cửa xả số 3, cuốn trôi hạ lưu Đường Bình Minh. Kỹ sư trưởng Trần Minh bị thương nặng khi cố mở van xả và sau đó lĩnh án tù 6 năm vì tội thiếu trách nhiệm.",
+        "hiddenClueId": "clue_future_dam_collapse"
+      }
+    },
+    {
+      "id": "d1_env_past_cement_1992",
+      "day": 1,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Xí nghiệp Vật tư",
+        "recipientName": "Ban Quản lý Công trình",
+        "addressText": "Công trường Đập số 3, Khu Mỏ Cũ",
+        "postmarkYear": 1992,
+        "stampNote": "Giấy pơ-luya ố vàng, dấu bưu điện mực tím đã nhòe, tem 400đ, mép phong bì bám bụi vôi xi măng.",
+        "xrayObject": {
+          "shapeId": "receipt_stamp",
+          "hintText": "Bóng mờ của một phiếu xuất kho đóng dấu tròn."
+        }
+      },
+      "body": {
+        "text": "PHIẾU XUẤT KHO SỐ 402/VT (1992): Tổng xuất 1.000 tấn xi măng PC40. Nơi nhận thực tế: 700 tấn giao tại Bến Đập Cửa xả 3; 300 tấn còn lại có dòng ghi chú viết tay: 'Gửi tạm kho bãi số 4 – cuối Phố Đập Cũ (đã ký nhận: H.)'.",
+        "hiddenClueId": "clue_past_cement_cut"
+      }
+    },
+    {
+      "id": "d1_env_harbor_clinic",
+      "day": 1,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Sở Y Tế Tỉnh",
+        "recipientName": "Y sĩ Lan",
+        "addressText": "Trạm Xá Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì công văn giấy kraft cứng, tem chữ thập đỏ gửi bảo đảm.",
+        "xrayObject": {
+          "shapeId": "medicine_vial",
+          "hintText": "Bóng mờ của 2 ống thuốc thủy tinh nhỏ."
+        }
+      },
+      "body": {
+        "text": "Công văn khẩn: Hiện có 4 bệnh nhi Bến Cá vừa nhập trạm trong đợt rét đầu mùa. Lô kháng sinh đặc trị của Trạm Xá Xóm Cảng trích từ Quỹ Dự Phòng Thiên Tai Tỉnh dự kiến xuất kho khẩn cấp vào sáng 18/11 — nếu không có lệnh rút quỹ khẩn cấp nào khác trước thời điểm đó.",
+        "hiddenClueId": "clue_present_harbor_meds"
+      }
+    },
+    {
+      "id": "d2_post_three_clue_street",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Tiệm Bánh Mì",
+        "recipientName": "Cô Hoa Giáo Viên",
+        "addressText": "Đường Bình Minh (Phố Đập Cũ), Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tem phổ thông 1998."
+      },
+      "body": {
+        "text": "Sáng mai cô Hoa ghé Đường Bình Minh lấy bánh nhé, chỗ đối diện Trạm Thủy Lợi của Kỹ sư Minh ấy!",
+        "updatesMapNote": "Xác nhận: Đường Bình Minh = Phố Đập Cũ"
+      }
+    },
+    {
+      "id": "d2_post_weather",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Đài Khí Tượng",
+        "recipientName": "Bến Cá Xóm Cảng",
+        "addressText": "Trạm Tin Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Bưu thiếp công vụ đóng dấu Khẩn."
+      },
+      "body": {
+        "text": "Cảnh báo: Không khí lạnh tăng cường kèm mưa lớn kéo dài 3 ngày tới tại Khu Mỏ Cũ và Xóm Cảng. Nguy cơ lũ quét và dịch viêm phổi ở trẻ nhỏ."
+      }
+    },
+    {
+      "id": "d2_post_foreman_moving_slip",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Nhà xe Thanh Bình",
+        "recipientName": "Ông Cai Mỏ Hùng",
+        "addressText": "Nhà riêng cuối Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Phiếu biên nhận mở đóng dấu đỏ của nhà xe."
+      },
+      "body": {
+        "text": "BIÊN NHẬN ĐẶT XE: Hợp đồng xe tải thùng kín đi tỉnh khác — bốc toàn bộ đồ đạc lúc 21:30 đêm 17/11/1998 bất chấp bão, đã thanh toán đủ 100% bằng tiền mặt, yêu cầu xe tắt đèn pha khi vào ngõ cuối Đường Bình Minh."
+      }
+    },
+    {
+      "id": "d2_env_future_warning",
+      "day": 2,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Trần Minh (2004)",
+        "recipientName": "Kỹ sư Trần Minh (1998)",
+        "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 2004,
+        "stampNote": "Phong bì trắng dày bất thường, không dán tem, góc trái in mờ 'Bưu cục Trung tâm — 11/2004'. Nét chữ nghiêng gãy, mực nhòe như có giọt nước rơi trúng.",
+        "xrayObject": {
+          "shapeId": "dam_photo_torn",
+          "hintText": "Bóng mờ một nửa tấm ảnh đập nước bị nứt đôi."
+        }
+      },
+      "body": {
+        "text": "Minh, đừng vứt lá thư này chỉ vì nét chữ giống hệt tay mình. Hãy nhìn vết sẹo nhỏ nơi khớp ngón trỏ phải của cậu — tôi đang viết bằng chính bàn tay run rẩy ấy, sáu năm sau cái đêm ta không bao giờ tỉnh dậy trọn vẹn nữa. Sáng nay họ sẽ đưa cậu biên bản bảo trì Cửa xả số 3 ghi hai chữ 'Đạt chuẩn'. Tôi của 1998 đã tin, đã cười khi lão Hùng bảo thằng Sáu thợ hàn chỉ là kẻ bất mãn. Đừng xuống hầm van lúc 02:00 sáng ngày 18! Hãy đánh điện xin giải ngân Quỹ Dự Phòng Thiên Tai của tỉnh ngay hôm nay. Tôi đã mất sáu năm trong trại giam chỉ để nghe tiếng bê tông gãy đôi trong giấc ngủ. Cứu họ đi, Minh.",
+        "hiddenClueId": "clue_future_minh_regret"
+      },
+      "rerouteOptions": [
+        {
+          "targetCharacterId": "tran_minh_1998",
+          "targetLabel": "Kỹ sư Trần Minh (Hiện tại - 1998)",
+          "setsFlag": "dam_warned",
+          "salaryPenalty": 15
+        }
+      ]
+    },
+    {
+      "id": "d2_env_past_inspector_note",
+      "day": 2,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Thư ký Công trường",
+        "recipientName": "Thanh tra Tỉnh",
+        "addressText": "Phòng Thanh tra Xây dựng Tỉnh (Thất lạc 1993)",
+        "postmarkYear": 1993,
+        "stampNote": "Giấy pơ-luya ố vàng nhàu nát, dấu mực tím năm 1993 chưa qua bưu cục, góc bì sờn rách.",
+        "xrayObject": {
+          "shapeId": "ledger_page",
+          "hintText": "Bóng mờ một trang sổ kế toán gấp đôi."
+        }
+      },
+      "body": {
+        "text": "Thanh tra ơi, tôi bị theo dõi không thể ra khỏi thị trấn. Số liệu đối chiếu 300 tấn xi măng PC40 bị bớt xén có dấu đỏ tôi không mang ra khỏi công trường được — nó vẫn kẹp dưới ngăn giả chiếc két Hòa Phát màu rêu trong phòng trực ban...",
+        "hiddenClueId": "clue_past_unmailed_audit"
+      },
+      "rerouteOptions": [
+        {
+          "targetCharacterId": "inspector_1998",
+          "targetLabel": "Thanh tra Tỉnh (Hiện tại - 1998)",
+          "setsFlag": "foreman_exposed",
+          "salaryPenalty": 15
+        }
+      ]
+    },
+    {
+      "id": "d2_env_present_foreman_bribe",
+      "day": 2,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Cai Mỏ Hùng",
+        "recipientName": "Ông Trọng (Trưởng ban bảo trì)",
+        "addressText": "Phòng Kỹ thuật Khu Mỏ",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì giấy kraft dày cộp, dán keo kín hai lớp, không ghi địa chỉ người gửi.",
+        "xrayObject": {
+          "shapeId": "cash_envelope",
+          "hintText": "Bóng mờ cọc tiền giấy dày cộp buộc dây chun kẹp cùng mẩu giấy nhắn — vật chứng động cơ hối lộ rõ rệt."
+        }
+      },
+      "body": {
+        "text": "Gửi anh Trọng ít quà uống nước. Tuần này kỹ sư mới xuống kiểm tra Cửa xả số 3, anh cứ ký biên bản ghi 'Đạt chuẩn' giúp tôi nhé.",
+        "hiddenClueId": "clue_present_bribe"
+      }
+    },
+    {
+      "id": "d3_env_dam_saved",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Kỹ sư Trần Minh",
+        "recipientName": "Bưu cục Khu Mỏ",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì viết tay nét mực tươi, gửi hỏa tốc.",
+        "xrayObject": {
+          "shapeId": "medal_badge",
+          "hintText": "Bóng mờ một bản biên bản nghiệm thu gia cố."
+        }
+      },
+      "body": {
+        "text": "Nhờ lá thư cảnh báo kỳ lạ hôm qua, chúng tôi đã đánh điện rút toàn bộ Quỹ Dự Phòng Thiên Tai Tỉnh để gia cố kịp Cửa xả số 3 trước cơn mưa bão! Khu Mỏ đã an toàn.",
+        "hiddenClueId": "clue_present_dam_saved"
+      }
+    },
+    {
+      "id": "d3_env_future_harbor_tragedy",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Y sĩ Lan (2004)",
+        "recipientName": "Lưu trữ Xóm Cảng",
+        "addressText": "Trạm Xá Xóm Cảng",
+        "postmarkYear": 2004,
+        "stampNote": "Giấy trắng dày bất thường với mã vạch laser 2004, góc phong bì có vệt nước mắt và mùi cồn y tế.",
+        "xrayObject": {
+          "shapeId": "empty_bottle",
+          "hintText": "Bóng mờ một thẻ tên bệnh nhân bằng thiếc."
+        }
+      },
+      "body": {
+        "text": "Sáu năm sau đêm 1998 đó, tôi vẫn không quên nổi tiếng ho khò khè trong cái rét cắt da ở Bến Cá. Chỉ vì tỉnh rút sạch Quỹ Dự Phòng sang sửa đập Khu Mỏ vào phút chót mà dịch viêm phổi mùa đông năm ấy đã cướp đi 4 đứa trẻ Xóm Cảng.",
+        "hiddenClueId": "clue_future_harbor_loss"
+      }
+    },
+    {
+      "id": "d3_env_butterfly_harbor_cut",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Y sĩ Lan",
+        "recipientName": "Sở Y Tế Tỉnh",
+        "addressText": "Trạm Xá Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì viết tay nguệch ngoạc vội vã, trên giấy có vệt cồn y tế làm nhòe mực bi, dán tem khẩn.",
+        "xrayObject": {
+          "shapeId": "empty_bottle",
+          "hintText": "Bóng mờ đơn xin cứu trợ khẩn cấp."
+        }
+      },
+      "body": {
+        "text": "TẠI SAO LẠI CẮT QUỸ THUỐC CỦA CHÚNG TÔI?! Tỉnh vừa điều toàn bộ Quỹ Dự Phòng Thiên Tai sang sửa đập Khu Mỏ, để mặc 4 đứa trẻ Xóm Cảng sốt cao không có kháng sinh giữa đêm mưa rét!",
+        "hiddenClueId": "clue_present_butterfly_guilt"
+      }
+    },
+    {
+      "id": "d3_env_dam_collapsed",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsFalse": [
+          "dam_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Đội Trực Đập Số 3",
+        "recipientName": "Bưu cục Khu Mỏ",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Giấy thông báo ướt nước mưa, đóng dấu Đỏ Khẩn Cấp.",
+        "xrayObject": {
+          "shapeId": "broken_blueprint",
+          "hintText": "Bóng mờ mảnh thông báo báo động đỏ."
+        }
+      },
+      "body": {
+        "text": "BÁO ĐỘNG ĐỎ (ĐÊM 17/11): Nước lũ đang tràn mặt đập, vết nứt Cửa xả số 3 toác rộng từng giờ! Việc di tản Đường Bình Minh bị trì hoãn từ chập tối do biên bản 'Đạt chuẩn' và chỉ đạo miệng ban chiều của Cai Hùng — khiến nước lũ dâng quá nhanh không còn kịp gia cố.",
+        "hiddenClueId": "clue_present_dam_collapsed"
+      }
+    },
+    {
+      "id": "d3_env_foreman_arrested",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsTrue": [
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Thanh tra Tỉnh",
+        "recipientName": "Trạm Thủy Lợi",
+        "addressText": "Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì công văn giấy kraft cứng có dấu Mật.",
+        "xrayObject": {
+          "shapeId": "key_tag",
+          "hintText": "Bóng mờ lệnh bắt giữ có đóng dấu nổi."
+        }
+      },
+      "body": {
+        "text": "Căn cứ hồ sơ kiểm toán năm 1993 vừa nhận được, Thanh tra đã kịp chặn xe tải của Cai Mỏ Hùng lúc 21:30 và tạm giữ đối tượng để điều tra hành vi rút ruột 300 tấn xi măng PC40."
+      }
+    },
+    {
+      "id": "d3_env_foreman_escaped",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsFalse": [
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Báo Địa Phương (2004)",
+        "recipientName": "Lưu trữ Khu Mỏ",
+        "addressText": "Thư viện Khu Mỏ",
+        "postmarkYear": 2004,
+        "stampNote": "Phong bì trắng dày có mã vạch laser 2004.",
+        "xrayObject": {
+          "shapeId": "newspaper_clip",
+          "hintText": "Bóng mờ mảnh báo cũ."
+        }
+      },
+      "body": {
+        "text": "6 năm sau thảm họa 1998, ông Hùng — nguyên Cai mỏ — vẫn bình an vô sự và đã chuyển sang làm chủ thầu giàu có ở tỉnh khác, trong khi Kỹ sư Trần Minh phải ngồi tù oan."
+      }
+    },
+    {
+      "id": "d3_env_past_secret_warehouse",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsTrue": [
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Kế toán Kho Vật Tư (1992)",
+        "recipientName": "Hồ sơ Niêm phong",
+        "addressText": "Công trường Đập số 3",
+        "postmarkYear": 1992,
+        "stampNote": "Giấy pơ-luya ố vàng, dấu tím 1992 nhòe mực, mép dính bụi xi măng.",
+        "xrayObject": {
+          "shapeId": "receipt_stamp",
+          "hintText": "Bóng mờ sổ thu chi kép và con dấu kho riêng."
+        }
+      },
+      "body": {
+        "text": "Biên bản đối chiếu 1992: Toàn bộ số tiền bán lậu 300 tấn xi măng PC40 tại kho bãi số 4 được Cai Hùng cất giữ dưới ngăn giả chiếc két sắt Hòa Phát màu rêu trong phòng trực.",
+        "hiddenClueId": "clue_past_secret_warehouse"
+      }
+    },
+    {
+      "id": "d3_env_seized_funds_order",
+      "day": 3,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned",
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Thanh tra Tỉnh",
+        "recipientName": "Kho bạc Tỉnh (Hoàn quỹ khẩn cấp)",
+        "addressText": "Kho bạc Nhà nước Tỉnh",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn giấy kraft dày có dấu Hỏa tốc, kẹp lệnh giải ngân tiền mặt.",
+        "xrayObject": {
+          "shapeId": "cash_envelope",
+          "hintText": "Bóng mờ lệnh giải ngân hoàn quỹ khẩn cấp."
+        }
+      },
+      "body": {
+        "text": "LỆNH GIẢI NGÂN HOÀN QUỸ KHẨN CẤP: Thanh tra đã tịch thu toàn bộ tiền mặt từ két sắt Hòa Phát màu rêu của Cai Hùng và lập lệnh chuyển ngay về Kho bạc Tỉnh để bù thâm hụt Quỹ Dự Phòng — trừ khi có chỉ định điều phối hỏa tốc cho đơn vị y tế khẩn cấp.",
+        "hiddenClueId": "clue_present_seized_safe"
+      },
+      "rerouteOptions": [
+        {
+          "targetCharacterId": "clinic_xom_cang_1998",
+          "targetLabel": "Kho Dược Trung tâm – Chi nhánh Xóm Cảng (Giao hỏa tốc xe bưu chính)",
+          "setsFlag": "clinic_rescued",
+          "salaryPenalty": 15
+        }
+      ]
+    },
+    {
+      "id": "d3_post_closing_note",
+      "day": 3,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Trưởng Bưu Cục",
+        "recipientName": "Nhân viên trực đêm",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Giấy nhớ nội bộ."
+      },
+      "body": {
+        "text": "Gió bão bên ngoài đang giật rất mạnh, mái tôn kêu ầm ầm. Hết ca trực đêm nay hãy kiểm tra lại toàn bộ Bảng Điều Tra (Pinboard) trước khi bước vào rạng sáng 18/11."
+      }
+    },
+    {
+      "id": "d4_env_ending_a",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsFalse": [
+          "dam_warned",
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Ban Chỉ Huy Phòng Chống Thiên Tai",
+        "recipientName": "Bưu cục Liên Huyện",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì công văn ướt sũng nước mưa, viền đen tang tóc.",
+        "xrayObject": {
+          "shapeId": "broken_blueprint",
+          "hintText": "Bóng mờ báo cáo thiệt hại sau lũ."
+        }
+      },
+      "body": {
+        "text": "02:15 rạng sáng 18/11/1998: Cửa xả số 3 sụp đổ hoàn toàn. Hạ lưu Đường Bình Minh chìm trong nước lũ, Kỹ sư Trần Minh bị thương nặng khi cố mở van xả rồi mang án kỷ luật oan vì thiếu trách nhiệm. Cai Mỏ Hùng đã lên xe tải bỏ trốn từ tối hôm trước."
+      }
+    },
+    {
+      "id": "d4_env_ending_b",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned"
+        ],
+        "allFlagsFalse": [
+          "clinic_rescued"
+        ]
+      },
+      "exterior": {
+        "senderName": "Y sĩ Lan",
+        "recipientName": "Bưu cục Liên Huyện",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì giấy mỏng nhòe mực bi và vệt cồn y tế.",
+        "xrayObject": {
+          "shapeId": "empty_bottle",
+          "hintText": "Bóng mờ lọ thuốc cạn sạch."
+        }
+      },
+      "body": {
+        "text": "Khu Mỏ Cũ an toàn sau đêm mưa lũ, nhưng tại Xóm Cảng sáng nay chúng tôi không giữ nổi 4 cháu nhỏ vì không có kháng sinh. Nghe nói tiền sửa đập là phần Quỹ Dự Phòng đáng lẽ dành cho trạm xá..."
+      }
+    },
+    {
+      "id": "d4_env_ending_c",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsTrue": [
+          "foreman_exposed"
+        ],
+        "allFlagsFalse": [
+          "dam_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Công An & Thanh Tra Tỉnh",
+        "recipientName": "Bưu cục Liên Huyện",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì công văn đóng dấu Khẩn.",
+        "xrayObject": {
+          "shapeId": "key_tag",
+          "hintText": "Bóng mờ lệnh khởi tố hình sự."
+        }
+      },
+      "body": {
+        "text": "02:15 rạng sáng 18/11, Cửa xả số 3 vẫn vỡ do không được gia cố kịp thời. Tuy nhiên nhờ hồ sơ năm 1993 được gửi tới đúng lúc, Cai Mỏ Hùng bị bắt giữ và khởi tố vì rút ruột 300 tấn xi măng; Kỹ sư Trần Minh được minh oan hoàn toàn sau thảm họa."
+      }
+    },
+    {
+      "id": "d4_env_ending_d",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "future",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned",
+          "foreman_exposed",
+          "clinic_rescued"
+        ]
+      },
+      "exterior": {
+        "senderName": "Y sĩ Lan (2004)",
+        "recipientName": "Người gác đêm Bưu cục",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 2004,
+        "stampNote": "Giấy trắng dày 2004 có mã vạch laser, khô ráo và thơm nhẹ mùi trà nhài, dầu khuynh diệp ấm.",
+        "xrayObject": {
+          "shapeId": "medal_badge",
+          "hintText": "Bóng mờ tấm ảnh chụp tập thể trước Trạm Xá."
+        }
+      },
+      "body": {
+        "text": "6 năm trôi qua kể từ đêm 18/11/1998. Đập Khu Mỏ vẫn đứng vững, Cai Hùng đã trả giá, và chuyến xe bưu chính hỏa tốc chở lô kháng sinh từ Kho Dược Trung tâm sáng hôm ấy đã cứu sống cả 4 đứa trẻ Xóm Cảng. Cảm ơn người trực ca năm xưa!",
+        "hiddenClueId": "clue_future_lan_thanks"
+      }
+    },
+    {
+      "id": "d4_post_epilogue",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Trưởng Bưu Cục",
+        "recipientName": "Nhân viên trực đêm",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1998,
+        "stampNote": "Thẻ tổng kết ca trực."
+      },
+      "body": {
+        "text": "Ca trực Chương 1 (15–18/11/1998) kết thúc tại đây. Hãy kiểm tra lại Pinboard và tổng kết ca để xem kết cục bạn đã tạo ra."
+      }
+    }
+  ],
+  "pinboard": {
+    "clues": [
+      {
+        "id": "clue_past_cement_cut",
+        "era": "past",
+        "title": "Hóa đơn xi măng thiếu 30% (1992)",
+        "summary": "300/1.000 tấn xi măng PC40 được gửi tạm kho bãi số 4 cuối Phố Đập Cũ (ký nhận: H.).",
+        "sourceLetterId": "d1_env_past_cement_1992"
+      },
+      {
+        "id": "clue_past_unmailed_audit",
+        "era": "past",
+        "title": "Hồ sơ kiểm toán bị ém (1993)",
+        "summary": "Thư ký công trường tố cáo bớt xén 300 tấn xi măng, kẹp bản gốc dưới ngăn giả két Hòa Phát màu rêu.",
+        "sourceLetterId": "d2_env_past_inspector_note",
+        "invalidatedByFlag": "foreman_exposed",
+        "overwrittenSummary": "[ĐÃ THAY ĐỔI] Hồ sơ 1993 đã tới tay Thanh tra; Cai Hùng bị tạm giữ."
+      },
+      {
+        "id": "clue_present_engineer_post",
+        "era": "present",
+        "title": "Vị trí Kỹ sư Trần Minh (1998)",
+        "summary": "Kỹ sư Trần Minh trực tại Trạm Thủy Lợi, Đường Bình Minh.",
+        "sourceLetterId": "d1_flyer_directory"
+      },
+      {
+        "id": "clue_present_bribe",
+        "era": "present",
+        "title": "Phong bì hối lộ của Cai Hùng (1998)",
+        "summary": "Cai Hùng đút lót ông Trọng (Trưởng ban bảo trì) để che giấu vết nứt Cửa xả số 3.",
+        "sourceLetterId": "d2_env_present_foreman_bribe"
+      },
+      {
+        "id": "clue_present_harbor_meds",
+        "era": "present",
+        "title": "Quỹ thuốc Trạm Xá Xóm Cảng (1998)",
+        "summary": "Lô kháng sinh Xóm Cảng trích từ Quỹ Dự Phòng Thiên Tai Tỉnh.",
+        "sourceLetterId": "d1_env_harbor_clinic",
+        "invalidatedByFlag": "dam_warned",
+        "overwrittenSummary": "[ĐÃ THAY ĐỔI] Quỹ Dự Phòng Thiên Tai bị rút sang sửa đập, Xóm Cảng mất lô kháng sinh."
+      },
+      {
+        "id": "clue_future_dam_collapse",
+        "era": "future",
+        "title": "Hồ sơ vỡ đập (2004)",
+        "summary": "Đập vỡ đêm 18/11/1998 tại Cửa xả số 3 do không được cảnh báo kịp.",
+        "sourceLetterId": "d1_env_dam_report_2004",
+        "invalidatedByFlag": "dam_warned",
+        "overwrittenSummary": "[ĐÃ THAY ĐỔI] Đập được gia cố kịp thời ngày 17/11/1998."
+      },
+      {
+        "id": "clue_future_minh_regret",
+        "era": "future",
+        "title": "Thư hối hận của Trần Minh (2004)",
+        "summary": "Minh tự gửi thư về 1998 thúc giục rút quỹ tỉnh sửa gấp Cửa xả số 3.",
+        "sourceLetterId": "d2_env_future_warning"
+      },
+      {
+        "id": "clue_future_harbor_loss",
+        "era": "future",
+        "title": "Di chứng dịch bệnh Xóm Cảng (2004)",
+        "summary": "4 trẻ em Xóm Cảng tử vong nếu Quỹ Dự Phòng bị rút sang sửa đập mùa đông 1998.",
+        "sourceLetterId": "d3_env_future_harbor_tragedy"
+      },
+      {
+        "id": "clue_past_secret_warehouse",
+        "era": "past",
+        "title": "Kho riêng Cai Hùng (1992)",
+        "summary": "Tiền bán lậu 300 tấn xi măng PC40 được cất giữ trong ngăn giả két Hòa Phát màu rêu.",
+        "sourceLetterId": "d3_env_past_secret_warehouse"
+      },
+      {
+        "id": "clue_present_seized_safe",
+        "era": "present",
+        "title": "Lệnh giải ngân hoàn quỹ khẩn cấp (1998)",
+        "summary": "Thanh tra tịch thu tiền mặt từ két Hòa Phát, chờ chuyển Kho bạc trừ khi điều phối hỏa tốc.",
+        "sourceLetterId": "d3_env_seized_funds_order"
+      },
+      {
+        "id": "clue_future_lan_thanks",
+        "era": "future",
+        "title": "Thư cảm ơn của Y sĩ Lan (2004)",
+        "summary": "Khoản tiền thu hồi chuyển thẳng cho Trạm Xá đã cứu sống 4 trẻ Xóm Cảng.",
+        "sourceLetterId": "d4_env_ending_d"
+      }
+    ],
+    "clusters": [
+      {
+        "id": "cluster_dam_conspiracy",
+        "townId": "khu_mo",
+        "topicTitle": "Âm mưu Cửa xả số 3",
+        "pastClueId": "clue_past_cement_cut",
+        "presentClueId": "clue_present_bribe",
+        "futureClueId": "clue_future_dam_collapse",
+        "resolutionText": "Xác nhận: Cai Hùng rút ruột xi măng từ 1992 và hối lộ che giấu vết nứt dẫn đến thảm họa 1998."
+      },
+      {
+        "id": "cluster_butterfly_tradeoff",
+        "townId": "xom_cang",
+        "topicTitle": "Cái giá của Quỹ Dự phòng",
+        "pastClueId": "clue_past_unmailed_audit",
+        "presentClueId": "clue_present_harbor_meds",
+        "futureClueId": "clue_future_harbor_loss",
+        "resolutionText": "Xác nhận: Ngân sách tỉnh là hữu hạn — cứu đập Khu Mỏ đồng nghĩa với việc tước đi lô thuốc của Xóm Cảng."
+      },
+      {
+        "id": "cluster_seized_funds",
+        "townId": "xom_cang",
+        "topicTitle": "Đường dây Thu hồi Quỹ đen",
+        "pastClueId": "clue_past_secret_warehouse",
+        "presentClueId": "clue_present_seized_safe",
+        "futureClueId": "clue_future_lan_thanks",
+        "resolutionText": "Xác nhận: Quỹ đen từ két sắt Cai Hùng đã được chuyển hướng kịp thời để cứu Trạm Xá Xóm Cảng."
+      }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bưu Điện Xuyên Thời Gian — Ca Đêm 1998</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/tactile-vfx.css" />
+</head>
+<body>
+  <!-- SVG Sprite 10 bóng mờ X-ray -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="broken_blueprint" viewBox="0 0 120 80">
+      <polygon points="8,6 98,6 112,24 106,74 8,74" fill="#1a1410" opacity="0.45"/>
+      <path d="M18,20 H88 M18,35 H96 M18,50 H75 M35,12 V68 M65,12 V68" stroke="#1a1410" stroke-width="1.5" opacity="0.5"/>
+      <path d="M58,24 L94,60 M94,24 L58,60" stroke="#3a0d0d" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    </symbol>
+    <symbol id="cash_envelope" viewBox="0 0 120 80">
+      <rect x="14" y="18" width="88" height="40" rx="2" transform="rotate(-4 58 38)" fill="#1a1410" opacity="0.45"/>
+      <rect x="16" y="22" width="88" height="40" rx="2" transform="rotate(2 60 42)" fill="#1a1410" opacity="0.65"/>
+      <rect x="52" y="20" width="16" height="44" transform="rotate(2 60 42)" fill="#1a1410" opacity="0.9"/>
+      <circle cx="34" cy="42" r="9" fill="#1a1410" opacity="0.4"/>
+      <circle cx="86" cy="42" r="9" fill="#1a1410" opacity="0.4"/>
+    </symbol>
+    <symbol id="dam_photo_torn" viewBox="0 0 120 80">
+      <polygon points="12,10 62,10 55,26 65,42 53,58 60,70 12,70" fill="#1a1410" opacity="0.7"/>
+      <polygon points="68,12 108,12 108,72 66,72 59,60 71,44 61,28" fill="#1a1410" opacity="0.5"/>
+      <path d="M20,52 Q40,38 56,44" stroke="#000" stroke-width="4" fill="none" opacity="0.5"/>
+    </symbol>
+    <symbol id="empty_bottle" viewBox="0 0 120 80">
+      <path d="M28,16 H44 V24 L50,30 V66 H22 V30 L28,24 Z" fill="#1a1410" opacity="0.75"/>
+      <rect x="26" y="11" width="20" height="6" rx="1" fill="#1a1410" opacity="0.95"/>
+      <polygon points="62,28 104,34 100,60 58,54" fill="#1a1410" opacity="0.55"/>
+      <circle cx="65" cy="41" r="2.5" fill="#fff" opacity="0.8"/>
+    </symbol>
+    <symbol id="key_tag" viewBox="0 0 120 80">
+      <rect x="16" y="10" width="84" height="60" fill="#1a1410" opacity="0.45"/>
+      <path d="M26,24 H76 M26,34 H86 M26,44 H64" stroke="#1a1410" stroke-width="2.5" opacity="0.6"/>
+      <polygon points="78,54 72,74 80,69 88,74 82,54" fill="#1a1410" opacity="0.85"/>
+      <circle cx="80" cy="52" r="11" fill="#1a1410" opacity="0.92"/>
+    </symbol>
+    <symbol id="ledger_page" viewBox="0 0 120 80">
+      <rect x="14" y="10" width="92" height="60" fill="#1a1410" opacity="0.45"/>
+      <line x1="14" y1="40" x2="106" y2="40" stroke="#1a1410" stroke-width="3" opacity="0.8"/>
+      <path d="M36,10 V70 M78,10 V70 M92,10 V70" stroke="#1a1410" stroke-width="1.5" opacity="0.6"/>
+    </symbol>
+    <symbol id="medal_badge" viewBox="0 0 120 80">
+      <rect x="14" y="12" width="52" height="56" fill="#1a1410" opacity="0.45"/>
+      <rect x="56" y="22" width="50" height="42" transform="rotate(5 81 43)" fill="#1a1410" opacity="0.7"/>
+      <circle cx="71" cy="42" r="4.5" fill="#000" opacity="0.5"/>
+      <circle cx="82" cy="40" r="5" fill="#000" opacity="0.5"/>
+      <circle cx="93" cy="43" r="4.5" fill="#000" opacity="0.5"/>
+    </symbol>
+    <symbol id="medicine_vial" viewBox="0 0 120 80">
+      <g transform="rotate(-12 45 40)">
+        <path d="M40,22 C40,15 43,12 45,8 C47,12 50,15 50,22 V64 C50,67 40,67 40,64 Z" fill="#1a1410" opacity="0.82"/>
+      </g>
+      <g transform="rotate(-12 68 42)">
+        <path d="M63,24 C63,17 66,14 68,10 C70,14 73,17 73,24 V66 C73,69 63,69 63,66 Z" fill="#1a1410" opacity="0.82"/>
+      </g>
+    </symbol>
+    <symbol id="newspaper_clip" viewBox="0 0 120 80">
+      <polygon points="18,14 102,12 105,64 78,68 48,63 16,67" fill="#1a1410" opacity="0.55"/>
+      <rect x="24" y="20" width="72" height="8" fill="#1a1410" opacity="0.75"/>
+      <rect x="24" y="33" width="32" height="24" fill="#1a1410" opacity="0.65"/>
+      <path d="M62,35 H96 M62,42 H94 M62,49 H96 M62,56 H84" stroke="#1a1410" stroke-width="2.5" opacity="0.65"/>
+    </symbol>
+    <symbol id="receipt_stamp" viewBox="0 0 120 80">
+      <polygon points="16,12 74,12 74,68 16,68" fill="#1a1410" opacity="0.42"/>
+      <circle cx="56" cy="52" r="10" stroke="#1a1410" stroke-width="3" fill="none" opacity="0.7"/>
+      <g transform="rotate(28 82 42)" fill="#0f0b08" opacity="0.95">
+        <circle cx="72" cy="28" r="9"/>
+        <rect x="70" y="36" width="4" height="28"/>
+        <rect x="74" y="52" width="6" height="3.5"/>
+        <rect x="74" y="59" width="7" height="3.5"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="hud">
+    <div class="hud-title">BƯU ĐIỆN XUYÊN THỜI GIAN</div>
+    <div class="hud-stats">
+      <div class="stat">Ca đêm · Thời gian: <strong id="hud-char-date">15/11/1998 (Ca 1)</strong></div>
+      <div class="stat">Ngân quỹ: <strong id="hud-money">35.000đ</strong></div>
+      <div class="stat">Than sưởi: <strong id="hud-heat">-25.000đ/ngày</strong></div>
+      <div class="stat stat-steam">
+        <svg class="hud-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="currentColor" opacity="0.85"/>
+        </svg>
+        Hơi nước: <strong id="hud-steam">2 / 2</strong>
+      </div>
+      <div class="stat">Ngăn kéo: <strong id="hud-drawer">0 / 2</strong></div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-toggle-ambience" class="btn">Âm thanh: Tắt</button>
+      <button id="btn-open-pinboard" class="btn">Bảng Điều Tra (<span id="solved-count">0</span>)</button>
+      <button id="btn-end-day" class="btn btn-primary" title="Xử lý hết thư để kết thúc ca" disabled>Kết thúc ca</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Cột trái: Bao tải & Sổ tay -->
+    <section class="panel panel-left">
+      <div class="box tray-box">
+        <h2>1. Khay Thư Ca Trực <span class="tray-count-pill">(<strong id="sack-count">0</strong>)</span></h2>
+        <p class="muted tray-hint">Bấm thư để xem trước, rồi gửi hoặc giữ qua đêm.</p>
+        <ul id="mail-tray-list" class="tray-list"></ul>
+      </div>
+
+      <div class="box notebook-box">
+        <h2>Sổ Tay Địa Lý & Manh Mối</h2>
+        <div class="notebook-pages">
+          <div class="notes-block">
+            <h3>Bản đồ (Cập nhật)</h3>
+            <ul id="map-notes-list" class="simple-list">
+              <li class="muted">Chưa có cập nhật mới.</li>
+            </ul>
+          </div>
+          <div class="notes-block">
+            <h3>Manh mối đã thu</h3>
+            <ul id="clues-list" class="simple-list">
+              <li class="muted">Chưa mở được manh mối nào.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="debug-panel" class="box debug-box hidden">
+        <h2>State Flags (Debug)</h2>
+        <ul id="flags-debug-list" class="simple-list"></ul>
+      </div>
+      <button id="btn-toggle-debug" type="button" class="debug-toggle-btn" title="Hiện/Ẩn State Flags (F2)">[Debug · F2]</button>
+    </section>
+
+    <!-- Cột giữa: Mặt bàn làm việc -->
+    <section class="panel panel-center">
+      <div class="tools-row">
+        <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0">
+          <div class="tool-badge-row">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 21h6m-3-3v3M7 10a5 5 0 0 1 10 0c0 2-1.2 3.5-2 4.5-.4.5-.5 1-.5 1.5h-5c0-.5-.1-1-.5-1.5C8.2 13.5 7 12 7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div class="tool-title">ĐÈN BÀN <span class="tool-tag">X-RAY</span></div>
+          </div>
+          <div id="lamp-output" class="tool-desc">Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ</div>
+        </div>
+        <div id="zone-magnifier" class="tool-zone tool-magnifier" tabindex="0">
+          <div class="tool-badge-row">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </span>
+            <div class="tool-title">KÍNH LÚP <span class="tool-tag">TEM</span></div>
+          </div>
+          <div id="magnifier-output" class="tool-desc">Kiểm tra tem & dấu bưu điện</div>
+        </div>
+        <div id="zone-kettle" class="tool-zone tool-kettle" tabindex="0">
+          <div class="tool-badge-row">
+            <span class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 10h10v7a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-7zm2-3a3 3 0 0 1 6 0v3H8V7zm8 4h2.5a1.5 1.5 0 0 1 0 3H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <div class="tool-title">ẤM NƯỚC <span class="tool-tag">HƠ NƯỚC</span></div>
+          </div>
+          <div class="steam-bar-wrap"><div id="steam-progress" class="steam-bar"></div></div>
+          <div id="kettle-output" class="tool-desc">Giữ chuột để hơ mở phong bì (-1 hơi nước)</div>
+        </div>
+      </div>
+
+      <div id="desk-stage" class="desk-stage">
+        <div id="steam-particles" class="steam-particles"></div>
+        <div id="desk-sensory-note" class="desk-sensory-note"></div>
+        <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
+        <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
+          <div class="mail-postage-decor" aria-hidden="true">
+            <svg viewBox="0 0 110 64" width="110" height="64">
+              <!-- Dấu bưu điện tròn mờ -->
+              <g opacity="0.28" stroke="#2b2118" fill="none">
+                <circle cx="34" cy="34" r="22" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <circle cx="34" cy="34" r="15" stroke-width="1"/>
+                <path d="M4,28 Q18,22 32,28 M4,35 Q18,29 32,35 M4,42 Q18,36 32,42" stroke-width="1.2"/>
+                <text x="34" y="37" text-anchor="middle" font-size="7" font-family="IBM Plex Mono, monospace" fill="#2b2118" stroke="none">1998</text>
+              </g>
+              <!-- Khung tem thư răng cưa -->
+              <rect x="62" y="6" width="42" height="50" fill="#efe4cc" stroke="#8a6b48" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <rect x="66" y="10" width="34" height="42" fill="none" stroke="#8b261d" stroke-width="1" opacity="0.65"/>
+              <path d="M72,38 L80,24 L87,32 L92,26 L96,38 Z" fill="#8b261d" opacity="0.35"/>
+              <text x="83" y="20" text-anchor="middle" font-size="6.5" font-family="IBM Plex Mono, monospace" fill="#5c4028">BƯU CHÍNH</text>
+            </svg>
+          </div>
+          <div id="envelope-xray-layer" class="envelope-xray-layer">
+            <svg width="210" height="140" viewBox="0 0 120 80">
+              <use id="envelope-xray-use" href="#receipt_stamp"></use>
+            </svg>
+          </div>
+          <div id="stamp-overlay" class="stamp-overlay hidden">ĐÃ PHÂN LOẠI</div>
+          <div class="mail-header">
+            <span id="mail-type-badge" class="badge">ENVELOPE</span>
+            <span id="mail-era-badge" class="badge">FUTURE</span>
+            <span id="mail-reroute-badge" class="badge badge-warn hidden">ĐÃ DÁN NHÃN CHUYỂN HƯỚNG</span>
+          </div>
+          <div class="mail-meta">
+            <div><strong>Từ:</strong> <span id="mail-sender"></span></div>
+            <div><strong>Đến:</strong> <span id="mail-recipient"></span></div>
+            <div><strong>Địa chỉ:</strong> <span id="mail-address"></span></div>
+            <div><strong>Dấu năm:</strong> <span id="mail-year"></span></div>
+          </div>
+
+          <div id="xray-preview" class="xray-preview hidden">
+            <div id="xray-svg-wrap" class="xray-svg-wrap"></div>
+            <div id="xray-hint-text" class="xray-hint-text"></div>
+          </div>
+
+          <div id="mail-body-box" class="mail-body hidden">
+            <strong>Nội dung:</strong>
+            <p id="mail-body-text"></p>
+          </div>
+
+          <div class="mail-actions">
+            <button id="btn-flip-postcard" class="btn hidden">Lật mặt sau (Miễn phí)</button>
+            <button id="btn-inspect-lamp" class="btn">Soi Đèn Bàn</button>
+            <button id="btn-inspect-mag" class="btn">Soi Kính Lúp</button>
+            <button id="btn-steam-hold" class="btn btn-warn">Giữ để Hơ Nước</button>
+          </div>
+
+          <div id="reroute-panel" class="reroute-panel hidden">
+            <label for="reroute-select"><strong>Dán Nhãn Chuyển Hướng (Pricing Kindness):</strong></label>
+            <div class="reroute-row">
+              <select id="reroute-select"></select>
+              <button id="btn-apply-reroute" class="btn btn-danger">Dán nhãn</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cột phải: Hộc phân loại & Ngăn kéo riêng -->
+    <section class="panel panel-right">
+      <div class="box pigeonhole-box">
+        <h2>2. Hộc Thị Trấn</h2>
+        <div id="town-bins" class="bins-list"></div>
+      </div>
+
+      <div class="box drawer-box">
+        <h2>3. Ngăn Kéo Riêng (Tối đa 2)</h2>
+        <p class="muted">Giữ thư qua đêm. Quá 2 thư bị phạt -30.000đ.</p>
+        <div id="zone-drawer" class="drop-zone">Thả vào đây để giữ qua đêm</div>
+        <button id="btn-store-drawer" class="btn" disabled>Cất vào Ngăn kéo</button>
+        <ul id="drawer-list" class="drawer-list"></ul>
+        <div class="drawer-brass-handle" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tổng kết cuối ngày -->
+  <div id="ledger-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Tổng Kết Ca Trực — Ngày <span id="ledger-day">1</span></h2>
+      <div id="ledger-lines" class="ledger-lines"></div>
+      <div class="ledger-total">Ngân quỹ còn lại: <strong id="ledger-balance">0đ</strong></div>
+      <div id="chapter-ending-box" class="ending-box hidden"></div>
+      <div class="modal-actions">
+        <button id="btn-ledger-pinboard" class="btn">Mở Bảng Điều Tra (Pinboard)</button>
+        <button id="btn-next-day" class="btn btn-primary">Sang Ngày Tiếp Theo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bảng Điều Tra (Pinboard — Rule of Three) -->
+  <div id="pinboard-modal" class="modal hidden">
+    <div class="modal-card pinboard-card">
+      <div class="pinboard-header">
+        <div>
+          <h2>Bảng Điều Tra — Hồ Sơ Vụ Án</h2>
+          <p class="muted">Chọn 1 Quá khứ, 1 Hiện tại và 1 Tương lai liên quan để khóa suy luận.</p>
+        </div>
+        <button id="btn-close-pinboard" class="btn">Đóng</button>
+      </div>
+
+      <div class="pinboard-slots">
+        <div class="pin-slot"><strong>QUÁ KHỨ:</strong> <span id="slot-past">Chưa chọn</span></div>
+        <div class="pin-slot"><strong>HIỆN TẠI:</strong> <span id="slot-present">Chưa chọn</span></div>
+        <div class="pin-slot"><strong>TƯƠNG LAI:</strong> <span id="slot-future">Chưa chọn</span></div>
+        <button id="btn-verify-cluster" class="btn btn-primary" disabled>Khóa Suy Luận</button>
+      </div>
+      <div id="pinboard-feedback" class="pinboard-feedback muted"></div>
+
+      <div class="pinboard-columns">
+        <div>
+          <h3>Manh mối đã thu thập</h3>
+          <div id="pinboard-clues" class="pinboard-clues-grid"></div>
+        </div>
+        <div>
+          <h3>Hồ sơ Đã Giải Mã</h3>
+          <div id="pinboard-solved" class="pinboard-solved-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bắt đầu Ca trực: Title Splash -> Mở đầu hoàn cảnh -> Hướng dẫn cách chơi -->
+  <div id="start-shift-modal" class="modal modal-intro-backdrop">
+    <div id="intro-step-splash" class="intro-splash">
+      <div class="intro-splash-actions">
+        <button id="btn-splash-next" type="button" class="btn btn-primary btn-splash-main">Tiếp nhận Ca trực →</button>
+        <button id="btn-splash-skip" type="button" class="btn btn-splash-skip">Bỏ qua hướng dẫn</button>
+      </div>
+    </div>
+
+    <div id="intro-dossier-card" class="modal-card intro-card hidden">
+      <div id="intro-step-story" class="intro-step">
+        <div class="intro-kicker">HỒ SƠ TIẾP NHẬN CA TRỰC · 15/11/1998</div>
+        <h2>Trạm Bưu Điện Liên Huyện — Ca Đêm</h2>
+        <div class="intro-story">
+          <p>Ngoài trời mưa tầm tã suốt từ chiều. Bạn là nhân viên trực đêm duy nhất tại trạm phân loại thư cũ nằm giữa <strong>Khu Mỏ Cũ</strong> và <strong>Xóm Cảng</strong>.</p>
+          <p>Từ vài ngày nay, trong các bao tải thư bắt đầu lẫn những phong bì mang dấu bưu điện không thuộc về hiện tại — có lá đến từ nhiều năm trước, cũng có lá gửi về từ tương lai.</p>
+          <p>Tiền lương bưu cục ít ỏi chỉ đủ trả tiền <strong>than sưởi ấm (25.000đ/đêm)</strong>. Mỗi quyết định giao đúng địa chỉ, dán nhãn chuyển hướng hay bóc trộm thư đều có thể cứu — hoặc đẩy — cả thị trấn vào bi kịch.</p>
+        </div>
+        <div class="modal-actions intro-actions">
+          <button id="btn-intro-next" type="button" class="btn btn-primary">Xem Hướng Dẫn Nghiệp Vụ →</button>
+        </div>
+      </div>
+
+      <div id="intro-step-guide" class="intro-step hidden">
+        <div class="intro-kicker">SỔ TAY NGHIỆP VỤ BƯU TÁ</div>
+        <h2>Hướng Dẫn Nhanh Trước Khi Vào Ca</h2>
+        <ul class="intro-guide-list">
+          <li><strong>1. Chọn &amp; Xem Thư:</strong> Bấm vào bất kỳ bưu phẩm nào ở <em>Khay Thư Ca Trực</em> (bên trái) để đặt lên bàn kiểm tra miễn phí.</li>
+          <li><strong>2. Dùng 3 Dụng Cụ:</strong> Bật <strong>Đèn bàn</strong> rồi rê chuột lên phong bì để soi bóng mờ; dùng <strong>Kính lúp</strong> đọc tem/năm; giữ <strong>Ấm nước</strong> để hơ mở phong bì (tốn <em>Hơi nước</em> mỗi ngày).</li>
+          <li><strong>3. Giao Thư &amp; Giữ Qua Đêm:</strong> Kéo thả hoặc bấm giao thư vào <em>Hộc Thị Trấn</em> (bên phải). Thư chưa kịp xử lý có thể cất vào <em>Ngăn Kéo Riêng</em> (tối đa 2 thư).</li>
+          <li><strong>4. Giải Mã Hồ Sơ:</strong> Thu thập manh mối và mở <em>Bảng Điều Tra</em> trên thanh trên cùng để ghép đủ bộ <strong>Quá khứ – Hiện tại – Tương lai</strong>.</li>
+        </ul>
+        <div class="modal-actions intro-actions">
+          <button id="btn-intro-back" type="button" class="btn">← Đọc lại hoàn cảnh</button>
+          <button id="btn-start-shift" class="btn btn-primary">Bắt đầu Ca trực</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="js/audio-synth.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const debugPanel = document.getElementById("debug-panel");
+      const debugBtn = document.getElementById("btn-toggle-debug");
+      const toggleDebug = () => {
+        if (debugPanel) debugPanel.classList.toggle("hidden");
+      };
+      if (debugBtn) debugBtn.addEventListener("click", toggleDebug);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "F2") {
+          e.preventDefault();
+          toggleDebug();
+        }
+      });
+
+      const stepSplash = document.getElementById("intro-step-splash");
+      const dossierCard = document.getElementById("intro-dossier-card");
+      const btnSplashNext = document.getElementById("btn-splash-next");
+      const btnSplashSkip = document.getElementById("btn-splash-skip");
+      const stepStory = document.getElementById("intro-step-story");
+      const stepGuide = document.getElementById("intro-step-guide");
+      const btnNext = document.getElementById("btn-intro-next");
+      const btnBack = document.getElementById("btn-intro-back");
+
+      if (btnSplashNext && stepSplash && dossierCard) {
+        btnSplashNext.addEventListener("click", () => {
+          stepSplash.classList.add("hidden");
+          dossierCard.classList.remove("hidden");
+        });
+      }
+      if (btnSplashSkip) {
+        btnSplashSkip.addEventListener("click", () => {
+          const startBtn = document.getElementById("btn-start-shift");
+          if (startBtn) startBtn.click();
+        });
+      }
+      if (btnNext && stepStory && stepGuide) {
+        btnNext.addEventListener("click", () => {
+          stepStory.classList.add("hidden");
+          stepGuide.classList.remove("hidden");
+        });
+      }
+      if (btnBack && stepStory && stepGuide) {
+        btnBack.addEventListener("click", () => {
+          stepGuide.classList.add("hidden");
+          stepStory.classList.remove("hidden");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
