@@ -4,9 +4,11 @@
 const FALLBACK_DATA = {
   campaign: {
     economy: {
-      startingMoney: 30,
-      basePayPerItem: 10,
-      dailyHeatingCost: 25,
+      startingMoney: 0,
+      dailyShiftPay: 35,
+      basePayPerItem: 0,
+      dailyHeatingCost: 20,
+      familyGoal: 40,
       dailySteamLimit: 2,
       maxPrivateDrawerItems: 2,
       drawerOverflowPenalty: 30
