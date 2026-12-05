@@ -100,11 +100,38 @@
     return ending;
   }
 
+  function evaluateMapDeduction(deductions, action, points) {
+    if (!Array.isArray(deductions) || !Array.isArray(points)) {
+      return { matched: false, deduction: null };
+    }
+    if (action === "circle" && points.length === 1) {
+      const target = points[0];
+      const hit = deductions.find(
+        (d) => d.action === "circle" && d.target === target
+      );
+      return hit ? { matched: true, deduction: hit } : { matched: false, deduction: null };
+    }
+    if (action === "connect" && points.length === 2 && points[0] !== points[1]) {
+      const set = new Set(points);
+      const hit = deductions.find(
+        (d) =>
+          d.action === "connect" &&
+          Array.isArray(d.points) &&
+          d.points.length === 2 &&
+          set.has(d.points[0]) &&
+          set.has(d.points[1])
+      );
+      return hit ? { matched: true, deduction: hit } : { matched: false, deduction: null };
+    }
+    return { matched: false, deduction: null };
+  }
+
   return {
     evaluateAppearIf,
     buildDaySack,
     getClueDisplayState,
     evaluatePinboardCluster,
+    evaluateMapDeduction,
     resolveChapter1Ending
   };
 });

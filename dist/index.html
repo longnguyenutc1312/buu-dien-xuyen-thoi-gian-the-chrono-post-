@@ -96,6 +96,7 @@
     </div>
     <div class="hud-actions">
       <button id="btn-toggle-ambience" class="btn">Âm thanh: Tắt</button>
+      <button id="btn-open-map" class="btn">Bản Đồ (<span id="map-deduction-count">0</span>/4)</button>
       <button id="btn-open-pinboard" class="btn">Bảng Điều Tra (<span id="solved-count">0</span>)</button>
       <button id="btn-end-day" class="btn btn-primary" title="Xử lý hết thư để kết thúc ca" disabled>Kết thúc ca</button>
     </div>
@@ -114,7 +115,10 @@
         <h2>Sổ Tay Địa Lý & Manh Mối</h2>
         <div class="notebook-pages">
           <div class="notes-block">
-            <h3>Bản đồ (Cập nhật)</h3>
+            <div class="notes-head-row">
+              <h3>Bản đồ (Cập nhật)</h3>
+              <button id="btn-notebook-open-map" type="button" class="btn btn-mini">Mở Bản Đồ</button>
+            </div>
             <ul id="map-notes-list" class="simple-list">
               <li class="muted">Chưa có cập nhật mới.</li>
             </ul>
@@ -294,6 +298,40 @@
         <div>
           <h3>Hồ sơ Đã Giải Mã</h3>
           <div id="pinboard-solved" class="pinboard-solved-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bản Đồ Địa Hình & Bút Chì Đỏ -->
+  <div id="map-modal" class="modal hidden">
+    <div class="modal-card map-card">
+      <div class="pinboard-header">
+        <div>
+          <h2>Bản Đồ Địa Hình &amp; Tuyến Bưu Chính 1998</h2>
+          <p class="muted">Dùng <strong>Bút Chì Đỏ</strong>: bấm 2 địa điểm để nối lộ trình đối chiếu, hoặc bấm 1 địa điểm rồi chọn <em>Khoanh tròn</em> (hoặc bấm đúp) để đánh dấu điểm mù.</p>
+        </div>
+        <button id="btn-close-map" type="button" class="btn">Đóng</button>
+      </div>
+
+      <div class="map-toolbar">
+        <span id="map-selection-hint" class="map-selection-hint">Chọn 1 địa điểm trên bản đồ để bắt đầu vẽ bút chì đỏ.</span>
+        <div class="map-toolbar-actions">
+          <button id="btn-map-circle" type="button" class="btn btn-warn" disabled>Khoanh tròn điểm chọn</button>
+          <button id="btn-map-clear" type="button" class="btn">Xóa nét tạm</button>
+        </div>
+      </div>
+
+      <div id="map-feedback" class="pinboard-feedback muted"></div>
+
+      <div class="map-layout">
+        <div class="map-stage" id="map-stage">
+          <img id="map-bg-img" src="Model_Props 2D/ban_do_dia_hinh_1998.jpg" alt="Bản đồ địa hình và tuyến bưu chính 1998" draggable="false" />
+          <svg id="map-svg-overlay" class="map-svg-overlay" viewBox="0 0 2400 1792" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="map-deductions-side">
+          <h3>Phát hiện Địa hình (<span id="map-side-count">0</span>/4)</h3>
+          <div id="map-deductions-list" class="map-deductions-list"></div>
         </div>
       </div>
     </div>

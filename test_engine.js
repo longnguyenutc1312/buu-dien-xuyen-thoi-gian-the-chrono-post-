@@ -11,7 +11,7 @@ const data = JSON.parse(
 const d1 = ChronoEngine.buildDaySack(data, 1, { dam_warned: false, foreman_exposed: false, clinic_rescued: false });
 const d2 = ChronoEngine.buildDaySack(data, 2, { dam_warned: false, foreman_exposed: false, clinic_rescued: false });
 assert.strictEqual(d1.length, 7, "Day 1 should have 7 letters (4 open, 3 sealed)");
-assert.strictEqual(d2.length, 6, "Day 2 should have 6 letters (3 open, 3 sealed)");
+assert.strictEqual(d2.length, 9, "Day 2 should have 9 letters (6 open, 3 sealed)");
 assert(!d2.some((l) => l.id === "d3_env_future_harbor_tragedy"), "Harbor 2004 tragedy letter must not appear on Day 2");
 
 // 2. Day 3 branching: no intervention
@@ -19,6 +19,10 @@ const d3Default = ChronoEngine.buildDaySack(data, 3, { dam_warned: false, forema
 const d3DefaultIds = d3Default.map((l) => l.id);
 assert(d3DefaultIds.includes("d3_env_dam_collapsed"), "Dam collapses if not warned");
 assert(d3DefaultIds.includes("d3_env_foreman_escaped"), "Foreman escapes if not exposed");
+assert(d3DefaultIds.includes("d3_doc_road_flood_notice"), "Fixed road flood notice appears on Day 3");
+assert(d3DefaultIds.includes("d3_post_batu_storm_rumor"), "Fixed Ba Tu storm rumor appears on Day 3");
+assert(d3DefaultIds.includes("d3_doc_coal_warning"), "Fixed coal warning appears on Day 3");
+assert(d3DefaultIds.includes("d3_doc_checkpoint_truck_log"), "Checkpoint truck log appears when foreman not exposed");
 assert(!d3DefaultIds.includes("d3_env_butterfly_harbor_cut"), "No butterfly harbor cut if dam not warned");
 assert(!d3DefaultIds.includes("d3_env_seized_funds_order"), "No secret order unless both flags true");
 
@@ -37,18 +41,18 @@ assert(d3BothIds.includes("d3_env_foreman_arrested"), "Foreman arrested if expos
 assert(d3BothIds.includes("d3_env_past_secret_warehouse"), "Secret warehouse doc appears");
 assert(d3BothIds.includes("d3_env_seized_funds_order"), "Secret seized funds order appears");
 
-// 4. Day 4 branching: all 4 endings
+// 4. Day 4 branching: all 4 endings (4-piece dossier each)
 const d4A = ChronoEngine.buildDaySack(data, 4, { dam_warned: false, foreman_exposed: false, clinic_rescued: false }).map((l) => l.id);
-assert(d4A.includes("d4_env_ending_a") && d4A.includes("d4_post_epilogue"));
+assert(d4A.includes("d4_env_ending_a") && d4A.includes("d4_letter_personal_a") && d4A.includes("d4_payroll_summary") && d4A.includes("d4_post_epilogue"));
 
 const d4B = ChronoEngine.buildDaySack(data, 4, { dam_warned: true, foreman_exposed: false, clinic_rescued: false }).map((l) => l.id);
-assert(d4B.includes("d4_env_ending_b") && !d4B.includes("d4_env_ending_d"));
+assert(d4B.includes("d4_env_ending_b") && d4B.includes("d4_letter_personal_b") && !d4B.includes("d4_env_ending_d"));
 
 const d4C = ChronoEngine.buildDaySack(data, 4, { dam_warned: false, foreman_exposed: true, clinic_rescued: false }).map((l) => l.id);
-assert(d4C.includes("d4_env_ending_c"));
+assert(d4C.includes("d4_env_ending_c") && d4C.includes("d4_letter_personal_c"));
 
 const d4D = ChronoEngine.buildDaySack(data, 4, { dam_warned: true, foreman_exposed: true, clinic_rescued: true }).map((l) => l.id);
-assert(d4D.includes("d4_env_ending_d") && !d4D.includes("d4_env_ending_b"));
+assert(d4D.includes("d4_env_ending_d") && d4D.includes("d4_letter_personal_d") && !d4D.includes("d4_env_ending_b"));
 
 // 5. Pinboard Rule of Three (including Cluster 3)
 const wrongRes = ChronoEngine.evaluatePinboardCluster(data.pinboard.clusters, [
@@ -88,5 +92,14 @@ assert.strictEqual(ChronoEngine.resolveChapter1Ending({ dam_warned: false, forem
 const endD = ChronoEngine.resolveChapter1Ending({ dam_warned: true, foreman_exposed: true, clinic_rescued: true }, -10);
 assert.strictEqual(endD.id, "ending_d");
 assert(endD.financeNote.length > 0, "Negative money should include finance note");
+
+// 8. Map Red-Pencil Deductions (4 Spatial Deception traps)
+const mapDeds = data.map.deductions;
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["cua_xa_3", "buu_dien"]).deduction.id, "trap_1_shore_lie");
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["buu_dien", "cua_xa_3"]).deduction.id, "trap_1_shore_lie");
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "circle", ["kho_bai_4"]).deduction.id, "trap_2_warehouse_1992");
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "circle", ["nga_ba_tinh_ly"]).deduction.id, "trap_3_escape_highway");
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["nga_ba_tinh_ly", "xom_cang"]).deduction.id, "trap_4_high_road_meds");
+assert.strictEqual(ChronoEngine.evaluateMapDeduction(mapDeds, "connect", ["khu_mo_cu", "xom_cang"]).matched, false);
 
 console.log("ALL CHAPTER 1 ENGINE TESTS PASSED!");

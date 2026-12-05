@@ -38,8 +38,9 @@
   - Vá toàn bộ lỗ hổng logic thời gian: Trần Minh 2004 sống sót mang án tù oan 6 năm (Phương án A, được minh oan ở Kết cục C); thống nhất mốc vỡ đập **02:15 rạng sáng Ngày 4 (18/11)**; đưa thư 2004 của Y sĩ Lan sang Ngày 3 ngay sau thư cảm ơn của Kỹ sư Minh (`appearIf: dam_warned = true`).
   - Nâng cấp Fair-play & Red Herring: vật tư **300/1.000 tấn xi măng PC40**, két sắt Hòa Phát màu rêu, đặt tên **Ông Trọng (Trưởng ban bảo trì)**, thiệp niềm nở của Cai Hùng + tin đồn Anh Sáu (Ngày 1), Biên nhận Nhà xe Thanh Bình lúc **21:30 đêm 17/11** trả 100% tiền mặt tắt đèn pha (Ngày 2), và **Lệnh giải ngân hoàn quỹ khẩn cấp** chuyển hỏa tốc tới *Kho Dược Trung tâm – Chi nhánh Xóm Cảng* (Ngày 3).
   - Chuyển đơn vị hiển thị sang **VNĐ 1998** (`15.000đ / 25.000đ / 30.000đ / 35.000đ`) qua `formatVnd()`.
-  - Thêm motif giác quan không gian kín (`getSensoryMotif()`, `.desk-sensory-note`) và `.stamp-crooked` làm dấu mộc đóng lệch góc khi âm tiền than.
-  - Tạo [Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md) và viết lại [README.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/README.md) chuẩn dự án GitHub.
+  - Thêm motif giác quan không gian kín (`getSensoryMotif()`, `.desk-sensory-note` nổi bật trên nền gỗ) và `.stamp-crooked` làm dấu mộc đóng lệch góc khi âm tiền than.
+  - Việt hóa hoàn toàn nhãn loại bưu phẩm (`PHONG BÌ / BƯU THIẾP / TỜ RƠI`) và niên đại (`QUÁ KHỨ / HIỆN TẠI / TƯƠNG LAI`) trên khay thư, mặt thư và Pinboard.
+  - Tạo [Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md), viết lại [README.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/README.md) chuẩn dự án GitHub, và kiểm thử thực tế qua 4 ngày trực ca trên bản live GitHub Pages.
 - **Responsive Máy tính & Điện thoại + Đóng gói GitHub Pages:**
   - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
   - Đã tạo sẵn thư mục `dist/` (19 file, ~4.74 MB) sạch nhẹ để upload lên GitHub Pages (`longnguyenutc1312/buu-dien-xuyen-thoi-gian-the-chrono-post-`).

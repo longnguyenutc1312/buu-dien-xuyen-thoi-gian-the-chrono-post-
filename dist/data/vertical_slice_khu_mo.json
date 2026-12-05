@@ -74,7 +74,7 @@
         "stampNote": "Tờ rơi thông báo hành chính."
       },
       "body": {
-        "text": "THÔNG BÁO: Từ tháng 10/1998, Trạm Thủy Lợi chuyển về cuối Đường Bình Minh. Kỹ sư trưởng mới nhậm chức là ông Trần Minh.",
+        "text": "THÔNG BÁO: Từ tháng 10/1998, Trạm Thủy Lợi chuyển về đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu). Kỹ sư trưởng mới nhậm chức là ông Trần Minh.",
         "updatesMapNote": "Kỹ sư Trần Minh trực tại Trạm Thủy Lợi (Đường Bình Minh)",
         "hiddenClueId": "clue_present_engineer_post"
       }
@@ -90,10 +90,10 @@
         "recipientName": "Kỹ sư Trần Minh",
         "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
         "postmarkYear": 1998,
-        "stampNote": "Thiệp chúc mừng giấy láng, chữ ký mực xanh nắn nót."
+        "stampNote": "Thiệp chúc mừng giấy láng, dấu tròn Trạm Bưu Điện Liên Huyện đóng lúc 08:15 (15/11/1998)."
       },
       "body": {
-        "text": "Chú Minh mới về nhận công tác, mưa gió lạnh lẽo chú giữ sức khỏe. Tôi đã cho anh em kiểm tra kỹ Cửa xả số 3 để chú yên tâm nhận bàn giao. Chiều rảnh ghé phòng trực làm chén trà nóng với tôi nhé!"
+        "text": "Chú Minh mới về nhận công tác, mưa gió lạnh lẽo chú giữ sức khỏe. Sáng nay lúc 07:30 tôi đã trực tiếp đi bộ men theo bờ Đông lên kiểm tra Cửa xả số 3, thấy khô ráo an toàn rồi mới quay về Bưu Điện gửi thiệp chúc mừng chú lúc 08:15. Chiều rảnh ghé phòng trực làm chén trà nóng với tôi nhé!"
       }
     },
     {
@@ -223,12 +223,64 @@
       "exterior": {
         "senderName": "Nhà xe Thanh Bình",
         "recipientName": "Ông Cai Mỏ Hùng",
-        "addressText": "Nhà riêng cuối Đường Bình Minh, Khu Mỏ Cũ",
+        "addressText": "Nhà riêng đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu), Khu Mỏ Cũ",
         "postmarkYear": 1998,
-        "stampNote": "Phiếu biên nhận mở đóng dấu đỏ của nhà xe."
+        "stampNote": "Phiếu biên nhận mở đóng dấu vuông Trạm Chuyển Tiếp Ngã Ba Tỉnh Lỵ — 17:40 (16/11/1998)."
       },
       "body": {
-        "text": "BIÊN NHẬN ĐẶT XE: Hợp đồng xe tải thùng kín đi tỉnh khác — bốc toàn bộ đồ đạc lúc 21:30 đêm 17/11/1998 bất chấp bão, đã thanh toán đủ 100% bằng tiền mặt, yêu cầu xe tắt đèn pha khi vào ngõ cuối Đường Bình Minh."
+        "text": "BIÊN NHẬN ĐẶT XE: Hợp đồng xe tải thùng kín đi tỉnh khác — bốc toàn bộ đồ đạc lúc 21:30 đêm 17/11/1998 bất chấp bão, đã thanh toán đủ 100% bằng tiền mặt, yêu cầu xe tắt đèn pha khi vào ngõ đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu)."
+      }
+    },
+    {
+      "id": "d2_post_foreman_boat_decoy",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Cai Mỏ Hùng",
+        "recipientName": "Chủ đò Tư Lợi",
+        "addressText": "Bến Cá, Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Bưu thiếp viết tay, dấu tròn Trạm Bưu Điện Liên Huyện — 16/11/1998."
+      },
+      "body": {
+        "text": "Chú Lợi tối mai 17/11 đúng 22:00 giữ giúp tôi một chuyến ghe máy ra cửa biển nhé, tôi có việc gấp về quê vợ bên kia vịnh, trả công gấp đôi. Đừng nói với ai trên mỏ.",
+        "updatesMapNote": "Tin đồn đường thủy: Cai Hùng đặt ghe máy tại Bến Cá (22:00 đêm 17/11) — cần đối chiếu bản đồ với biên nhận xe tải 21:30."
+      }
+    },
+    {
+      "id": "d2_doc_trong_sick_leave",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Ông Nguyễn Văn Trọng",
+        "recipientName": "Ủy Ban Thị Trấn & Ban Quản Lý Thủy Lợi",
+        "addressText": "Trụ sở Ủy Ban Thị Trấn, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Giấy kẻ ngang xé vội từ sổ công tác, dấu tròn Trạm Bưu Điện Liên Huyện — 16:05, 16/11/1998."
+      },
+      "body": {
+        "text": "ĐƠN XIN NGHỈ PHÉP ĐỘT XUẤT: Tôi là Nguyễn Văn Trọng, Trưởng ban bảo trì công trình. Sau khi hoàn tất ký biên bản kiểm tra 'Đạt chuẩn' hạng mục Cửa xả số 3 hôm 15/11, nay bệnh đau dạ dày cũ bất ngờ tái phát nặng. Kính xin cơ quan cho phép nghỉ phép đột xuất từ sáng sớm 17/11/1998 để lên tuyến tỉnh điều trị dài ngày. Mọi việc tại đập xin giao lại cho Kỹ sư Trần Minh phụ trách."
+      }
+    },
+    {
+      "id": "d2_post_sau_wife_clinic",
+      "day": 2,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Chị Hoa (Vợ Anh Sáu)",
+        "recipientName": "Anh Sáu Thợ Hàn",
+        "addressText": "Tổ Cơ Khí, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Giấy vở học sinh gấp làm tư, góc giấy loang nhẹ mùi cồn y tế — dấu Xóm Cảng 18:10, 16/11/1998."
+      },
+      "body": {
+        "text": "Anh Sáu, đêm nay trời trở rét buốt quá, thằng cu Bi nhà mình lên cơn sốt cao, thở khò khè nên em phải bế vội sang Trạm Xá Xóm Cảng rồi. Trong phòng bệnh còn ba cháu nhỏ khác ở Bến Cá cũng bị viêm phổi nặng y hệt. Cô Lan y sĩ bảo đừng lo, tỉnh đã duyệt lô kháng sinh đặc trị, sáng 18/11 thuốc về tới kho là các cháu sẽ qua cơn. Anh trên đập nhớ mặc áo ấm, đừng cãi nhau với ông Hùng nữa nhé. — Vợ anh, Hoa."
       }
     },
     {
@@ -517,7 +569,7 @@
         "recipientName": "Kho bạc Tỉnh (Hoàn quỹ khẩn cấp)",
         "addressText": "Kho bạc Nhà nước Tỉnh",
         "postmarkYear": 1998,
-        "stampNote": "Công văn giấy kraft dày có dấu Hỏa tốc, kẹp lệnh giải ngân tiền mặt.",
+        "stampNote": "Công văn giấy kraft dày có dấu Hỏa tốc — cần đối chiếu bản đồ chọn tuyến đồi cao 6 km tránh vùng ngập lụt.",
         "xrayObject": {
           "shapeId": "cash_envelope",
           "hintText": "Bóng mờ lệnh giải ngân hoàn quỹ khẩn cấp."
@@ -551,6 +603,80 @@
       },
       "body": {
         "text": "Gió bão bên ngoài đang giật rất mạnh, mái tôn kêu ầm ầm. Hết ca trực đêm nay hãy kiểm tra lại toàn bộ Bảng Điều Tra (Pinboard) trước khi bước vào rạng sáng 18/11."
+      }
+    },
+    {
+      "id": "d3_doc_road_flood_notice",
+      "day": 3,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Hạt Giao Thông Huyện",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Giấy đánh máy có dấu đỏ KHẨN, đóng dấu vuông Ngã Ba Tỉnh Lỵ — 19:00, 17/11/1998."
+      },
+      "body": {
+        "text": "THÔNG BÁO PHÂN LUỒNG GIAO THÔNG ĐÊM BÃO: Nước sông hạ lưu dâng nhanh gây ngập sâu quá trục bánh xe trên toàn bộ nhánh đường đất 4 km qua vùng trũng ven sông xuống Bến Cá. Kể từ 19:00 hôm nay, nghiêm cấm mọi phương tiện đi vào tuyến này. Các chuyến xe bưu chính hoặc cứu trợ xuống Xóm Cảng bắt buộc xuất phát từ Ngã Ba Tỉnh Lỵ, vòng theo tuyến đường đồi cao 6 km phía Đông qua khu vực Trạm Xá.",
+        "updatesMapNote": "Đêm 3: Nhánh đường đất 4 km đã ngập sâu — tuyến duy nhất xuống Xóm Cảng là đường đồi cao 6 km từ Ngã Ba Tỉnh Lỵ."
+      }
+    },
+    {
+      "id": "d3_post_batu_storm_rumor",
+      "day": 3,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Bà Tư Tạp Hóa",
+        "recipientName": "Chị Lan (Con gái trên tỉnh)",
+        "addressText": "Phố Ga, Tỉnh Lỵ",
+        "postmarkYear": 1998,
+        "stampNote": "Mép bưu thiếp ẩm nước mưa, chữ viết run vì lạnh — dấu tròn Trạm Bưu Điện 20:15, 17/11/1998."
+      },
+      "body": {
+        "text": "Con gái, ngoài này mưa gõ mái tôn rát tai cả buổi tối. Mẹ đóng chặt cửa hàng từ chập tối rồi mà vẫn nghe rõ tiếng nước rì rầm vọng từ phía chân đập, nghe lạnh sống lưng lắm. Lúc nãy hé cửa sổ nhìn về phía đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu), mẹ thấy có ánh đèn pin lập lòe quanh Kho Bãi Số 4 rồi tắt ngấm — mưa bão thế này ai lại lọ mọ ra kho làm gì không biết?"
+      }
+    },
+    {
+      "id": "d3_doc_coal_warning",
+      "day": 3,
+      "itemType": "flyer",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Bưu Cục Liên Huyện",
+        "recipientName": "Nhân viên Trực Ca Đêm",
+        "addressText": "Phòng Trực Ban, Trạm Bưu Điện",
+        "postmarkYear": 1998,
+        "stampNote": "Phiếu in rô-nê-ô xám nhạt bám bụi than — 21:00, 17/11/1998."
+      },
+      "body": {
+        "text": "THÔNG BÁO CA TRỰC ĐÊM 17/11: Nhiệt độ đêm nay xuống dưới 10°C. Định mức cấp than sưởi giữ nguyên 25.000đ/đêm. Lưu ý: Nhân viên có biên bản vi phạm nghiệp vụ (chuyển hướng sai tuyến, phạt 15.000đ/lần) sẽ bị khấu trừ trực tiếp vào sổ lương tuần và không được duyệt ứng trước tiền than dự phòng."
+      }
+    },
+    {
+      "id": "d3_doc_checkpoint_truck_log",
+      "day": 3,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsFalse": [
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Trạm Gác Ngã Ba Tỉnh Lỵ",
+        "recipientName": "Ban Chỉ Huy Giao Thông Huyện",
+        "addressText": "Ngã Ba Tỉnh Lỵ",
+        "postmarkYear": 1998,
+        "stampNote": "Tờ báo cáo giao ban xé từ sổ trực gác — dấu vuông Ngã Ba Tỉnh Lỵ 21:45, 17/11/1998."
+      },
+      "body": {
+        "text": "TRÍCH NHẬT KÝ TRẠM GÁC NGÃ BA TỈNH LỴ (21:35 — 17/11/1998): Ghi nhận một xe tải thùng kín 3,5 tấn (biển số nhà xe Thanh Bình) chạy tốc độ cao từ hướng Đường Bình Minh ra Quốc lộ, tắt hoàn toàn đèn pha cho tới khi qua khỏi ngã ba mới bật lại rồi rẽ thẳng hướng Đi Tỉnh Lỵ. Do không có lệnh chốt chặn từ Thanh tra Tỉnh, tổ trực đã cho xe lưu thông."
       }
     },
     {
@@ -668,20 +794,134 @@
       }
     },
     {
-      "id": "d4_post_epilogue",
+      "id": "d4_letter_personal_a",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "future",
+      "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsFalse": [
+          "dam_warned",
+          "foreman_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Tòa Án Nhân Dân Tỉnh",
+        "recipientName": "Hồ sơ Lưu trữ Trạm Bưu Điện",
+        "addressText": "Khu Mỏ Cũ",
+        "postmarkYear": 2004,
+        "stampNote": "Trích lục bản án giấy trắng dày (2004), góc giấy ghi chú bút chì mờ."
+      },
+      "body": {
+        "text": "TRÍCH LỤC BẢN ÁN (2004): Tòa án Tỉnh tuyên phạt bị cáo Trần Minh 6 năm tù giam về tội Thiếu trách nhiệm gây hậu quả nghiêm trọng trong vụ vỡ Cửa xả số 3 ngày 18/11/1998. Dòng chữ bút chì mờ bên lề của chính anh: 'Đáng lẽ mình không nên tin chén trà nóng sáng hôm đó.'"
+      }
+    },
+    {
+      "id": "d4_letter_personal_b",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned"
+        ],
+        "allFlagsFalse": [
+          "clinic_rescued"
+        ]
+      },
+      "exterior": {
+        "senderName": "Chị Hoa (Vợ Anh Sáu)",
+        "recipientName": "Anh Sáu Thợ Hàn",
+        "addressText": "Trạm Xá Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Tờ giấy nhòe nước mắt và mùi cồn y tế — đóng dấu khẩn sáng 18/11/1998."
+      },
+      "body": {
+        "text": "Anh Sáu ơi, đập trên ấy giữ được rồi mà sao dưới này thuốc không về... Thằng cu Bi và ba cháu Bến Cá không đợi được đến sáng anh ạ. Cô Lan khóc ngất bên kho thuốc trống không."
+      }
+    },
+    {
+      "id": "d4_letter_personal_c",
       "day": 4,
       "itemType": "postcard",
       "era": "present",
       "townId": "khu_mo",
+      "appearIf": {
+        "allFlagsTrue": [
+          "foreman_exposed"
+        ],
+        "allFlagsFalse": [
+          "dam_warned"
+        ]
+      },
       "exterior": {
-        "senderName": "Trưởng Bưu Cục",
-        "recipientName": "Nhân viên trực đêm",
-        "addressText": "Trạm Bưu Điện Liên Huyện",
-        "postmarkYear": 1998,
-        "stampNote": "Thẻ tổng kết ca trực."
+        "senderName": "Tòa Án Nhân Dân Tỉnh",
+        "recipientName": "Kỹ sư Trần Minh",
+        "addressText": "Bệnh xá Huyện, Khu Mỏ Cũ",
+        "postmarkYear": 1999,
+        "stampNote": "Công văn minh oan đóng dấu đỏ Quốc huy."
       },
       "body": {
-        "text": "Ca trực Chương 1 (15–18/11/1998) kết thúc tại đây. Hãy kiểm tra lại Pinboard và tổng kết ca để xem kết cục bạn đã tạo ra."
+        "text": "THÔNG BÁO MINH OAN (1999): Căn cứ hồ sơ kiểm toán năm 1993 thu giữ từ két sắt Hòa Phát của bị cáo Hùng tại Ngã Ba Tỉnh Lỵ, cơ quan điều tra chính thức đình chỉ bị can và minh oan hoàn toàn cho Kỹ sư Trần Minh."
+      }
+    },
+    {
+      "id": "d4_letter_personal_d",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "future",
+      "townId": "xom_cang",
+      "appearIf": {
+        "allFlagsTrue": [
+          "dam_warned",
+          "foreman_exposed",
+          "clinic_rescued"
+        ]
+      },
+      "exterior": {
+        "senderName": "Y sĩ Lan",
+        "recipientName": "Người gác đêm Trạm Bưu Điện",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 2004,
+        "stampNote": "Giấy trắng khô ráo (2004), thơm nhẹ mùi trà nhài và dầu khuynh diệp ấm."
+      },
+      "body": {
+        "text": "Gửi người gác đêm năm xưa, sáu năm đã trôi qua kể từ đêm bão 18/11 ấy. Đập Khu Mỏ vẫn đứng vững, kẻ tham lam đã trả giá, và cả bốn đứa trẻ Bến Cá ngày đó giờ đều đã cắp sách tới trường — thằng cu Bi nhà anh Sáu thợ hàn nay đã cao gần bằng mẹ nó rồi. Chuyến xe hỏa tốc sáng hôm ấy vòng qua tuyến đồi cao 6 km kịp giao thuốc cứu sống cả Trạm Xá. Cảm ơn bạn đã lặng lẽ gánh lấy cái lạnh thay cho cả hai thị trấn này."
+      }
+    },
+    {
+      "id": "d4_payroll_summary",
+      "day": 4,
+      "itemType": "flyer",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Kế toán Bưu Cục Liên Huyện",
+        "recipientName": "Nhân viên Trực Ca Đêm",
+        "addressText": "Phòng Trực Ban, Trạm Bưu Điện",
+        "postmarkYear": 1998,
+        "stampNote": "Mẫu bảng kê kế toán kẻ ô xanh — đóng dấu tròn Trạm Bưu Điện Liên Huyện."
+      },
+      "body": {
+        "text": "PHIẾU QUYẾT TOÁN CA TRỰC ĐÊM (15/11 – 18/11/1998)\n• Tổng thu công phân loại thư: +{totalPay}\n• Khấu trừ than sưởi (4 đêm × 25.000đ): -{totalHeat}\n• Phạt nghiệp vụ chuyển hướng (Re-routing): -{totalPenalty}\n• Thực lĩnh cuối kỳ: {balance}{financeNote}"
+      }
+    },
+    {
+      "id": "d4_post_epilogue",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Trạm Ga Xép Đèo Mây",
+        "recipientName": "Người giữ dấu Trạm Liên Huyện",
+        "addressText": "Trạm Bưu Điện Liên Huyện",
+        "postmarkYear": 1989,
+        "stampNote": "Phong bì giấy đen sẫm bám bụi than đá mịn — dấu bưu cục lạ: GA XÉP ĐÈO MÂY (12/1989)."
+      },
+      "body": {
+        "text": "Gửi người giữ dấu Trạm Liên Huyện: Chuyến tàu đêm số 04 tối nay sẽ không bao giờ tới ga cuối nếu anh không bóc lá thư nằm dưới đáy túi bưu phẩm tiếp theo. (Hết Chương 1 — Hẹn gặp ở Chương 2: Ga Xép Đèo Mây.)"
       }
     }
   ],
@@ -798,6 +1038,94 @@
         "presentClueId": "clue_present_seized_safe",
         "futureClueId": "clue_future_lan_thanks",
         "resolutionText": "Xác nhận: Quỹ đen từ két sắt Cai Hùng đã được chuyển hướng kịp thời để cứu Trạm Xá Xóm Cảng."
+      }
+    ]
+  },
+  "map": {
+    "image": "Model_Props 2D/ban_do_dia_hinh_1998.jpg",
+    "viewBox": "0 0 2400 1792",
+    "hotspots": [
+      {
+        "id": "cua_xa_3",
+        "label": "Cửa Xả Số 3",
+        "x": 1080,
+        "y": 290
+      },
+      {
+        "id": "khu_mo_cu",
+        "label": "Khu Mỏ Cũ",
+        "x": 630,
+        "y": 310
+      },
+      {
+        "id": "kho_bai_4",
+        "label": "Kho Bãi Số 4",
+        "x": 945,
+        "y": 730
+      },
+      {
+        "id": "cau_ha_luu",
+        "label": "Cầu Hạ Lưu",
+        "x": 705,
+        "y": 845
+      },
+      {
+        "id": "buu_dien",
+        "label": "Trạm Bưu Điện Liên Huyện",
+        "x": 1545,
+        "y": 865
+      },
+      {
+        "id": "nga_ba_tinh_ly",
+        "label": "Ngã Ba Tỉnh Lỵ",
+        "x": 2020,
+        "y": 815
+      },
+      {
+        "id": "xom_cang",
+        "label": "Xóm Cảng / Trạm Xá",
+        "x": 1210,
+        "y": 1580
+      }
+    ],
+    "deductions": [
+      {
+        "id": "trap_1_shore_lie",
+        "action": "connect",
+        "points": [
+          "cua_xa_3",
+          "buu_dien"
+        ],
+        "title": "Bẫy 1: Lộ trình bất khả thi (7 km trong 45 phút)",
+        "summary": "Bờ Đông Cửa xả số 3 bị vách núi chặn kín. Đường đất vòng qua Cầu Hạ Lưu tới Trạm Bưu Điện dài 5 km + 2 km = 7 km — Cai Hùng không thể đi bộ trong 45 phút!",
+        "mapNote": "Bút chì đỏ: Bờ Đông Cửa xả số 3 không có đường; Cai Hùng nói dối về giờ đi bộ lúc 07:30."
+      },
+      {
+        "id": "trap_2_warehouse_1992",
+        "action": "circle",
+        "target": "kho_bai_4",
+        "title": "Bẫy 2: Điểm mù [Khu Phố Cũ 1992]",
+        "summary": "Kho Bãi Số 4 (nơi giấu 300 tấn xi măng PC40) nằm trong ranh giới [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu, không phải rìa Đông Đường Bình Minh.",
+        "mapNote": "Bút chì đỏ: Kho Bãi Số 4 nằm trong [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu."
+      },
+      {
+        "id": "trap_3_escape_highway",
+        "action": "circle",
+        "target": "nga_ba_tinh_ly",
+        "title": "Bẫy 3: Tuyến thoát thân duy nhất bằng xe tải (21:30)",
+        "summary": "Chỉ có Đường Bình Minh → Ngã Ba Tỉnh Lỵ (dấu vuông) là Đường nhựa 2 vạch đủ khổ cho xe tải thùng kín 3,5 tấn; nhánh xuống Bến Cá là đường đất/đê hẹp.",
+        "mapNote": "Bút chì đỏ: Chốt chặn hướng Ngã Ba Tỉnh Lỵ (Đường nhựa) — loại trừ hướng Bến Cá."
+      },
+      {
+        "id": "trap_4_high_road_meds",
+        "action": "connect",
+        "points": [
+          "nga_ba_tinh_ly",
+          "xom_cang"
+        ],
+        "title": "Bẫy 4: Tuyến đồi cao 6 km giao thuốc hỏa tốc",
+        "summary": "Nhánh 4 km qua đồng trũng bị ngập lụt. Xe bưu chính chở thuốc về Trạm Xá – Xóm Cảng bắt buộc vòng tuyến đồi cao 6 km từ Ngã Ba Tỉnh Lỵ.",
+        "mapNote": "Bút chì đỏ: Tuyến giao thuốc an toàn qua đồi cao phía Đông (6 km) tới Trạm Xá Xóm Cảng."
       }
     ]
   }

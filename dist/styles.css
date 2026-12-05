@@ -1584,3 +1584,197 @@ body::after {
     width: 100%;
   }
 }
+
+/* ===== BẢN ĐỒ ĐỊA HÌNH & BÚT CHÌ ĐỎ ===== */
+.notes-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-mini {
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.map-card {
+  width: min(1140px, 96vw);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(45, 34, 24, 0.08);
+  border: 1px dashed rgba(120, 90, 58, 0.4);
+  border-radius: 6px;
+}
+
+.map-selection-hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: #3f2b1d;
+}
+
+.map-toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 14px;
+  align-items: start;
+  overflow-y: auto;
+}
+
+.map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2400 / 1792;
+  background: #e8dec9;
+  border: 2px solid #7d5b3b;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.map-stage img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.map-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-hotspot-group {
+  cursor: pointer;
+}
+
+.map-hotspot-hit {
+  fill: transparent;
+}
+
+.map-hotspot-ring {
+  fill: rgba(255, 248, 232, 0.65);
+  stroke: #8f1d1d;
+  stroke-width: 6;
+  transition: transform 0.15s ease, fill 0.15s ease, stroke-width 0.15s ease;
+}
+
+.map-hotspot-dot {
+  fill: #b42318;
+}
+
+.map-hotspot-group:hover .map-hotspot-ring {
+  fill: rgba(254, 226, 226, 0.9);
+  stroke-width: 9;
+}
+
+.map-hotspot-group.is-selected .map-hotspot-ring {
+  fill: rgba(254, 202, 202, 0.92);
+  stroke: #dc2626;
+  stroke-width: 11;
+}
+
+.map-hotspot-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  fill: #2d1b10;
+  paint-order: stroke;
+  stroke: rgba(248, 241, 225, 0.92);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.red-pencil-line {
+  fill: none;
+  stroke: #c81e1e;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 28 14;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.red-pencil-line.is-solved {
+  stroke-dasharray: none;
+  stroke: #b91c1c;
+}
+
+.red-pencil-circle {
+  fill: rgba(220, 38, 38, 0.08);
+  stroke: #c81e1e;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.map-deductions-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(247, 239, 222, 0.72);
+  border: 1px solid rgba(132, 100, 68, 0.35);
+  border-radius: 6px;
+  padding: 10px 12px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.map-deductions-side h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.map-deductions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-deduction-item {
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid rgba(132, 100, 68, 0.3);
+  background: rgba(255, 252, 245, 0.7);
+  font-size: 12px;
+}
+
+.map-deduction-item.is-found {
+  border-color: #b91c1c;
+  background: rgba(254, 242, 242, 0.92);
+}
+
+.map-deduction-item strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #7f1d1d;
+}
+
+@media (max-width: 960px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+}
