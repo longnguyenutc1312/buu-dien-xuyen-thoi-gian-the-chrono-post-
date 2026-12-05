@@ -40,10 +40,13 @@
   - Chuyển đơn vị hiển thị sang **VNĐ 1998** (`15.000đ / 25.000đ / 30.000đ / 35.000đ`) qua `formatVnd()`.
   - Thêm motif giác quan không gian kín (`getSensoryMotif()`, `.desk-sensory-note` nổi bật trên nền gỗ) và `.stamp-crooked` làm dấu mộc đóng lệch góc khi âm tiền than.
   - Việt hóa hoàn toàn nhãn loại bưu phẩm (`PHONG BÌ / BƯU THIẾP / TỜ RƠI`) và niên đại (`QUÁ KHỨ / HIỆN TẠI / TƯƠNG LAI`) trên khay thư, mặt thư và Pinboard.
-  - Tạo [Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md), viết lại [README.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/README.md) chuẩn dự án GitHub, và kiểm thử thực tế qua 4 ngày trực ca trên bản live GitHub Pages.
-- **Responsive Máy tính & Điện thoại + Đóng gói GitHub Pages:**
+  - Tạo [Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md), viết lại [README.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/README.md) chuẩn dự án GitHub, và kiểm thử thực tế qua 4 ngày trực ca trên bản live.
+- **Bản đồ Địa hình 1998, Cơ chế Bút chì đỏ & Cân bằng nhịp độ Đêm 2–4:**
+  - Tích hợp bản đồ [ban_do_dia_hinh_1998.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/ban_do_dia_hinh_1998.jpg) với 7 hotspot tương tác và cơ chế **Bút chì đỏ** (nối 2 điểm / khoanh tròn 1 điểm) để lật tẩy **4 cái bẫy Spatial Deception** (`evaluateMapDeduction` trong `engine.js`).
+  - Nâng cấp nhịp độ Chương 1: Đêm 2 lên **9 bưu phẩm** (thêm mồi nhử Bến Cá, đơn nghỉ ốm ông Trọng, thư Chị Hoa vợ Anh Sáu), Đêm 3 thêm **3 bưu phẩm nền cố định + nhật ký Ngã Ba Tỉnh Lỵ**, Đêm 4 thành **Hồ sơ Tổng kết 4 mảnh** (Công văn + Thư cá nhân + Phiếu quyết toán lương động + Phong bì Teaser Chương 2 *Ga Xép Đèo Mây*).
+- **Responsive Máy tính & Điện thoại + Đóng gói Web:**
   - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
-  - Đã tạo sẵn thư mục `dist/` (19 file, ~4.74 MB) sạch nhẹ để upload lên GitHub Pages (`longnguyenutc1312/buu-dien-xuyen-thoi-gian-the-chrono-post-`).
+  - Đã đóng gói `dist/` và triển khai live tự động qua **Cloudflare Pages** (`https://tram-1998.pages.dev`, build output `dist` từ nhánh `main`) song song với `gh-pages`.
 
 ---
 
