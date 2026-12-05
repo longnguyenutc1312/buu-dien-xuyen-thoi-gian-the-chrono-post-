@@ -255,6 +255,13 @@ function returnActiveDrawerItemIfNeeded() {
   }
 }
 
+function scrollDeskIntoViewOnMobile() {
+  if (window.innerWidth <= 960) {
+    const desk = document.getElementById("desk-stage");
+    if (desk) desk.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
 function selectMailFromTray(index) {
   const picked = state.sack[index];
   if (!picked) return;
@@ -263,6 +270,7 @@ function selectMailFromTray(index) {
   if (audioSynth) audioSynth.playPaper(picked.era);
   resetToolOutputs();
   renderAll();
+  scrollDeskIntoViewOnMobile();
 }
 
 function removeActiveMailFromTray() {
@@ -532,6 +540,7 @@ function pullFromDrawer(index) {
   state.activeMail = picked;
   resetToolOutputs();
   renderAll();
+  scrollDeskIntoViewOnMobile();
 }
 
 function getProjectedLedger(coalLitTonight) {
@@ -810,9 +819,9 @@ function renderAll() {
   document.getElementById("drawer-list").innerHTML = state.drawer
     .map(
       (d, idx) => `
-      <li class="drawer-item">
+      <li class="drawer-item" onclick="pullFromDrawer(${idx})">
         <span>${d.exterior.recipientName} (${d.exterior.postmarkYear})</span>
-        <button class="btn" onclick="pullFromDrawer(${idx})">Lấy ra</button>
+        <button type="button" class="btn" onclick="event.stopPropagation(); pullFromDrawer(${idx})">Lấy ra</button>
       </li>`
     )
     .join("");
@@ -1256,6 +1265,8 @@ function bindEvents() {
   document.getElementById("btn-flip-postcard").addEventListener("click", flipPostcard);
   document.getElementById("btn-apply-reroute").addEventListener("click", applyReroute);
   document.getElementById("btn-store-drawer").addEventListener("click", storeInDrawer);
+  const zoneDrawer = document.getElementById("zone-drawer");
+  if (zoneDrawer) zoneDrawer.addEventListener("click", storeInDrawer);
   document.getElementById("btn-end-day").addEventListener("click", endDay);
   document.getElementById("btn-open-pinboard").addEventListener("click", openPinboard);
   document.getElementById("btn-close-pinboard").addEventListener("click", closePinboard);

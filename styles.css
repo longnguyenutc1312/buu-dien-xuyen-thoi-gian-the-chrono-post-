@@ -1474,6 +1474,19 @@ body::after {
   .tray-list {
     max-height: 280px;
   }
+
+  .drawer-box {
+    flex: none;
+    min-height: auto;
+    padding-bottom: 26px;
+  }
+
+  .drawer-list {
+    flex: none;
+    min-height: auto;
+    max-height: none;
+    overflow: visible;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1485,11 +1498,14 @@ body::after {
 
   .hud-actions {
     width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
     justify-content: space-between;
   }
 
   .hud-actions .btn {
-    flex: 1;
+    flex: 1 1 calc(33% - 6px);
+    min-width: 96px;
     text-align: center;
     padding: 8px 6px;
     font-size: 12px;
@@ -1551,8 +1567,17 @@ body::after {
 
   .mail-actions .btn,
   .town-bin .btn,
-  #btn-store-drawer {
-    min-height: 38px;
+  #btn-store-drawer,
+  .drawer-item,
+  .drawer-item .btn,
+  .tray-item {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+
+  .drop-zone {
+    cursor: pointer;
+    touch-action: manipulation;
   }
 
   .town-bin {
