@@ -243,7 +243,8 @@
           "targetLabel": "Góc mảnh giấy vẽ của bé An",
           "revealedText": "Nét bút sáp nguệch ngoạc: \"Bố ơi gửi áo ấm cho con nha\" — vẽ hình bố đứng cạnh lò than bưu điện."
         }
-      ]
+      ],
+      "isPersonalMail": true
     },
     {
       "id": "d2_post_three_clue_street",
@@ -674,7 +675,8 @@
       },
       "body": {
         "text": "Đêm nay ngoài này rét buốt quá, bé An cứ hỏi bao giờ bố gửi tiền mua áo mới về. Anh nhớ đốt đủ than nhé, đừng tiết kiệm quá kẻo ốm."
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "d3_env_seized_funds_order",
@@ -779,7 +781,8 @@
       },
       "body": {
         "text": "THÔNG BÁO CA TRỰC ĐÊM 17/11: Nhiệt độ đêm nay xuống dưới 10°C. Định mức cấp than sưởi giữ nguyên 20.000đ/đêm (nhân viên có quyền tự tắt lò than cuối ca nếu muốn tiết kiệm, tự chịu trách nhiệm sức khỏe). Lưu ý: Phạt chuyển hướng sai tuyến (15.000đ/lần) sẽ bị khấu trừ trực tiếp vào sổ lương tuần."
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "d3_doc_checkpoint_truck_log",
@@ -1029,7 +1032,8 @@
       },
       "body": {
         "text": "PHIẾU QUYẾT TOÁN CA TRỰC ĐÊM (15/11 – 18/11/1998)\n• Lương trực đêm (4 ca × 35.000đ): +{totalPay}\n• Chi phí than sưởi đã đốt ({coalNights}/4 đêm): -{totalHeat}\n• Phạt chuyển hướng (Re-routing): -{totalPenalty}\n• Quỹ gửi về cho bé An: {familySent} / 40.000đ\n• Tiền dư cuối kỳ: {balance}{financeNote}"
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "d4_post_epilogue",
@@ -1064,7 +1068,8 @@
       },
       "body": {
         "text": "{familyEpilogueNote}"
-      }
+      },
+      "isPersonalMail": true
     }
   ],
   "pinboard": {

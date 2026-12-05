@@ -501,6 +501,7 @@ function applyReroute() {
 
 function sortActiveMailToTown(townId) {
   if (!state.activeMail) return;
+  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) return;
   const mail = state.activeMail;
 
   if (mail._rerouted) {
@@ -514,6 +515,18 @@ function sortActiveMailToTown(townId) {
   }
 
   triggerStampAndShake(mail._rerouted ? "CHUYỂN HƯỚNG" : "ĐÃ PHÂN LOẠI", Boolean(mail._rerouted));
+  setTimeout(() => {
+    removeActiveMailFromTray();
+    state.activeMail = null;
+    resetToolOutputs();
+    renderAll();
+  }, 150);
+}
+
+function keepPersonalMail() {
+  if (!state.activeMail) return;
+  if (!(state.activeMail.isPersonalMail || state.activeMail.isFamilyMail)) return;
+  triggerStampAndShake("CẤT TÚI CÁ NHÂN", false);
   setTimeout(() => {
     removeActiveMailFromTray();
     state.activeMail = null;
@@ -786,8 +799,13 @@ function renderAll() {
     updateMusicMood();
 
     const isEnv = m.itemType === "envelope";
+    const isPersonal = Boolean(m.isPersonalMail || m.isFamilyMail);
     document.getElementById("btn-flip-postcard").classList.toggle("hidden", isEnv || m._opened);
     document.getElementById("btn-steam-hold").classList.toggle("hidden", !isEnv || m._opened);
+    const btnKeepPersonal = document.getElementById("btn-keep-personal");
+    if (btnKeepPersonal) {
+      btnKeepPersonal.classList.toggle("hidden", !(isPersonal && m._opened));
+    }
 
     const reroutePanel = document.getElementById("reroute-panel");
     if (m.rerouteOptions && m.rerouteOptions.length > 0 && !m._rerouted) {
@@ -801,6 +819,7 @@ function renderAll() {
   }
 
   // Render town bins
+  const disableTownBins = !state.activeMail || Boolean(state.activeMail.isPersonalMail || state.activeMail.isFamilyMail);
   document.getElementById("town-bins").innerHTML = state.data.campaign.towns
     .map(
       (t) => `
@@ -809,7 +828,7 @@ function renderAll() {
           <strong>${t.name}</strong>
           <div class="muted">${t.id}</div>
         </div>
-        <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${state.activeMail ? "" : "disabled"}>Giao vào hộc</button>
+        <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${disableTownBins ? "disabled" : ""}>Giao vào hộc</button>
       </div>`
     )
     .join("");
@@ -1263,6 +1282,8 @@ function bindEvents() {
   document.getElementById("btn-inspect-lamp").addEventListener("click", inspectLamp);
   document.getElementById("btn-inspect-mag").addEventListener("click", () => inspectMagnifier());
   document.getElementById("btn-flip-postcard").addEventListener("click", flipPostcard);
+  const btnKeepPersonal = document.getElementById("btn-keep-personal");
+  if (btnKeepPersonal) btnKeepPersonal.addEventListener("click", keepPersonalMail);
   document.getElementById("btn-apply-reroute").addEventListener("click", applyReroute);
   document.getElementById("btn-store-drawer").addEventListener("click", storeInDrawer);
   const zoneDrawer = document.getElementById("zone-drawer");
