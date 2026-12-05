@@ -2,7 +2,7 @@
 
 > **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
 > **Cập nhật lần cuối:** 2026-12-05  
-> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Diegetic UI 1998, Game Feel, Ảnh Intro, Nhạc nền Noir + Âm thanh môi trường, Responsive Máy tính & Điện thoại, và bản `dist/` sẵn sàng cho GitHub Pages**. Chưa làm Giai đoạn 5 & 6.
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Diegetic UI 1998, Game Feel, Ảnh Intro, Nhạc nền Noir + Âm thanh môi trường, Responsive, Nâng cấp Chương 1 Fair-play & Tiền tệ VNĐ 1998, Tài liệu cốt truyện, `README.md` và `dist/` trên GitHub**. Sẵn sàng bước vào **Giai đoạn 5**.
 
 ---
 
@@ -34,6 +34,12 @@
 - **Màn hình Mở đầu, Nhạc nền & Âm thanh môi trường:**
   - Màn hình bìa dùng ảnh `Model_Props 2D/Dr.Watermark_Gemini_1796460877715.jpg` (bản đã xóa watermark), có nút `Tiếp nhận Ca trực →` (xem hoàn cảnh → hướng dẫn 4 bước → `Bắt đầu Ca trực`) và nút `Bỏ qua hướng dẫn`.
   - Nhạc nền Noir 1998 (`Dm9 -> Bbmaj7 -> Gm7 -> A7`), mưa + đồng hồ `1Hz`, và âm thanh môi trường ngẫu nhiên (xe chạy qua, còi xe xa, chim đêm/cú kêu). Nút âm thanh rút gọn thành bật/tắt duy nhất (`Âm thanh: Bật` / `Âm thanh: Tắt`).
+- **Nâng cấp Chương 1 chuẩn Fair-play, Tiền tệ 1998 & Motif Cái lạnh:**
+  - Vá toàn bộ lỗ hổng logic thời gian: Trần Minh 2004 sống sót mang án tù oan 6 năm (Phương án A, được minh oan ở Kết cục C); thống nhất mốc vỡ đập **02:15 rạng sáng Ngày 4 (18/11)**; đưa thư 2004 của Y sĩ Lan sang Ngày 3 ngay sau thư cảm ơn của Kỹ sư Minh (`appearIf: dam_warned = true`).
+  - Nâng cấp Fair-play & Red Herring: vật tư **300/1.000 tấn xi măng PC40**, két sắt Hòa Phát màu rêu, đặt tên **Ông Trọng (Trưởng ban bảo trì)**, thiệp niềm nở của Cai Hùng + tin đồn Anh Sáu (Ngày 1), Biên nhận Nhà xe Thanh Bình lúc **21:30 đêm 17/11** trả 100% tiền mặt tắt đèn pha (Ngày 2), và **Lệnh giải ngân hoàn quỹ khẩn cấp** chuyển hỏa tốc tới *Kho Dược Trung tâm – Chi nhánh Xóm Cảng* (Ngày 3).
+  - Chuyển đơn vị hiển thị sang **VNĐ 1998** (`15.000đ / 25.000đ / 30.000đ / 35.000đ`) qua `formatVnd()`.
+  - Thêm motif giác quan không gian kín (`getSensoryMotif()`, `.desk-sensory-note`) và `.stamp-crooked` làm dấu mộc đóng lệch góc khi âm tiền than.
+  - Tạo [Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md) và viết lại [README.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/README.md) chuẩn dự án GitHub.
 - **Responsive Máy tính & Điện thoại + Đóng gói GitHub Pages:**
   - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
   - Đã tạo sẵn thư mục `dist/` (19 file, ~4.74 MB) sạch nhẹ để upload lên GitHub Pages (`longnguyenutc1312/buu-dien-xuyen-thoi-gian-the-chrono-post-`).
@@ -53,8 +59,8 @@
 
 ### Dữ liệu, Tài liệu & Kiểm thử
 - [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json)
-- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh (25 thư qua 4 ngày, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
-- [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md) & [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md)
+- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (27 thư qua 4 ngày, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
+- [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md), [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md) & [docs/Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md)
 - [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 3–4, Pinboard, và 4 kết cục.
 
 ---
