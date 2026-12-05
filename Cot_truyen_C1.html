@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Sơ Cốt Truyện Chương 1: Vết Nứt Dưới Chân Đập — Bưu Điện Xuyên Thời Gian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&family=Lora:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #161412;
+      --bg-panel: #1f1c18;
+      --paper-cream: #f4ebd9;
+      --paper-aged: #e6d7b9;
+      --paper-future: #eef3f7;
+      --ink-dark: #231f1b;
+      --ink-muted: #574e44;
+      --ink-light: #e8dfd1;
+      --stamp-red: #a82828;
+      --stamp-blue: #1e4d7b;
+      --stamp-purple: #5b3275;
+      --stamp-green: #245c3c;
+      --gold-accent: #c59b47;
+      --border-line: #3b342c;
+
+      --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-serif: "Lora", "Times New Roman", Times, serif;
+      --font-mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-desk);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(197, 155, 71, 0.06), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(168, 40, 40, 0.06), transparent 45%);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Navigation Bar */
+    .top-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(25, 22, 19, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-brand {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold-accent);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.84rem;
+      padding: 5px 10px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
+      background: rgba(197, 155, 71, 0.08);
+    }
+
+    /* Dossier Header */
+    .dossier-header {
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      border-radius: 6px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      position: relative;
+      border: 1px solid #c9b896;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .dossier-header::before {
+      content: "HỒ SƠ MẬT • LƯU TRỮ BƯU CHÍNH 1998";
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--stamp-red);
+      border: 2px solid var(--stamp-red);
+      padding: 3px 10px;
+      transform: rotate(3deg);
+      opacity: 0.88;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle-tag {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--stamp-blue);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.3;
+      color: #1a1612;
+      margin-bottom: 14px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed #b5a382;
+      font-size: 0.92rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Section Styling */
+    .section-block {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.42rem;
+      color: var(--gold-accent);
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: rgba(197, 155, 71, 0.14);
+      color: var(--gold-accent);
+      border: 1px solid rgba(197, 155, 71, 0.4);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* Era Cards & Mechanics */
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .era-card {
+      border-radius: 6px;
+      padding: 16px 18px;
+      color: var(--ink-dark);
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .era-past {
+      background: var(--paper-aged);
+      border-left: 5px solid var(--stamp-purple);
+    }
+
+    .era-present {
+      background: var(--paper-cream);
+      border-left: 5px solid var(--stamp-red);
+    }
+
+    .era-future {
+      background: var(--paper-future);
+      border-left: 5px solid var(--stamp-blue);
+    }
+
+    .era-card h3 {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mechanic-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      background: #141210;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .mech-box {
+      font-size: 0.9rem;
+    }
+
+    .mech-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--gold-accent);
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+
+    /* Truth Timeline */
+    .timeline-list {
+      list-style: none;
+      border-left: 2px solid var(--gold-accent);
+      margin-left: 10px;
+      padding-left: 20px;
+    }
+
+    .timeline-list li {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .timeline-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-list li::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+      border: 2px solid var(--bg-panel);
+    }
+
+    .time-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(197, 155, 71, 0.16);
+      color: var(--gold-accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+    }
+
+    /* Night Cards */
+    .night-card {
+      background: #181512;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .night-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .night-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-line);
+    }
+
+    .night-header h3 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.18rem;
+      color: #f3e8d2;
+    }
+
+    .night-sensory {
+      font-style: italic;
+      color: #b8aea0;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .mail-group-title {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin: 14px 0 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .mail-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mail-item {
+      background: #221e1a;
+      border: 1px solid #332c25;
+      border-radius: 5px;
+      padding: 11px 14px;
+      font-size: 0.93rem;
+    }
+
+    .mail-item.sealed {
+      border-left: 3px solid var(--stamp-red);
+    }
+
+    .mail-item.open-doc {
+      border-left: 3px solid var(--stamp-green);
+    }
+
+    .mail-item.branch-doc {
+      border-left: 3px solid var(--stamp-blue);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-open {
+      background: rgba(36, 92, 60, 0.28);
+      color: #7ed4a2;
+      border: 1px solid rgba(126, 212, 162, 0.35);
+    }
+
+    .tag-sealed {
+      background: rgba(168, 40, 40, 0.28);
+      color: #f28b8b;
+      border: 1px solid rgba(242, 139, 139, 0.35);
+    }
+
+    .tag-xray {
+      background: rgba(30, 77, 123, 0.32);
+      color: #8cc4f7;
+      border: 1px solid rgba(140, 196, 247, 0.35);
+    }
+
+    .tag-action {
+      background: rgba(197, 155, 71, 0.22);
+      color: #f5d07a;
+      border: 1px solid rgba(245, 208, 122, 0.4);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Interactive Flowchart & Simulator */
+    .simulator-bar {
+      background: #141210;
+      border: 1px solid var(--gold-accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .sim-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .flag-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #221e1a;
+      border: 1px solid var(--border-line);
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      user-select: none;
+      transition: border-color 0.2s;
+    }
+
+    .flag-toggle:hover {
+      border-color: var(--gold-accent);
+    }
+
+    .flag-toggle.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .flag-toggle input {
+      accent-color: var(--gold-accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .sim-result {
+      background: var(--paper-cream);
+      color: var(--ink-dark);
+      border-radius: 5px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      border-left: 5px solid var(--stamp-red);
+    }
+
+    /* Visual Flowchart Diagram */
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .flow-node {
+      width: 100%;
+      max-width: 780px;
+      background: #181512;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    .flow-node.decision {
+      border: 1.5px dashed var(--gold-accent);
+      background: #211d17;
+    }
+
+    .flow-node-title {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--gold-accent);
+      margin-bottom: 4px;
+    }
+
+    .flow-arrow {
+      font-family: var(--font-mono);
+      color: var(--gold-accent);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .flow-split-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .branch-box {
+      background: #181512;
+      border: 1px solid var(--border-line);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .branch-box.active-path {
+      border: 2px solid var(--gold-accent);
+      background: #262119;
+      box-shadow: 0 0 18px rgba(197, 155, 71, 0.22);
+    }
+
+    .branch-cond {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #b8aea0;
+      background: #12100e;
+      padding: 5px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .branch-end-tag {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-line);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Endings Grid */
+    .endings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .ending-card {
+      border-radius: 6px;
+      padding: 18px;
+      background: #181512;
+      border: 1px solid var(--border-line);
+      border-top-width: 4px;
+    }
+
+    .end-a { border-top-color: #c93b3b; }
+    .end-b { border-top-color: #d97724; }
+    .end-c { border-top-color: #3b82c4; }
+    .end-d { border-top-color: #3da368; }
+
+    .ending-card h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+      color: #f4ebd9;
+    }
+
+    .ending-req {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold-accent);
+      margin-bottom: 10px;
+    }
+
+    /* Matrix Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border: 1px solid var(--border-line);
+    }
+
+    th {
+      background: #141210;
+      font-family: var(--font-mono);
+      color: var(--gold-accent);
+      font-size: 0.82rem;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .flag-true { color: #7ed4a2; font-family: var(--font-mono); font-weight: 700; }
+    .flag-false { color: #f28b8b; font-family: var(--font-mono); }
+
+    footer {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #8c8275;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 640px) {
+      .dossier-header { padding: 22px 18px; }
+      .dossier-header::before { position: static; display: inline-block; margin-bottom: 12px; transform: none; }
+      h1 { font-size: 1.55rem; }
+      .section-block { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Sticky Nav -->
+    <nav class="top-nav">
+      <div class="nav-brand">THE CHRONO POST // CHƯƠNG 1</div>
+      <div class="nav-links">
+        <a href="#boi-canh">I. Bối cảnh</a>
+        <a href="#su-that">II. Đường dây sự thật</a>
+        <a href="#dien-bien">III. 4 Đêm trực ca</a>
+        <a href="#ban-do">IV. Bản đồ &amp; 4 Bẫy</a>
+        <a href="#luu-do">V. Lưu đồ &amp; Mô phỏng</a>
+        <a href="#ket-cuc">VI. 4 Kết cục</a>
+      </div>
+    </nav>
+
+    <!-- Header Dossier -->
+    <header class="dossier-header">
+      <div class="subtitle-tag">Bưu Điện Xuyên Thời Gian (The Chrono Post)</div>
+      <h1>Chương 1: Vết Nứt Dưới Chân Đập</h1>
+      <p>
+        Tài liệu thiết kế kịch bản trinh thám thư tín chuẩn <strong>Fair-play</strong>, kết hợp suy luận vật chứng giấy tờ,
+        hiệu ứng cánh bướm xuyên thời gian và bài toán đạo đức đánh đổi giữa sinh kế cá nhân với sinh mạng hai thị trấn.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>Thời gian trực ca</strong>
+          4 đêm: 15/11/1998 – 18/11/1998
+        </div>
+        <div class="meta-item">
+          <strong>Địa điểm</strong>
+          Trạm Bưu Điện Liên Huyện (Khu Mỏ Cũ – Xóm Cảng)
+        </div>
+        <div class="meta-item">
+          <strong>Các mốc niên đại</strong>
+          1992–1993 (Quá khứ) • 1998 (Hiện tại) • 2004 (Tương lai)
+        </div>
+        <div class="meta-item">
+          <strong>Thời điểm cao trào</strong>
+          02:15 rạng sáng 18/11/1998
+        </div>
+      </div>
+    </header>
+
+    <!-- Section I -->
+    <section id="boi-canh" class="section-block">
+      <h2 class="section-title">
+        <span>I. Tiền đề, Niên đại Bưu phẩm & Cơ chế Sinh tồn</span>
+        <span class="section-badge">WORLD & MECHANICS</span>
+      </h2>
+      <p>
+        Giữa tháng 11 năm 1998, một đợt không khí lạnh tăng cường kèm mưa lớn kéo dài sắp đổ bộ vào vùng bán sơn địa
+        <strong>Khu Mỏ Cũ</strong> và làng chài <strong>Xóm Cảng</strong>. Trong căn phòng trực nhỏ lợp mái tôn của
+        <strong>Trạm Bưu Điện Liên Huyện</strong>, nhân viên trực ca đêm phát hiện các bưu phẩm trôi dạt từ ba dòng thời gian khác nhau,
+        mang theo dấu vết vật lý đặc trưng để người chơi nhận diện trước khi quyết định bóc thư:
+      </p>
+
+      <div class="era-grid">
+        <div class="era-card era-past">
+          <h3><span>QUÁ KHỨ</span> <span>1992 – 1993</span></h3>
+          <p>
+            Giấy pơ-luya mỏng ố vàng, con tem cũ mệnh giá <strong>400đ</strong>, dấu bưu điện mực tím nhòe và lớp bụi vôi xi măng
+            khô bám nơi mép phong bì.
+          </p>
+        </div>
+        <div class="era-card era-present">
+          <h3><span>HIỆN TẠI</span> <span>11 / 1998</span></h3>
+          <p>
+            Giấy kraft công vụ đóng dấu mật, hoặc bưu thiếp viết tay vội vã (như thư cầu cứu của Y sĩ Lan còn vương
+            vệt cồn y tế làm nhòe mực bi).
+          </p>
+        </div>
+        <div class="era-card era-future">
+          <h3><span>TƯƠNG LAI</span> <span>2004</span></h3>
+          <p>
+            Giấy trắng dày hiện đại bất thường so với năm 1998, mã vạch in laser lạ lẫm, góc phong bì đôi khi ẩm lạnh
+            mùi nước lũ hoặc nước mắt.
+          </p>
+        </div>
+      </div>
+
+      <div class="mechanic-strip">
+        <div class="mech-box">
+          <span>2 LƯỢT HƠI NƯỚC + KÍNH LÚP</span>
+          Xông hơi bóc phong bì kín (2 lượt/đêm). Dùng <strong>Đèn X-ray</strong> soi vật cộm &amp; <strong>Kính lúp vi chi tiết</strong> soi mép giấy (bụi xi măng 1992, mã vạch 2004, cồn y tế 1998), dấu mộc nhòe và vết tẩy xóa.
+        </div>
+        <div class="mech-box">
+          <span>+35.000đ LƯƠNG | -20.000đ THAN / ĐÊM</span>
+          Tổng lương 4 đêm = <strong>140.000đ</strong>. Cuối mỗi ca trong <em>Sổ Chi Tiêu Ca Đêm</em>, bạn tự chọn đốt than (<code>-20.000đ</code>) hay <strong>tắt lò than</strong> (<code>0đ</code> — đêm sau phòng phủ sương, kính lúp rung, dấu mộc đóng lệch góc).
+        </div>
+        <div class="mech-box">
+          <span>-15.000đ PHẠT &amp; QUỸ 40.000đ CHO BÉ AN</span>
+          Ở quê có vợ (<strong>chị Mai</strong>) &amp; con gái 7 tuổi (<strong>bé An</strong> đang ho) cần <strong>40.000đ</strong> mua áo bông &amp; thuốc. Cứu trọn 3 lần (<code>-45.000đ</code>) mà vẫn gửi đủ 40.000đ buộc phải tắt lò than chịu rét ít nhất 2 đêm!
+        </div>
+      </div>
+    </section>
+
+    <!-- Section II -->
+    <section id="su-that" class="section-block">
+      <h2 class="section-title">
+        <span>II. Đường dây sự thật ẩn giấu (Dòng thời gian gốc)</span>
+        <span class="section-badge">FAIR-PLAY TIMELINE</span>
+      </h2>
+      <ul class="timeline-list">
+        <li>
+          <span class="time-pill">Năm 1992 — Mầm họa</span>
+          <p>
+            Khi thi công đập thủy điện <strong>Khu Mỏ Cũ</strong>, <strong>Cai Mỏ Hùng</strong> đã rút ruột
+            <strong>300 trên tổng số 1.000 tấn xi măng PC40</strong> tại hạng mục Cửa xả số 3. Trên phiếu xuất kho số 402/VT,
+            700 tấn được giao tới Bến Đập, còn 300 tấn được ghi chú viết tay gửi tạm vào <em>kho bãi số 4 cuối Phố Đập Cũ</em>
+            với chữ ký tắt <code>H.</code>.
+          </p>
+        </li>
+        <li>
+          <span class="time-pill">Năm 1993 — Chứng cứ bị chôn vùi</span>
+          <p>
+            Một thư ký công trường phát hiện vụ bớt xén và lập hồ sơ kiểm toán có đóng dấu đỏ gửi Thanh tra Tỉnh.
+            Tuy nhiên, anh ta bị Cai Hùng cho người theo dõi chặt không thể rời thị trấn, chỉ kịp giấu bản gốc dưới
+            <strong>ngăn giả chiếc két sắt Hòa Phát màu rêu</strong> trong phòng trực ban.
+          </p>
+        </li>
+        <li>
+          <span class="time-pill">Tháng 10–11/1998 — Vỏ bọc hoàn hảo & Red Herring</span>
+          <p>
+            Phố Đập Cũ được đổi tên thành <strong>Đường Bình Minh</strong> (trước đây Phố Đập Cũ đánh số từ Trạm Bưu Điện về phía bờ sông, nên <em>"cuối Phố Đập Cũ"</em> chính là cụm <strong>đầu Tây Đường Bình Minh, sát chân Cầu Hạ Lưu</strong>). Kỹ sư trẻ <strong>Trần Minh</strong> vừa về nhậm chức
+            Trưởng trạm Thủy Lợi. Cai Hùng đón tiếp Minh cực kỳ niềm nở, mời trà nóng và khẳng định Cửa xả số 3 đã kiểm tra kỹ lưỡng;
+            mặt khác, lão đút lót <strong>ông Trọng (Trưởng ban bảo trì)</strong> ký biên bản <strong>"Đạt chuẩn"</strong> và tung tin đồn
+            rằng <strong>Anh Sáu Thợ Hàn</strong> (người thấy nước rỉ đục dưới chân đập) chỉ đang bịa chuyện trả thù vì mới bị trừ lương do say xỉn.
+          </p>
+        </li>
+        <li>
+          <span class="time-pill">Đêm 17/11 → 02:15 Rạng sáng 18/11/1998 — Thảm họa</span>
+          <p>
+            Khi cơn bão áp sát, Cai Hùng lén thuê xe tải thùng kín đi tỉnh khác lúc <strong>21:30 đêm 17/11</strong>
+            (trả đủ 100% tiền mặt, dặn tắt đèn pha khi vào ngõ), đồng thời dựa vào biên bản "Đạt chuẩn" và chỉ đạo miệng ban chiều
+            để trì hoãn việc di tản từ chập tối. Đúng <strong>02:15 rạng sáng 18/11/1998</strong>, Cửa xả số 3 sụp đổ hoàn toàn,
+            cuốn trôi hạ lưu Đường Bình Minh. Kỹ sư Trần Minh bị thương nặng khi lao vào hầm van cố mở cửa xả, rồi trở thành vật tế thần —
+            <strong>lĩnh án tù oan 6 năm</strong> vì tội thiếu trách nhiệm, trong khi Cai Hùng cao chạy xa bay sang tỉnh khác làm chủ thầu.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section III -->
+    <section id="dien-bien" class="section-block">
+      <h2 class="section-title">
+        <span>III. Diễn biến cốt truyện qua 4 đêm trực ca</span>
+        <span class="section-badge">4 NIGHT SHIFTS</span>
+      </h2>
+
+      <!-- Night 1 -->
+      <article class="night-card">
+        <div class="night-header">
+          <h3>Đêm 1 — 15/11/1998: Mưa gõ mái tôn & Những mảnh giấy trái mùa</h3>
+          <span class="section-badge">2 lượt hơi nước | +35.000đ lương | -20.000đ than (tự chọn)</span>
+        </div>
+        <p class="night-sensory">
+          Không khí đêm đầu thu se lạnh, mưa bắt đầu lất phất gõ đều trên mái tôn phòng trực (nhạc nền <em>Trầm lắng</em>). Người chơi làm quen nhịp sống thị trấn, soi Kính lúp vi chi tiết và nhận lá thư đầu tiên từ gia đình ở quê.
+        </p>
+
+        <div class="mail-group-title">5 Bưu phẩm mở (Không tốn lượt hơi nước)</div>
+        <ul class="mail-list">
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">THƯ MỞ</span>
+            <strong>Bà Tư Tạp Hóa:</strong> Báo tin <em>Phố Đập Cũ</em> vừa đổi tên thành <em>Đường Bình Minh</em>, kèm lời đồn Anh Sáu Thợ Hàn bị Cai Hùng trừ lương vì say xỉn nên đang rêu rao chuyện nước rỉ đục để trả đũa (<em>Red Herring</em>).
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">THƯ MỞ</span>
+            <strong>Ủy Ban Thị Trấn:</strong> Xác nhận Trạm Thủy Lợi của Kỹ sư Trần Minh đặt tại đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu).
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">THIỆP MỞ • KÍNH LÚP</span>
+            <strong>Cai Mỏ Hùng:</strong> Gửi thiệp chúc mừng niềm nở tới Kỹ sư Trần Minh; dấu mộc tròn bị nhòe mực nước mưa — rê <strong>Kính lúp</strong> lộ rõ <strong>08:15 — Trạm Bưu Điện Liên Huyện</strong>, đối chiếu với lời khai sáng <strong>07:30</strong> đi bộ men bờ Đông lên Cửa xả số 3. <em>(Khóa Bẫy 1 trên Bản đồ.)</em>
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">BƯU THIẾP</span>
+            <strong>Anh Sáu Thợ Hàn:</strong> Viết vội cho vợ ở Xóm Cảng: nước chân Cửa xả số 3 rỉ ra đục ngầu, nhưng Cai Hùng cấm tuyệt đối thợ thuyền bén mảng lại gần.
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">GIA ĐÌNH • ĐÊM 1</span>
+            <strong>Chị Mai &amp; Bé An (Quê nhà — Huyện Bên):</strong> Phong bì giấy học sinh gấp tay kèm bức vẽ nguệch ngoạc của bé An. Chị Mai báo gió mùa về sớm, bé An ho kéo dài, áo bông năm ngoái đã chật tay; dặn chồng cuối đợt ca (sáng 18/11) ráng gửi về <strong>40.000đ</strong> mua áo mới, thuốc ho và đóng tiền học kỳ cho con.
+          </li>
+        </ul>
+
+        <div class="mail-group-title">3 Phong bì kín (Soi Kính lúp mép bì để chọn đúng 2 thư bóc bằng hơi nước)</div>
+        <ul class="mail-list">
+          <li class="mail-item sealed">
+            <span class="tag tag-sealed">KÍN • 2004</span>
+            <strong>Hồ sơ Lưu trữ Tương lai:</strong> Soi mép bì bằng Kính lúp thấy <em>vân mã vạch in laser 2004</em>. Bên trong tiết lộ thảm họa vỡ đập lúc <strong>02:15 rạng sáng 18/11/1998</strong> và bản án tù oan 6 năm dành cho Kỹ sư Trần Minh.
+          </li>
+          <li class="mail-item sealed">
+            <span class="tag tag-sealed">KÍN • 1992 • KÍNH LÚP</span>
+            <strong>Phiếu xuất kho số 402/VT (giấy pơ-luya ố vàng):</strong> Soi mép bì thấy <em>hạt bụi xi măng 1992</em>. Xuất 1.000 tấn xi măng PC40 (700 tấn tới Bến Đập; 300 tấn gửi tạm <em>kho bãi số 4 cuối Phố Đập Cũ</em>, ký <code>H.</code>). Soi Kính lúp vào vết bút chì tẩy dở bên trong lộ dòng thủ kho: <em>"Ông Hùng dặn không ghi vào sổ cái."</em>
+          </li>
+          <li class="mail-item sealed">
+            <span class="tag tag-sealed">KÍN • 1998</span>
+            <strong>Công văn Sở Y Tế (gửi Y sĩ Lan — Xóm Cảng):</strong> Soi mép bì thấy <em>vệt cồn y tế 1998</em>. Báo tin khẩn có <strong>4 bệnh nhi Bến Cá</strong> vừa nhập trạm trong đợt rét đầu mùa; lô kháng sinh đặc trị trích từ <strong>Quỹ Dự Phòng Thiên Tai Tỉnh</strong> dự kiến <strong>xuất kho khẩn cấp vào sáng 18/11</strong> — nếu không có lệnh rút quỹ khẩn cấp nào khác trước thời điểm đó.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Night 2 -->
+      <article class="night-card">
+        <div class="night-header">
+          <h3>Đêm 2 — 16/11/1998: Cái giá của lòng tốt & Chiếc xe tải lúc 21:30</h3>
+          <span class="section-badge">2 lượt hơi nước | Ngã rẽ định mệnh</span>
+        </div>
+        <p class="night-sensory">
+          Mưa nặng hạt hơn, gió lùa qua khe cửa gỗ. Đài Khí Tượng cảnh báo không khí lạnh tăng cường kéo dài 3 ngày kèm nguy cơ lũ quét và dịch viêm phổi ở trẻ nhỏ.
+        </p>
+
+        <div class="mail-group-title">6 Bưu phẩm mở &amp; Soi X-ray (Không tốn lượt hơi nước)</div>
+        <ul class="mail-list">
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">MỒI NHỬ • BẪY 3</span>
+            <strong>Bưu thiếp Cai Mỏ Hùng (gửi Chủ đò Tư Lợi — Bến Cá, Xóm Cảng):</strong> Dặn <em>"tối 17/11 đúng 22:00 giữ giúp một chuyến ghe máy ra cửa biển"</em> để đánh lạc hướng rằng lão sẽ trốn bằng đường thủy.
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">CHỨNG TỪ MỞ • KÍNH LÚP</span>
+            <strong>Biên nhận Nhà xe Thanh Bình:</strong> Dấu vuông bưu cục bị nhòe mực nước mưa — rê <strong>Kính lúp</strong> phóng đại rõ dấu <strong>Ngã Ba Tỉnh Lỵ — 17:40</strong> <em>(khóa Bẫy 3)</em>. Xác nhận hợp đồng xe tải thùng kín đi tỉnh khác, bốc toàn bộ đồ đạc gia đình Cai Hùng lúc <strong>21:30 đêm 17/11</strong> bất chấp bão, <strong>đã thanh toán đủ 100% tiền mặt</strong> và yêu cầu xe tắt đèn pha khi vào ngõ đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu).
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">CHỨNG TỪ MỞ • KÍNH LÚP</span>
+            <strong>Đơn xin nghỉ phép đột xuất của ông Nguyễn Văn Trọng (Trưởng ban bảo trì):</strong> Soi <strong>Kính lúp</strong> vào vết mực gạch xóa ở góc ngày tháng lộ ra con số cũ <strong><code>14/11/1998</code></strong> — ông Trọng đã viết sẵn đơn trốn lên tỉnh từ một ngày <em>trước khi</em> ký biên bản "Đạt chuẩn" (15/11).
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">THƯ TAY • XÓM CẢNG</span>
+            <strong>Chị Hoa (vợ Anh Sáu) gửi từ Xóm Cảng:</strong> Báo tin <strong>thằng cu Bi</strong> (con ruột Anh Sáu Thợ Hàn) bị viêm phổi nặng vừa nhập <strong>Trạm Xá Xóm Cảng</strong> cùng 3 cháu nhỏ Bến Cá, đang chờ lô kháng sinh sáng 18/11 — gắn kết cảm xúc trực tiếp với nhánh <em>Butterfly Guilt</em>.
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-xray">SOI X-RAY (0 HƠI)</span>
+            <strong>Phong bì gửi ông Trọng (Trưởng ban bảo trì):</strong> Soi đèn lộ rõ bóng mờ cọc tiền giấy dày cộp buộc dây chun bên trong — vật chứng hối lộ để ép ký biên bản "Đạt chuẩn" cho Cửa xả số 3 (không cần tốn hơi nước bóc vẫn đủ cơ sở ghim Pinboard).
+          </li>
+        </ul>
+
+        <div class="mail-group-title">2 Lá thư vượt thời gian then chốt (Quyết định Re-routing)</div>
+        <ul class="mail-list">
+          <li class="mail-item sealed">
+            <span class="tag tag-sealed">KÍN • 2004</span>
+            <strong>Thư tự thú của Trần Minh (2004):</strong> Viết bằng bàn tay mang vết sẹo nơi khớp ngón trỏ phải sau 6 năm tù oan, cầu xin chính mình năm 1998 đừng tin biên bản "Đạt chuẩn", đừng xuống hầm van lúc 02:00 sáng ngày 18, mà hãy <strong>đánh điện rút Quỹ Dự Phòng Thiên Tai Tỉnh</strong> để gia cố đập ngay.<br />
+            <span class="tag tag-action">CHUYỂN HƯỚNG (-15.000đ)</span> Gửi thẳng tới <strong>Kỹ sư Trần Minh (1998)</strong> → Bật cờ <code>dam_warned = true</code>.
+          </li>
+          <li class="mail-item sealed">
+            <span class="tag tag-sealed">KÍN • 1993</span>
+            <strong>Hồ sơ bỏ lửng của Thư ký Công trường:</strong> Tiết lộ bản gốc kiểm toán có dấu đỏ tố cáo vụ rút ruột 300 tấn xi măng PC40 đang kẹp dưới ngăn giả <strong>két sắt Hòa Phát màu rêu</strong> trong phòng trực ban.<br />
+            <span class="tag tag-action">CHUYỂN HƯỚNG (-15.000đ)</span> Gửi thẳng tới <strong>Thanh tra Tỉnh (1998)</strong> → Bật cờ <code>foreman_exposed = true</code>.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Night 3 -->
+      <article class="night-card">
+        <div class="night-header">
+          <h3>Đêm 3 — 17/11/1998: Sóng phản hồi Tương lai & Lệnh giải ngân phút chót</h3>
+          <span class="section-badge">Rẽ nhánh hệ quả | Cơ hội ẩn</span>
+        </div>
+        <p class="night-sensory">
+          Đêm áp chót trước thời khắc vỡ đập, tiếng nước thượng nguồn rì rầm vọng về qua màn mưa. Nếu đã bị phạt tiền ở Đêm 2, hơi thở trong phòng trực bắt đầu bốc khói vì thiếu than sưởi.
+        </p>
+
+        <div class="mail-group-title">3 Bưu phẩm nền cố định (Luôn xuất hiện ở mọi nhánh)</div>
+        <ul class="mail-list">
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">CỐ ĐỊNH • BẪY 4</span>
+            <strong>Thông báo Khẩn của Hạt Giao Thông Huyện:</strong> Nhánh đường đất <strong>4 km</strong> qua vùng trũng đã ngập sâu cấm mọi phương tiện; tuyến duy nhất còn thông xuống Xóm Cảng là <strong>đường đồi cao 6 km</strong> rẽ từ Ngã Ba Tỉnh Lỵ qua Trạm Xá.
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">CỐ ĐỊNH • KHÔNG KHÍ</span>
+            <strong>Thư Bà Tư Tạp Hóa gửi con gái:</strong> Mưa gõ mái tôn rát tai, nghe tiếng nước rì rầm từ chân đập và thấy đèn pin lập lòe quanh <strong>Kho Bãi Số 4</strong> sát Cầu Hạ Lưu (nhắc khéo Bẫy 2).
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">CỐ ĐỊNH • SINH TỒN</span>
+            <strong>Phiếu nhắc định mức than sưởi 20.000đ/đêm:</strong> Cảnh báo rét dưới 10°C; nhân viên có thể tự tắt lò than cuối ca để tiết kiệm nhưng phải chịu rét cóng, kính lúp rung và dấu mộc lệch góc. Phạt chuyển hướng <strong>15.000đ/lần</strong> trừ thẳng vào sổ lương.
+          </li>
+        </ul>
+
+        <div class="mail-group-title">Các lá thư rẽ nhánh theo lựa chọn Đêm 2</div>
+        <ul class="mail-list">
+          <li class="mail-item branch-doc">
+            <span class="tag tag-action">NẾU dam_warned = true</span>
+            <strong>1. Thư cảm ơn của Kỹ sư Trần Minh:</strong> Anh đã rút toàn bộ Quỹ Dự Phòng Thiên Tai Tỉnh để gia cố kịp Cửa xả số 3 trước cơn bão. Khu Mỏ được cứu.<br />
+            <strong>2. Sóng phản hồi tức thì từ 2004 (Y sĩ Lan):</strong> Ngay liền sau đó, một lá thư từ năm 2004 vừa bị viết lại dội ngược về — giấy trắng dày nhòe nước mắt và mùi cồn y tế: <em>"Chỉ vì tỉnh rút sạch Quỹ Dự Phòng sang sửa đập Khu Mỏ vào phút chót mà dịch viêm phổi mùa đông năm ấy đã cướp đi 4 đứa trẻ Xóm Cảng."</em> Kèm theo là thư cầu cứu tuyệt vọng của Y sĩ Lan ở hiện tại (1998).
+          </li>
+          <li class="mail-item branch-doc">
+            <span class="tag tag-sealed">NẾU dam_warned = false</span>
+            <strong>Báo động đỏ đêm 17/11:</strong> Đội Trực Đập báo nước lũ tràn mặt đập, vết nứt toác rộng từng giờ; việc di tản Đường Bình Minh bị <strong>trì hoãn từ chập tối</strong> do biên bản "Đạt chuẩn" và chỉ đạo miệng ban chiều của Cai Hùng, khiến nước lũ dâng quá nhanh không còn kịp gia cố.
+          </li>
+          <li class="mail-item branch-doc">
+            <span class="tag tag-open">NẾU foreman_exposed = true</span>
+            <strong>Lệnh bắt khẩn cấp của Thanh tra Tỉnh:</strong> Lực lượng thanh tra kịp chặn chiếc xe tải lúc <strong>21:30</strong>, bắt giữ Cai Mỏ Hùng và thu giữ toàn bộ chứng cứ gốc dưới ngăn giả két sắt Hòa Phát màu rêu.
+          </li>
+          <li class="mail-item branch-doc">
+            <span class="tag tag-sealed">NẾU foreman_exposed = false</span>
+            <strong>Nhật ký Trạm Gác Ngã Ba Tỉnh Lỵ:</strong> Ghi nhận xe tải thùng kín 3,5 tấn của nhà xe Thanh Bình tắt đèn pha lao qua chốt lúc <strong>21:35</strong> hướng ra Quốc lộ Đi Tỉnh Lỵ — Cai Hùng vừa tuột khỏi tay ngay tại Ngã Ba Tỉnh Lỵ.
+          </li>
+          <li class="mail-item open-doc">
+            <span class="tag tag-open">GIA ĐÌNH • ĐÊM 3</span>
+            <strong>Bưu thiếp Chị Mai (Quê nhà — xuất hiện ngay trước Quyết định ẩn):</strong> <em>"Đêm nay ngoài này rét buốt quá, bé An cứ hỏi bao giờ bố gửi tiền mua áo mới về. Anh nhớ đốt đủ than nhé, đừng tiết kiệm quá kẻo ốm."</em> — Đẩy áp lực lựa chọn giữa con mình và 4 trẻ Xóm Cảng lên đỉnh điểm.
+          </li>
+          <li class="mail-item sealed">
+            <span class="tag tag-action">QUYẾT ĐỊNH ẨN • MỞ KHÓA KHI CẢ 2 CỜ ĐỀU BẬT</span>
+            <strong>Lệnh giải ngân hoàn quỹ khẩn cấp:</strong> Thanh tra tịch thu tiền mặt trong két sắt của Cai Hùng và lập lệnh chuyển về <em>Kho bạc Tỉnh</em> để bù thâm hụt Quỹ Dự Phòng.<br />
+            Người chơi có thể trả thêm <strong>-15.000đ tiền phạt lần thứ 3</strong> để đánh tráo địa chỉ nhận sang <strong>Kho Dược Trung tâm – Chi nhánh Xóm Cảng (giao hỏa tốc bằng xe bưu chính chuyến sớm)</strong> → Bật cờ <code>clinic_rescued = true</code>: chuyến xe xuất phát từ <strong>Ngã Ba Tỉnh Lỵ</strong> rẽ thẳng <strong>tuyến đồi cao 6 km phía Đông qua Trạm Xá</strong> thay cho nhánh 4 km ngập lụt.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Night 4 -->
+      <article class="night-card">
+        <div class="night-header">
+          <h3>Đêm 4 — Rạng sáng 18/11/1998: Hồ sơ Tổng kết 4 mảnh</h3>
+          <span class="section-badge">02:15 SÁNG • 4 MẢNH HỒ SƠ</span>
+        </div>
+        <p class="night-sensory">
+          Kim đồng hồ chạm 02:15 rạng sáng 18/11/1998. Đêm 4 trả về <strong>5 mảnh hồ sơ</strong>: (1) Công văn/Bản tin sáng 18/11, (2) Bức thư cá nhân (Bản án 2004 / Thư Chị Hoa / Giấy minh oan 1999 / Thư Y sĩ Lan 2004), (3) Phiếu Quyết Toán Ca Trực (lương 4 ca <code>+140.000đ</code>, than đã đốt, tiền phạt &amp; quỹ gửi về cho bé An), (4) <strong>Dòng hồi đáp gia đình</strong> (tùy việc bạn gửi đủ <code>40.000đ</code> hay đành gửi thiếu để cứu người), và (5) Phong bì lạ <strong>GA XÉP ĐÈO MÂY — 12/1989</strong> mở màn Chương 2.
+        </p>
+      </article>
+    </section>
+
+    <!-- Section IV-Map: Spatial Deception -->
+    <section id="ban-do" class="section-block">
+      <h2 class="section-title">
+        <span>IV. Bản đồ Địa hình 1998 &amp; 4 Cái Bẫy Lừa Địa Điểm</span>
+        <span class="section-badge">SPATIAL DECEPTION • BÚT CHÌ ĐỎ</span>
+      </h2>
+      <p style="margin-bottom: 14px;">
+        Trong game, người chơi mở <strong>Bản Đồ (0/4)</strong> và dùng <strong>Bút Chì Đỏ</strong> nối 2 điểm hoặc khoanh tròn 1 điểm để đối chiếu dấu mộc bưu chính với địa hình thực tế:
+      </p>
+      <div style="margin-bottom: 16px; border: 2px solid var(--border-line); border-radius: 6px; overflow: hidden;">
+        <img src="Model_Props 2D/ban_do_dia_hinh_1998.jpg" alt="Bản đồ địa hình và tuyến bưu chính 1998" style="width: 100%; display: block;" />
+      </div>
+      <ul class="mail-list">
+        <li class="mail-item open-doc">
+          <span class="tag tag-action">BẪY 1 (NỐI 2 ĐIỂM)</span>
+          <strong>Cửa Xả Số 3 ⇄ Trạm Bưu Điện:</strong> Đường đồng mức dày đặc chặn kín bờ Đông đập; đường đất vòng qua Cầu Hạ Lưu dài <code>5 km + 2 km = 7 km</code> — lật tẩy lời khai đi bộ 45 phút (07:30 → 08:15) của Cai Hùng.
+        </li>
+        <li class="mail-item open-doc">
+          <span class="tag tag-action">BẪY 2 (KHOANH TRÒN)</span>
+          <strong>Kho Bãi Số 4:</strong> Nằm trong ranh giới <code>[Khu Phố Cũ 1992]</code> sát chân Cầu Hạ Lưu (đầu Tây Đường Bình Minh), không phải rìa Đông gần Ngã Ba Tỉnh Lỵ.
+        </li>
+        <li class="mail-item open-doc">
+          <span class="tag tag-action">BẪY 3 (KHOANH TRÒN)</span>
+          <strong>Ngã Ba Tỉnh Lỵ:</strong> Duy nhất trục Đường Bình Minh → Ngã Ba Tỉnh Lỵ (dấu vuông) là Đường nhựa 2 vạch cho xe tải 3,5 tấn lúc 21:30; loại trừ mồi nhử đường thủy xuống Bến Cá (đường đất/đê hẹp).
+        </li>
+        <li class="mail-item open-doc">
+          <span class="tag tag-action">BẪY 4 (NỐI 2 ĐIỂM)</span>
+          <strong>Ngã Ba Tỉnh Lỵ ⇄ Xóm Cảng:</strong> Nhánh 4 km ngập lụt hoàn toàn; xe bưu chính giao thuốc hỏa tốc bắt buộc vòng tuyến đồi cao <strong>6 km</strong> phía Đông qua Trạm Xá.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section V: Interactive Flowchart -->
+    <section id="luu-do" class="section-block">
+      <h2 class="section-title">
+        <span>V. Sơ đồ Lưu đồ Cốt truyện &amp; Mô phỏng Biến cờ</span>
+        <span class="section-badge">INTERACTIVE FLOWCHART</span>
+      </h2>
+
+      <!-- Interactive Simulator -->
+      <div class="simulator-bar">
+        <div class="sim-title">Thử nghiệm tổ hợp quyết định của người chơi (Bấm chọn các cờ):</div>
+        <div class="sim-controls">
+          <label class="flag-toggle">
+            <input type="checkbox" id="flagDam" />
+            <span><strong>dam_warned</strong> (Cứu đập Khu Mỏ — Đêm 2: -15.000đ)</span>
+          </label>
+          <label class="flag-toggle">
+            <input type="checkbox" id="flagForeman" />
+            <span><strong>foreman_exposed</strong> (Bắt Cai Hùng — Đêm 2: -15.000đ)</span>
+          </label>
+          <label class="flag-toggle disabled" id="clinicLabel">
+            <input type="checkbox" id="flagClinic" disabled />
+            <span><strong>clinic_rescued</strong> (Chuyển hỏa tốc quỹ thuốc — Đêm 3: -15.000đ)</span>
+          </label>
+        </div>
+        <div class="sim-result" id="simResult"></div>
+      </div>
+
+      <!-- Visual Flow Diagram -->
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <div class="flow-node-title">ĐÊM 1 — 15/11/1998: THU THẬP DỮ KIỆN NỀN (2 LƯỢT HƠI NƯỚC)</div>
+          Ghép nối: <em>Phố Đập Cũ = Đường Bình Minh</em> • Phiếu 1992 lệch 300 tấn xi măng ký <code>H.</code> • Hồ sơ 2004 báo đập vỡ 02:15 sáng 18/11 (Minh tù oan 6 năm) • Kháng sinh 4 trẻ Bến Cá trích từ <strong>Quỹ Dự Phòng Thiên Tai Tỉnh</strong>.
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-node decision">
+          <div class="flow-node-title">ĐÊM 2 — 16/11/1998: HAI QUYẾT ĐỊNH CHUYỂN HƯỚNG (-15.000đ / LẦN)</div>
+          Chứng từ mở lộ lịch xe tải dọn đồ lúc 21:30 tối 17/11; X-ray lộ phong bì hối lộ gửi ông Trọng.<br />
+          • <strong>Nhánh 1:</strong> Chuyển thư Trần Minh (2004) tới Kỹ sư Minh 1998 → <code>dam_warned</code><br />
+          • <strong>Nhánh 2:</strong> Chuyển hồ sơ Thư ký (1993) tới Thanh tra Tỉnh → <code>foreman_exposed</code>
+        </div>
+
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-split-4">
+          <!-- Branch FF -->
+          <div class="branch-box" id="branch-FF">
+            <div>
+              <div class="branch-cond">dam_warned = false<br />foreman_exposed = false</div>
+              <strong>Đêm 3:</strong> Báo động đỏ đêm 17/11, di tản bị trì hoãn do biên bản "Đạt chuẩn". Cai Hùng lên xe tải trốn thoát lúc 21:30.
+            </div>
+            <div class="branch-end-tag" style="color: #f28b8b;">→ KẾT CỤC A: ĐẬP VỠ (Phạt 0đ)</div>
+          </div>
+
+          <!-- Branch FT -->
+          <div class="branch-box" id="branch-FT">
+            <div>
+              <div class="branch-cond">dam_warned = false<br />foreman_exposed = true</div>
+              <strong>Đêm 3:</strong> Thanh tra chặn xe tải lúc 21:30, bắt Cai Hùng & thu bản gốc trong két Hòa Phát. Nước lũ dâng quá nhanh không kịp gia cố đập.
+            </div>
+            <div class="branch-end-tag" style="color: #8cc4f7;">→ KẾT CỤC C: CÔNG LÝ MUỘN MÀNG (-15.000đ)</div>
+          </div>
+
+          <!-- Branch TF -->
+          <div class="branch-box" id="branch-TF">
+            <div>
+              <div class="branch-cond">dam_warned = true<br />foreman_exposed = false</div>
+              <strong>Đêm 3:</strong> Kỹ sư Minh rút hết Quỹ Dự Phòng cứu đập. Thư 2004 của Y sĩ Lan dội về báo 4 trẻ Xóm Cảng chết vì mất quỹ thuốc. Cai Hùng trốn thoát (không có quỹ thu hồi).
+            </div>
+            <div class="branch-end-tag" style="color: #f5b971;">→ KẾT CỤC B: CÁI GIÁ CỦA ĐẬP NƯỚC (-15.000đ)</div>
+          </div>
+
+          <!-- Branch TT -->
+          <div class="branch-box" id="branch-TT">
+            <div>
+              <div class="branch-cond">dam_warned = true<br />foreman_exposed = true</div>
+              <strong>Đêm 3:</strong> Đập an toàn + Thanh tra bắt Cai Hùng tịch thu két tiền → <strong>Mở khóa Quyết định ẩn:</strong> Đánh tráo <em>Lệnh hoàn quỹ</em> sang Kho Dược Xóm Cảng (<code>clinic_rescued</code>)?
+            </div>
+            <div class="branch-end-tag" style="color: #7ed4a2;">
+              • Không → KẾT CỤC B (-30.000đ)<br />
+              • Có → KẾT CỤC D: TRUE ENDING (-45.000đ)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section VI: Endings & Matrix -->
+    <section id="ket-cuc" class="section-block">
+      <h2 class="section-title">
+        <span>VI. Chi tiết 4 Kết cục &amp; Bảng đối chiếu Biến cờ</span>
+        <span class="section-badge">4 ENDINGS</span>
+      </h2>
+
+      <div class="endings-grid">
+        <div class="ending-card end-a">
+          <h4>Kết cục A — Đập Vỡ</h4>
+          <div class="ending-req">Bi kịch trọn vẹn • Tổng phạt: 0đ</div>
+          <p>
+            Cửa xả số 3 sụp đổ lúc 02:15 rạng sáng 18/11. Đường Bình Minh chìm trong nước lũ, Kỹ sư Trần Minh bị thương nặng khi cố mở van xả rồi chịu án tù oan 6 năm. Cai Mỏ Hùng cao chạy xa bay từ tối hôm trước.
+          </p>
+        </div>
+
+        <div class="ending-card end-b">
+          <h4>Kết cục B — Cái Giá Của Đập Nước</h4>
+          <div class="ending-req">Butterfly Guilt • Phạt: -15.000đ / -30.000đ</div>
+          <p>
+            Đập Khu Mỏ Cũ đứng vững trước mưa bão, nhưng sáng 18/11, Trạm Xá Xóm Cảng không giữ nổi 4 cháu nhỏ vì Quỹ Dự Phòng Thiên Tai Tỉnh đã bị rút hết sang sửa đập.
+          </p>
+        </div>
+
+        <div class="ending-card end-c">
+          <h4>Kết cục C — Công Lý Muộn Màng</h4>
+          <div class="ending-req">Minh oan sau thảm họa • Phạt: -15.000đ</div>
+          <p>
+            02:15 sáng, Cửa xả số 3 vẫn vỡ do không được gia cố kịp. Tuy nhiên, nhờ hồ sơ năm 1993, Cai Mỏ Hùng bị bắt giữ và khởi tố vì rút ruột 300 tấn xi măng — giúp Kỹ sư Trần Minh được <strong>minh oan hoàn toàn</strong>.
+          </p>
+        </div>
+
+        <div class="ending-card end-d">
+          <h4>Kết cục D — Hy Sinh Thầm Lặng</h4>
+          <div class="ending-req">True Ending • Tổng phạt: -45.000đ</div>
+          <p>
+            6 năm sau (2004), Y sĩ Lan gửi lá thư khô ráo, thơm nhẹ mùi <strong>trà nhài và dầu khuynh diệp ấm</strong>: đập Khu Mỏ đứng vững, Cai Hùng đền tội, và chuyến xe bưu chính hỏa tốc sáng hôm ấy đã cứu sống cả 4 đứa trẻ Xóm Cảng. Người gác đêm ngồi run rẩy trong căn phòng lạnh cóng vì cạn tiền mua than sưởi.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kết cục</th>
+              <th>dam_warned<br />(Cứu đập)</th>
+              <th>foreman_exposed<br />(Bắt Cai Hùng)</th>
+              <th>clinic_rescued<br />(Chuyển quỹ thuốc)</th>
+              <th>Tổng tiền phạt nghiệp vụ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A. Đập Vỡ</strong></td>
+              <td class="flag-false">false</td>
+              <td class="flag-false">false</td>
+              <td class="flag-false">false</td>
+              <td><strong>0đ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>B. Cái Giá Của Đập Nước</strong></td>
+              <td class="flag-true">true</td>
+              <td><span class="flag-false">false</span> <em>(hoặc <span class="flag-true">true</span>)</em></td>
+              <td class="flag-false">false</td>
+              <td><strong>-15.000đ</strong> <em>(hoặc <strong>-30.000đ</strong>)</em></td>
+            </tr>
+            <tr>
+              <td><strong>C. Công Lý Muộn Màng</strong></td>
+              <td class="flag-false">false</td>
+              <td class="flag-true">true</td>
+              <td class="flag-false">false</td>
+              <td><strong>-15.000đ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>D. Hy Sinh Thầm Lặng (True Ending)</strong></td>
+              <td class="flag-true">true</td>
+              <td class="flag-true">true</td>
+              <td class="flag-true">true</td>
+              <td><strong>-45.000đ</strong> <em>(phải tắt lò than ít nhất 2 đêm chịu rét mới gửi đủ 40.000đ cho bé An)</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tài liệu Thiết kế Cốt truyện Chương 1 • Chuẩn Trinh Thám Fair-play
+    </footer>
+  </div>
+
+  <script>
+    const flagDam = document.getElementById("flagDam");
+    const flagForeman = document.getElementById("flagForeman");
+    const flagClinic = document.getElementById("flagClinic");
+    const clinicLabel = document.getElementById("clinicLabel");
+    const simResult = document.getElementById("simResult");
+
+    const branchBoxes = {
+      FF: document.getElementById("branch-FF"),
+      FT: document.getElementById("branch-FT"),
+      TF: document.getElementById("branch-TF"),
+      TT: document.getElementById("branch-TT")
+    };
+
+    function updateSimulation() {
+      const dam = flagDam.checked;
+      const foreman = flagForeman.checked;
+
+      if (dam && foreman) {
+        flagClinic.disabled = false;
+        clinicLabel.classList.remove("disabled");
+      } else {
+        flagClinic.checked = false;
+        flagClinic.disabled = true;
+        clinicLabel.classList.add("disabled");
+      }
+
+      const clinic = flagClinic.checked;
+
+      Object.values(branchBoxes).forEach(el => el.classList.remove("active-path"));
+      const key = (dam ? "T" : "F") + (foreman ? "T" : "F");
+      if (branchBoxes[key]) {
+        branchBoxes[key].classList.add("active-path");
+      }
+
+      const penalty = (dam ? 15000 : 0) + (foreman ? 15000 : 0) + (clinic ? 15000 : 0);
+      const penaltyStr = penalty === 0 ? "0đ" : `-${penalty.toLocaleString("vi-VN")}đ`;
+
+      let title = "";
+      let desc = "";
+      let borderColor = "#a82828";
+
+      if (!dam && !foreman) {
+        title = "KẾT CỤC A — ĐẬP VỠ (Bi kịch trọn vẹn)";
+        desc = "Không can thiệp dòng thời gian. 02:15 sáng 18/11 đập vỡ, Đường Bình Minh ngập sâu, Kỹ sư Minh chịu án tù oan 6 năm, Cai Hùng trốn thoát.";
+        borderColor = "#c93b3b";
+      } else if (!dam && foreman) {
+        title = "KẾT CỤC C — CÔNG LÝ MUỘN MÀNG";
+        desc = "Cai Hùng bị bắt lúc 21:30 đêm 17/11 nhờ hồ sơ kiểm toán 1993, nhưng đập không kịp gia cố nên vẫn vỡ lúc 02:15. Kỹ sư Minh được minh oan hoàn toàn.";
+        borderColor = "#3b82c4";
+      } else if (dam && !clinic) {
+        title = "KẾT CỤC B — CÁI GIÁ CỦA ĐẬP NƯỚC (Butterfly Guilt)";
+        desc = foreman
+          ? "Đập được cứu và Cai Hùng bị bắt, nhưng người chơi không chuyển hướng Lệnh hoàn quỹ ở Đêm 3 nên 4 trẻ Xóm Cảng vẫn tử vong vì thiếu kháng sinh."
+          : "Đập Khu Mỏ được cứu bằng Quỹ Dự Phòng Tỉnh, kéo theo bi kịch 4 trẻ Xóm Cảng không qua khỏi vì mất nguồn thuốc. Cai Hùng trốn thoát.";
+        borderColor = "#d97724";
+      } else {
+        title = "KẾT CỤC D — HY SINH THẦM LẶNG (TRUE ENDING)";
+        desc = "Cả 3 quyết định then chốt đều được thực hiện: Đập Khu Mỏ an toàn, Cai Hùng đền tội, chuyến xe bưu chính hỏa tốc cứu sống 4 trẻ Xóm Cảng. Đổi lại, nhân viên bưu điện cạn sạch tiền mua than sưởi.";
+        borderColor = "#3da368";
+      }
+
+      simResult.style.borderLeftColor = borderColor;
+      simResult.innerHTML = `
+        <strong>${title}</strong> &nbsp;|&nbsp; Tổng tiền phạt nghiệp vụ: <strong>${penaltyStr}</strong><br />
+        <span>${desc}</span>
+      `;
+    }
+
+    flagDam.addEventListener("change", updateSimulation);
+    flagForeman.addEventListener("change", updateSimulation);
+    flagClinic.addEventListener("change", updateSimulation);
+
+    updateSimulation();
+  </script>
+</body>
+</html>
