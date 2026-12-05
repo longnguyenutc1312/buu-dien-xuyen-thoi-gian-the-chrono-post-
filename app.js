@@ -136,6 +136,26 @@ async function init() {
   startDay(1);
 }
 
+const ITEM_TYPE_LABELS = {
+  envelope: "PHONG BÌ",
+  postcard: "BƯU THIẾP",
+  flyer: "TỜ RƠI"
+};
+
+const ERA_LABELS = {
+  past: "QUÁ KHỨ",
+  present: "HIỆN TẠI",
+  future: "TƯƠNG LAI"
+};
+
+function getItemTypeLabel(itemType) {
+  return ITEM_TYPE_LABELS[itemType] || String(itemType || "").toUpperCase();
+}
+
+function getEraLabel(era) {
+  return ERA_LABELS[era] || String(era || "").toUpperCase();
+}
+
 function formatVnd(amount) {
   if (!amount) return "0đ";
   const sign = amount < 0 ? "-" : "";
@@ -487,7 +507,7 @@ function renderAll() {
           return `
             <li class="tray-item ${isAct ? "active" : ""}" onclick="selectMailFromTray(${idx})">
               <div class="tray-item-top">
-                <span class="badge">${m.itemType.toUpperCase()} • ${m.exterior.postmarkYear}</span>
+                <span class="badge">${getItemTypeLabel(m.itemType)} • ${m.exterior.postmarkYear}</span>
                 <span class="muted">${m._opened ? "Đã mở" : "Chưa mở"}</span>
               </div>
               <div><strong>${m.exterior.recipientName}</strong></div>
@@ -509,8 +529,8 @@ function renderAll() {
     card.classList.remove("hidden", "era-past", "era-present", "era-future", "is-flyer");
     card.classList.add(`era-${m.era}`);
     card.classList.toggle("is-flyer", m.itemType === "flyer");
-    document.getElementById("mail-type-badge").textContent = m.itemType.toUpperCase();
-    document.getElementById("mail-era-badge").textContent = m.era.toUpperCase();
+    document.getElementById("mail-type-badge").textContent = getItemTypeLabel(m.itemType);
+    document.getElementById("mail-era-badge").textContent = getEraLabel(m.era);
     document.getElementById("mail-reroute-badge").classList.toggle("hidden", !m._rerouted);
     document.getElementById("mail-sender").textContent = m.exterior.senderName;
     document.getElementById("mail-recipient").textContent = m._rerouted ? m._rerouted.targetLabel : m.exterior.recipientName;
@@ -652,7 +672,7 @@ function renderPinboard() {
           const disp = ChronoEngine.getClueDisplayState(c, state.flags);
           return `
             <div class="clue-card ${isSel ? "selected" : ""} ${disp.isInvalidated ? "invalidated" : ""} ${isTriadSolved ? "triad-solved" : ""}" onclick="toggleClueSelection('${c.id}', '${c.era}')">
-              <div><span class="badge">${c.era.toUpperCase()}</span> <strong>${c.title}</strong></div>
+              <div><span class="badge">${getEraLabel(c.era)}</span> <strong>${c.title}</strong></div>
               <div class="clue-orig">${c.summary}</div>
               ${disp.isInvalidated ? `<div class="clue-overwrite">${disp.displaySummary}</div>` : ""}
             </div>`;
