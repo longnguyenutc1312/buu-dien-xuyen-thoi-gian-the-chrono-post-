@@ -95,6 +95,7 @@
       <div class="stat">Ngăn kéo: <strong id="hud-drawer">0 / 2</strong></div>
     </div>
     <div class="hud-actions">
+      <button id="btn-open-guide" type="button" class="btn">Hướng dẫn</button>
       <button id="btn-toggle-ambience" class="btn">Âm thanh: Tắt</button>
       <button id="btn-open-map" class="btn">Bản Đồ (<span id="map-deduction-count">0</span>/4)</button>
       <button id="btn-open-pinboard" class="btn">Bảng Điều Tra (<span id="solved-count">0</span>)</button>
@@ -368,6 +369,7 @@
           <li><strong>2. Dùng 3 Dụng Cụ:</strong> Bật <strong>Đèn bàn</strong> rồi rê chuột lên phong bì để soi bóng mờ; dùng <strong>Kính lúp</strong> đọc tem/năm; giữ <strong>Ấm nước</strong> để hơ mở phong bì (tốn <em>Hơi nước</em> mỗi ngày).</li>
           <li><strong>3. Giao Thư &amp; Giữ Qua Đêm:</strong> Kéo thả hoặc bấm giao thư vào <em>Hộc Thị Trấn</em> (bên phải). Thư chưa kịp xử lý có thể cất vào <em>Ngăn Kéo Riêng</em> (tối đa 2 thư).</li>
           <li><strong>4. Giải Mã Hồ Sơ:</strong> Thu thập manh mối và mở <em>Bảng Điều Tra</em> trên thanh trên cùng để ghép đủ bộ <strong>Quá khứ – Hiện tại – Tương lai</strong>.</li>
+          <li><strong>5. Bản Đồ &amp; Bút Chì Đỏ:</strong> Mở <em>Bản Đồ</em> để đối chiếu dấu mộc, địa hình và cự ly — bấm 2 điểm để nối lộ trình hoặc bấm đúp để khoanh điểm mù.</li>
         </ul>
         <div class="modal-actions intro-actions">
           <button id="btn-intro-back" type="button" class="btn">← Đọc lại hoàn cảnh</button>
@@ -426,6 +428,20 @@
         btnBack.addEventListener("click", () => {
           stepGuide.classList.add("hidden");
           stepStory.classList.remove("hidden");
+        });
+      }
+
+      const btnOpenGuide = document.getElementById("btn-open-guide");
+      const startShiftModal = document.getElementById("start-shift-modal");
+      const btnStartShift = document.getElementById("btn-start-shift");
+      if (btnOpenGuide && startShiftModal && stepSplash && dossierCard && stepStory && stepGuide) {
+        btnOpenGuide.addEventListener("click", () => {
+          stepSplash.classList.add("hidden");
+          dossierCard.classList.remove("hidden");
+          stepStory.classList.add("hidden");
+          stepGuide.classList.remove("hidden");
+          if (btnStartShift) btnStartShift.textContent = "Quay lại Ca trực";
+          startShiftModal.classList.remove("hidden");
         });
       }
     })();
