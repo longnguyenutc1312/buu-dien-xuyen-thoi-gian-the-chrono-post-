@@ -55,7 +55,40 @@
     return { matched: false, cluster: null };
   }
 
-  function resolveChapter1Ending(flags, money) {
+  function calculateShiftLedger({
+    shiftPay = 35,
+    coalLitTonight = true,
+    coalCost = 20,
+    reroutePenalty = 0,
+    drawerOverflowCount = 0,
+    drawerOverflowPenalty = 30
+  }) {
+    const coalSpent = coalLitTonight ? coalCost : 0;
+    const drawerPenalty = drawerOverflowCount > 0 ? drawerOverflowPenalty : 0;
+    const net = shiftPay - coalSpent - reroutePenalty - drawerPenalty;
+    return {
+      shiftPay,
+      coalSpent,
+      reroutePenalty,
+      drawerPenalty,
+      net
+    };
+  }
+
+  function resolveFamilyOutcome(familyFundSaved, familyGoal = 40) {
+    const saved = Math.max(0, Number(familyFundSaved) || 0);
+    const metGoal = saved >= familyGoal;
+    return {
+      metGoal,
+      saved,
+      goal: familyGoal,
+      note: metGoal
+        ? "Hai bàn tay nứt nẻ vì lạnh, nhưng kịp nhét đủ bốn tờ mười nghìn vào chuyến xe sáng về quê."
+        : "Lá thư xin lỗi vợ con viết dở đặt dưới đáy ngăn kéo — có những đứa trẻ ở Xóm Cảng đã sống, còn bé An mùa đông này đành mặc lại chiếc áo cũ."
+    };
+  }
+
+  function resolveChapter1Ending(flags, money, options = {}) {
     let ending;
     if (flags.dam_warned && flags.foreman_exposed && flags.clinic_rescued) {
       ending = {
@@ -91,12 +124,22 @@
       };
     }
 
+    const notes = [];
     if (typeof money === "number" && money < 0) {
-      ending.financeNote =
-        "Trạm bưu điện âm quỹ — bạn phải chịu lạnh cóng để đổi lấy lựa chọn của mình.";
-    } else {
-      ending.financeNote = "";
+      notes.push("Trạm bưu điện âm quỹ — bạn phải chịu lạnh cóng để đổi lấy lựa chọn của mình.");
     }
+    if (typeof options.coldNights === "number" && options.coldNights > 0) {
+      notes.push(`Bạn đã tắt lò than chịu rét ${options.coldNights} đêm để dồn tiền.`);
+    }
+    if (typeof options.familyFundSaved === "number") {
+      const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40);
+      notes.push(
+        fam.metGoal
+          ? `Quỹ gửi về quê: Đủ ${fam.goal}.000đ cho bé An mua áo bông & thuốc ho.`
+          : `Quỹ gửi về quê: Chỉ gửi được ${fam.saved}.000đ/${fam.goal}.000đ cho bé An.`
+      );
+    }
+    ending.financeNote = notes.join(" ");
     return ending;
   }
 
@@ -132,6 +175,8 @@
     getClueDisplayState,
     evaluatePinboardCluster,
     evaluateMapDeduction,
+    calculateShiftLedger,
+    resolveFamilyOutcome,
     resolveChapter1Ending
   };
 });

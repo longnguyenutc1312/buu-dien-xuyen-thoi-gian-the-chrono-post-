@@ -84,8 +84,9 @@
     <div class="hud-title">BƯU ĐIỆN XUYÊN THỜI GIAN</div>
     <div class="hud-stats">
       <div class="stat">Ca đêm · Thời gian: <strong id="hud-char-date">15/11/1998 (Ca 1)</strong></div>
-      <div class="stat">Ngân quỹ: <strong id="hud-money">35.000đ</strong></div>
-      <div class="stat">Than sưởi: <strong id="hud-heat">-25.000đ/ngày</strong></div>
+      <div class="stat">Ngân quỹ: <strong id="hud-money">0đ</strong></div>
+      <div class="stat">Quỹ bé An: <strong id="hud-family">0đ / 40.000đ</strong></div>
+      <div class="stat">Lò than: <strong id="hud-heat">Ấm (-20.000đ)</strong></div>
       <div class="stat stat-steam">
         <svg class="hud-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
           <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="currentColor" opacity="0.85"/>
@@ -157,7 +158,7 @@
             <span class="tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </span>
-            <div class="tool-title">KÍNH LÚP <span class="tool-tag">TEM</span></div>
+            <div class="tool-title">KÍNH LÚP <span class="tool-tag">VI CHI TIẾT</span></div>
           </div>
           <div id="magnifier-output" class="tool-desc">Kiểm tra tem & dấu bưu điện</div>
         </div>
@@ -174,10 +175,14 @@
       </div>
 
       <div id="desk-stage" class="desk-stage">
+        <div id="desk-frost-overlay" class="desk-frost-overlay hidden" aria-hidden="true"></div>
         <div id="steam-particles" class="steam-particles"></div>
         <div id="desk-sensory-note" class="desk-sensory-note"></div>
         <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
         <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
+          <div id="magnifier-lens" class="magnifier-lens hidden" aria-hidden="true">
+            <span class="magnifier-lens-tag">2.5×</span>
+          </div>
           <div class="mail-postage-decor" aria-hidden="true">
             <svg viewBox="0 0 110 64" width="110" height="64">
               <!-- Dấu bưu điện tròn mờ -->
@@ -222,10 +227,12 @@
             <p id="mail-body-text"></p>
           </div>
 
+          <div id="micro-clues-box" class="micro-clues-box hidden"></div>
+
           <div class="mail-actions">
             <button id="btn-flip-postcard" class="btn hidden">Lật mặt sau (Miễn phí)</button>
             <button id="btn-inspect-lamp" class="btn">Soi Đèn Bàn</button>
-            <button id="btn-inspect-mag" class="btn">Soi Kính Lúp</button>
+            <button id="btn-inspect-mag" class="btn">Kính Lúp: Tắt</button>
             <button id="btn-steam-hold" class="btn btn-warn">Giữ để Hơ Nước</button>
           </div>
 
@@ -261,9 +268,15 @@
   <!-- Modal Tổng kết cuối ngày -->
   <div id="ledger-modal" class="modal hidden">
     <div class="modal-card">
-      <h2>Tổng Kết Ca Trực — Ngày <span id="ledger-day">1</span></h2>
+      <h2>Sổ Chi Tiêu Ca Đêm — Ngày <span id="ledger-day">1</span></h2>
+      <div id="ledger-coal-choice-box" class="ledger-coal-choice">
+        <label class="coal-toggle-label">
+          <input type="checkbox" id="chk-coal-tonight" checked />
+          <span><strong>Đốt lò than giữ ấm ca này (-20.000đ)</strong> — Bỏ chọn để tắt lò than (0đ), tiết kiệm tiền gửi về quê nhưng ca sau tay run &amp; phòng lạnh cóng.</span>
+        </label>
+      </div>
       <div id="ledger-lines" class="ledger-lines"></div>
-      <div class="ledger-total">Ngân quỹ còn lại: <strong id="ledger-balance">0đ</strong></div>
+      <div class="ledger-total">Ngân quỹ hiện tại: <strong id="ledger-balance">0đ</strong> · Quỹ bé An: <strong id="ledger-family">0đ / 40.000đ</strong></div>
       <div id="chapter-ending-box" class="ending-box hidden"></div>
       <div class="modal-actions">
         <button id="btn-ledger-pinboard" class="btn">Mở Bảng Điều Tra (Pinboard)</button>
@@ -354,7 +367,7 @@
         <div class="intro-story">
           <p>Ngoài trời mưa tầm tã suốt từ chiều. Bạn là nhân viên trực đêm duy nhất tại trạm phân loại thư cũ nằm giữa <strong>Khu Mỏ Cũ</strong> và <strong>Xóm Cảng</strong>.</p>
           <p>Từ vài ngày nay, trong các bao tải thư bắt đầu lẫn những phong bì mang dấu bưu điện không thuộc về hiện tại — có lá đến từ nhiều năm trước, cũng có lá gửi về từ tương lai.</p>
-          <p>Tiền lương bưu cục ít ỏi chỉ đủ trả tiền <strong>than sưởi ấm (25.000đ/đêm)</strong>. Mỗi quyết định giao đúng địa chỉ, dán nhãn chuyển hướng hay bóc trộm thư đều có thể cứu — hoặc đẩy — cả thị trấn vào bi kịch.</p>
+          <p>Tiền lương trực đêm (<strong>35.000đ/đêm</strong>) vừa phải trang trải tiền <strong>than sưởi ấm (20.000đ/đêm)</strong>, vừa phải dành dụm <strong>40.000đ</strong> gửi về quê cho vợ và con gái nhỏ đang ốm. Mỗi quyết định giao đúng địa chỉ, dán nhãn chuyển hướng hay tắt lò than chịu rét đều có thể cứu — hoặc đẩy — cả thị trấn và gia đình vào ngã rẽ khác.</p>
         </div>
         <div class="modal-actions intro-actions">
           <button id="btn-intro-next" type="button" class="btn btn-primary">Xem Hướng Dẫn Nghiệp Vụ →</button>
@@ -366,7 +379,7 @@
         <h2>Hướng Dẫn Nhanh Trước Khi Vào Ca</h2>
         <ul class="intro-guide-list">
           <li><strong>1. Chọn &amp; Xem Thư:</strong> Bấm vào bất kỳ bưu phẩm nào ở <em>Khay Thư Ca Trực</em> (bên trái) để đặt lên bàn kiểm tra miễn phí.</li>
-          <li><strong>2. Dùng 3 Dụng Cụ:</strong> Bật <strong>Đèn bàn</strong> rồi rê chuột lên phong bì để soi bóng mờ; dùng <strong>Kính lúp</strong> đọc tem/năm; giữ <strong>Ấm nước</strong> để hơ mở phong bì (tốn <em>Hơi nước</em> mỗi ngày).</li>
+          <li><strong>2. Dùng 3 Dụng Cụ:</strong> Bật <strong>Đèn bàn</strong> rồi rê chuột lên phong bì để soi bóng mờ; bật <strong>Kính lúp</strong> rồi rê chuột lên vùng nghi vấn để soi dấu mộc nhòe, vết tẩy xóa &amp; mép phong bì; giữ <strong>Ấm nước</strong> để hơ mở phong bì (tốn <em>Hơi nước</em> mỗi ngày).</li>
           <li><strong>3. Giao Thư &amp; Giữ Qua Đêm:</strong> Kéo thả hoặc bấm giao thư vào <em>Hộc Thị Trấn</em> (bên phải). Thư chưa kịp xử lý có thể cất vào <em>Ngăn Kéo Riêng</em> (tối đa 2 thư).</li>
           <li><strong>4. Giải Mã Hồ Sơ:</strong> Thu thập manh mối và mở <em>Bảng Điều Tra</em> trên thanh trên cùng để ghép đủ bộ <strong>Quá khứ – Hiện tại – Tương lai</strong>.</li>
           <li><strong>5. Bản Đồ &amp; Bút Chì Đỏ:</strong> Mở <em>Bản Đồ</em> để đối chiếu dấu mộc, địa hình và cự ly — bấm 2 điểm để nối lộ trình hoặc bấm đúp để khoanh điểm mù.</li>
