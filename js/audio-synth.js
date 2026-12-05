@@ -9,6 +9,7 @@ class PostalAudioSynth {
     this.steamNode = null;
     this.ambienceNodes = null;
     this.muted = false;
+    this.mood = "calm";
   }
 
   init() {
@@ -259,13 +260,108 @@ class PostalAudioSynth {
     }
   }
 
+  setMood(mood = "calm") {
+    const valid = ["calm", "mystery", "tense", "danger", "warm_family"];
+    this.mood = valid.includes(mood) ? mood : "calm";
+    if (!this.ambienceNodes || !this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    const { rainGain, musicFilter, delayWet, musicGain } = this.ambienceNodes;
+    if (this.mood === "danger") {
+      rainGain.gain.setTargetAtTime(0.085, now, 0.4);
+      musicFilter.frequency.setTargetAtTime(1450, now, 0.4);
+      delayWet.gain.setTargetAtTime(0.28, now, 0.4);
+      musicGain.gain.setTargetAtTime(0.2, now, 0.4);
+    } else if (this.mood === "tense") {
+      rainGain.gain.setTargetAtTime(0.07, now, 0.4);
+      musicFilter.frequency.setTargetAtTime(1250, now, 0.4);
+      delayWet.gain.setTargetAtTime(0.25, now, 0.4);
+      musicGain.gain.setTargetAtTime(0.18, now, 0.4);
+    } else if (this.mood === "mystery") {
+      rainGain.gain.setTargetAtTime(0.05, now, 0.4);
+      musicFilter.frequency.setTargetAtTime(1350, now, 0.4);
+      delayWet.gain.setTargetAtTime(0.36, now, 0.4);
+      musicGain.gain.setTargetAtTime(0.17, now, 0.4);
+    } else if (this.mood === "warm_family") {
+      rainGain.gain.setTargetAtTime(0.035, now, 0.5);
+      musicFilter.frequency.setTargetAtTime(1050, now, 0.5);
+      delayWet.gain.setTargetAtTime(0.18, now, 0.5);
+      musicGain.gain.setTargetAtTime(0.16, now, 0.5);
+    } else {
+      rainGain.gain.setTargetAtTime(0.055, now, 0.5);
+      musicFilter.frequency.setTargetAtTime(1150, now, 0.5);
+      delayWet.gain.setTargetAtTime(0.22, now, 0.5);
+      musicGain.gain.setTargetAtTime(0.16, now, 0.5);
+    }
+  }
+
+  playStinger(type) {
+    this.init();
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+
+    const tone = (freq, start, dur, vol, wave = "sine", endFreq = null) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, start);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(vol, start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0005, start + dur);
+      osc.connect(g).connect(this.ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.04);
+    };
+
+    if (type === "clue_found") {
+      tone(587.33, now, 0.25, 0.09, "triangle");
+      tone(880.0, now + 0.09, 0.45, 0.1, "sine");
+      tone(1174.66, now + 0.18, 0.55, 0.07, "sine");
+    } else if (type === "danger_reveal") {
+      tone(110.0, now, 0.9, 0.18, "sawtooth", 55.0);
+      tone(155.56, now + 0.04, 0.85, 0.09, "triangle"); // tritone tension
+      tone(311.13, now + 0.08, 0.75, 0.06, "sine");
+    } else if (type === "reroute_sacrifice") {
+      tone(146.83, now, 0.45, 0.12, "triangle");
+      tone(174.61, now + 0.12, 0.55, 0.09, "sine");
+      tone(138.59, now + 0.26, 0.7, 0.1, "sine");
+    } else if (type === "cold_shiver") {
+      if (!this.whiteBuffer) return;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.whiteBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(1600, now);
+      bp.frequency.linearRampToValueAtTime(650, now + 0.9);
+      bp.Q.value = 3.5;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.11, now + 0.2);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + 0.95);
+      src.connect(bp).connect(g).connect(this.ctx.destination);
+      src.start(now);
+      src.stop(now + 1.0);
+    } else if (type === "ending_good") {
+      [349.23, 440.0, 523.25, 698.46].forEach((f, i) => {
+        tone(f, now + i * 0.14, 1.3, 0.085, "triangle");
+      });
+    } else if (type === "ending_bad") {
+      [293.66, 349.23, 277.18, 146.83].forEach((f, i) => {
+        tone(f, now + i * 0.22, 1.4, 0.095, "sine");
+      });
+    } else if (type === "magnifier_tick") {
+      tone(1400, now, 0.04, 0.04, "triangle", 900);
+    }
+  }
+
   toggleAmbience(enable) {
     this.init();
     if (!this.ctx) return false;
     if (!enable || this.muted) {
       if (this.ambienceNodes) {
         clearInterval(this.ambienceNodes.clockTimer);
-        clearInterval(this.ambienceNodes.musicTimer);
+        clearTimeout(this.ambienceNodes.musicTimer);
         clearTimeout(this.ambienceNodes.envTimer);
         try {
           this.ambienceNodes.rainSrc.stop();
@@ -287,7 +383,7 @@ class PostalAudioSynth {
     rainSrc.connect(lp).connect(rainGain).connect(this.ctx.destination);
     rainSrc.start();
 
-    // Master bus cho nhạc nền noir 1998 (lo-fi Rhodes + echo nhẹ)
+    // Master bus cho nhạc nền thích ứng theo tâm trạng (calm / mystery / tense / danger / warm_family)
     const musicFilter = this.ctx.createBiquadFilter();
     musicFilter.type = "lowpass";
     musicFilter.frequency.value = 1150;
@@ -331,31 +427,77 @@ class PostalAudioSynth {
       osc2.stop(startTime + dur + 0.05);
     };
 
-    // Vòng hợp âm buồn ca đêm: Dm9 -> Bbmaj7 -> Gm7 -> A7
-    const progression = [
-      { bass: 73.42, chord: [220.0, 261.63, 329.63, 349.23], melody: [523.25, 440.0] },
-      { bass: 58.27, chord: [220.0, 261.63, 293.66, 349.23], melody: [440.0, 392.0] },
-      { bass: 98.00, chord: [174.61, 233.08, 293.66, 349.23], melody: [349.23, 392.0] },
-      { bass: 55.00, chord: [196.00, 261.63, 277.18, 329.63], melody: [440.0, 329.63] }
-    ];
-
-    let step = 0;
-    const triggerBar = () => {
-      if (this.muted || !this.ctx) return;
-      const now = this.ctx.currentTime;
-      const bar = progression[step % progression.length];
-      step += 1;
-
-      playNote(bar.bass, now, 3.6, 0.28, "sine");
-      bar.chord.forEach((f, idx) => {
-        playNote(f, now + idx * 0.06, 3.4, 0.11, "triangle");
-      });
-      playNote(bar.melody[0], now + 0.9, 1.5, 0.12, "sine");
-      playNote(bar.melody[1], now + 2.3, 1.5, 0.1, "sine");
+    const progressions = {
+      calm: {
+        intervalMs: 3800,
+        bars: [
+          { bass: 73.42, chord: [220.0, 261.63, 329.63, 349.23], melody: [523.25, 440.0] },
+          { bass: 58.27, chord: [220.0, 261.63, 293.66, 349.23], melody: [440.0, 392.0] },
+          { bass: 98.0, chord: [174.61, 233.08, 293.66, 349.23], melody: [349.23, 392.0] },
+          { bass: 55.0, chord: [196.0, 261.63, 277.18, 329.63], melody: [440.0, 329.63] }
+        ]
+      },
+      mystery: {
+        intervalMs: 3200,
+        bars: [
+          { bass: 73.42, chord: [220.0, 261.63, 329.63, 392.0], melody: [659.25, 587.33] },
+          { bass: 87.31, chord: [220.0, 261.63, 329.63, 493.88], melody: [587.33, 523.25] },
+          { bass: 82.41, chord: [220.0, 246.94, 293.66, 392.0], melody: [493.88, 523.25] },
+          { bass: 55.0, chord: [185.0, 233.08, 277.18, 349.23], melody: [466.16, 440.0] }
+        ]
+      },
+      tense: {
+        intervalMs: 2500,
+        bars: [
+          { bass: 73.42, chord: [174.61, 220.0, 293.66], melody: [440.0, 415.3] },
+          { bass: 73.42, chord: [155.56, 233.08, 293.66], melody: [466.16, 440.0] },
+          { bass: 98.0, chord: [174.61, 233.08, 293.66], melody: [392.0, 349.23] },
+          { bass: 55.0, chord: [196.0, 233.08, 277.18], melody: [349.23, 329.63] }
+        ]
+      },
+      danger: {
+        intervalMs: 1850,
+        bars: [
+          { bass: 73.42, chord: [174.61, 207.65, 293.66], melody: [415.3, 440.0] },
+          { bass: 69.3, chord: [164.81, 207.65, 277.18], melody: [392.0, 369.99] },
+          { bass: 65.41, chord: [155.56, 196.0, 261.63], melody: [369.99, 349.23] },
+          { bass: 55.0, chord: [146.83, 207.65, 277.18], melody: [329.63, 311.13] }
+        ]
+      },
+      warm_family: {
+        intervalMs: 3600,
+        bars: [
+          { bass: 87.31, chord: [220.0, 261.63, 329.63, 349.23], melody: [523.25, 587.33] },
+          { bass: 82.41, chord: [196.0, 261.63, 329.63, 392.0], melody: [659.25, 523.25] },
+          { bass: 73.42, chord: [174.61, 220.0, 261.63, 329.63], melody: [440.0, 523.25] },
+          { bass: 58.27, chord: [174.61, 220.0, 293.66, 349.23], melody: [440.0, 392.0] }
+        ]
+      }
     };
 
-    triggerBar();
-    const musicTimer = setInterval(triggerBar, 3800);
+    let step = 0;
+    const scheduleNextBar = () => {
+      if (!this.ambienceNodes) return;
+      const cfg = progressions[this.mood] || progressions.calm;
+      if (!this.muted && this.ctx) {
+        const now = this.ctx.currentTime;
+        const bar = cfg.bars[step % cfg.bars.length];
+        step += 1;
+        const durSec = cfg.intervalMs / 1000;
+
+        playNote(bar.bass, now, durSec * 0.92, this.mood === "danger" ? 0.34 : 0.28, this.mood === "danger" ? "sawtooth" : "sine");
+        if (this.mood === "danger" || this.mood === "tense") {
+          // Nhịp tim / bass pulse giữa ô nhịp
+          playNote(bar.bass, now + durSec * 0.5, durSec * 0.42, 0.2, "sine");
+        }
+        bar.chord.forEach((f, idx) => {
+          playNote(f, now + idx * 0.05, durSec * 0.88, 0.1, "triangle");
+        });
+        playNote(bar.melody[0], now + durSec * 0.22, durSec * 0.42, 0.12, "sine");
+        playNote(bar.melody[1], now + durSec * 0.6, durSec * 0.42, 0.1, "sine");
+      }
+      this.ambienceNodes.musicTimer = setTimeout(scheduleNextBar, cfg.intervalMs);
+    };
 
     let tick = true;
     const clockTimer = setInterval(() => {
@@ -365,7 +507,8 @@ class PostalAudioSynth {
       const g = this.ctx.createGain();
       osc.frequency.value = tick ? 950 : 720;
       tick = !tick;
-      g.gain.setValueAtTime(0.015, t);
+      const vol = this.mood === "danger" ? 0.028 : this.mood === "tense" ? 0.022 : 0.015;
+      g.gain.setValueAtTime(vol, t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
       osc.connect(g).connect(this.ctx.destination);
       osc.start(t);
@@ -386,8 +529,10 @@ class PostalAudioSynth {
       }, delayMs);
     };
 
-    this.ambienceNodes = { rainSrc, clockTimer, musicTimer, envTimer: null };
+    this.ambienceNodes = { rainSrc, rainGain, musicFilter, delayWet, musicGain, clockTimer, musicTimer: null, envTimer: null };
+    scheduleNextBar();
     scheduleEnvEvent();
+    this.setMood(this.mood);
     return true;
   }
 }

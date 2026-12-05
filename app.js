@@ -195,6 +195,46 @@ function getCharacterDateLabel(dayNum) {
   return `${baseDay}/11/1998 (Ca ${dayNum})`;
 }
 
+const DANGER_MAIL_IDS = new Set([
+  "d1_env_dam_report_2004",
+  "d2_env_future_warning",
+  "d3_env_dam_collapsed",
+  "d3_env_future_harbor_tragedy",
+  "d3_env_butterfly_harbor_cut",
+  "d4_env_ending_a",
+  "d4_env_ending_b"
+]);
+
+function updateMusicMood() {
+  if (!audioSynth || typeof audioSynth.setMood !== "function") return;
+  const pinOpen = !document.getElementById("pinboard-modal").classList.contains("hidden");
+  const mapOpen = !document.getElementById("map-modal").classList.contains("hidden");
+  if (pinOpen || mapOpen) {
+    audioSynth.setMood("mystery");
+    return;
+  }
+  const m = state.activeMail;
+  if (m) {
+    if (m.isFamilyMail) {
+      audioSynth.setMood("warm_family");
+      return;
+    }
+    if (DANGER_MAIL_IDS.has(m.id)) {
+      audioSynth.setMood("danger");
+      return;
+    }
+    if (m.era === "future" || m.id.includes("bribe") || m.id.includes("seized")) {
+      audioSynth.setMood("tense");
+      return;
+    }
+  }
+  if (state.day >= 3 || state.coldTonight) {
+    audioSynth.setMood("tense");
+    return;
+  }
+  audioSynth.setMood("calm");
+}
+
 function startDay(dayNum) {
   state.day = dayNum;
   state.steamLeft = state.data.campaign.economy.dailySteamLimit;
@@ -203,6 +243,8 @@ function startDay(dayNum) {
   state.activeMail = null;
   resetToolOutputs();
   renderAll();
+  if (state.coldTonight && audioSynth) audioSynth.playStinger("cold_shiver");
+  updateMusicMood();
 }
 
 function returnActiveDrawerItemIfNeeded() {
@@ -276,13 +318,17 @@ function inspectMagnifier(forceOn) {
     document.getElementById("magnifier-output").textContent = state.magnifierActive
       ? "Kính lúp đã BẬT — chọn một lá thư rồi rê chuột lên vùng vi chi tiết."
       : "Bật kính lúp để soi dấu mộc nhòe, vết tẩy xóa & mép phong bì";
+    if (audioSynth) audioSynth.playStinger("magnifier_tick");
     return;
   }
   const ext = state.activeMail.exterior;
   document.getElementById("magnifier-output").textContent = state.magnifierActive
     ? `KÍNH LÚP BẬT (Năm ${ext.postmarkYear}): ${ext.stampNote || ""} Rê kính lúp vào các vùng nghi vấn trên thư!`
     : `Năm ${ext.postmarkYear} — ${ext.stampNote || "Không có dấu hiệu bất thường."}`;
-  if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+  if (audioSynth) {
+    audioSynth.playStinger("magnifier_tick");
+    audioSynth.playPaper(state.activeMail.era);
+  }
 }
 
 function revealMicroClue(clueId) {
@@ -293,7 +339,7 @@ function revealMicroClue(clueId) {
     state.revealedMicroClues[clueId] = true;
     const spot = document.querySelector(`[data-magnify-target="${clueId}"]`);
     if (spot) spot.classList.add("is-revealed");
-    if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+    if (audioSynth) audioSynth.playStinger("clue_found");
   }
   document.getElementById("magnifier-output").textContent = `VI CHI TIẾT: ${mc.revealedText}`;
 }
@@ -415,6 +461,9 @@ function openActiveMail(consumeSteam) {
   if (body.hiddenClueId && !state.clues.includes(body.hiddenClueId)) {
     state.clues.push(body.hiddenClueId);
   }
+  if (audioSynth && DANGER_MAIL_IDS.has(state.activeMail.id)) {
+    audioSynth.playStinger("danger_reveal");
+  }
   renderAll();
 }
 
@@ -438,6 +487,7 @@ function applyReroute() {
   if (!opt) return;
   state.activeMail._rerouted = opt;
   triggerStampAndShake("CHUYỂN HƯỚNG", true);
+  if (audioSynth) audioSynth.playStinger("reroute_sacrifice");
   renderAll();
 }
 
@@ -571,6 +621,10 @@ function endDay() {
   if (chkCoal) chkCoal.checked = true;
   updateLedgerPreview();
   document.getElementById("ledger-modal").classList.remove("hidden");
+  if (state.day >= 4 && audioSynth) {
+    const ending = ChronoEngine.resolveChapter1Ending(state.flags, state.money);
+    audioSynth.playStinger(ending.id === "ending_d" || ending.id === "ending_c" ? "ending_good" : "ending_bad");
+  }
 }
 
 function resetCampaign() {
@@ -720,6 +774,7 @@ function renderAll() {
     document.getElementById("mail-body-text").textContent = bodyText;
     renderActiveMailMicroClues(m);
     syncMagnifierUI();
+    updateMusicMood();
 
     const isEnv = m.itemType === "envelope";
     document.getElementById("btn-flip-postcard").classList.toggle("hidden", isEnv || m._opened);
@@ -793,10 +848,12 @@ function renderAll() {
 function openPinboard() {
   renderPinboard();
   document.getElementById("pinboard-modal").classList.remove("hidden");
+  updateMusicMood();
 }
 
 function closePinboard() {
   document.getElementById("pinboard-modal").classList.add("hidden");
+  updateMusicMood();
 }
 
 function toggleClueSelection(clueId, era) {
@@ -818,6 +875,7 @@ function verifyPinboardCluster() {
     state.pinSelection = { past: null, present: null, future: null };
     fb.textContent = `ĐÃ GIẢI MÃ: ${result.cluster.topicTitle}`;
     fb.style.color = "#4ade80";
+    if (audioSynth) audioSynth.playStinger("clue_found");
   } else {
     fb.textContent = "Chưa khớp thành một chuỗi nhân quả hoàn chỉnh. Hãy kiểm tra lại 3 mốc thời gian.";
     fb.style.color = "#fbbf24";
@@ -1006,11 +1064,13 @@ function openMapModal() {
   renderMapModal();
   const modal = document.getElementById("map-modal");
   if (modal) modal.classList.remove("hidden");
+  updateMusicMood();
 }
 
 function closeMapModal() {
   const modal = document.getElementById("map-modal");
   if (modal) modal.classList.add("hidden");
+  updateMusicMood();
 }
 
 function handleMapHotspotClick(hotspotId) {
