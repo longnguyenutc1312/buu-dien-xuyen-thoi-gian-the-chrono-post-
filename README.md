@@ -1,51 +1,104 @@
-# 📮 Bưu Điện Xuyên Thời Gian (The Chrono Post)
+<div align="center">
 
-> **Ca đêm năm 1998.** Ngọn đèn bàn hắt ánh vàng lên mặt gỗ sẫm, ngoài cửa kính mưa rơi rả rích. Những lá thư gửi đến không chỉ mang theo tin tức từ **Khu Mỏ Cũ** hay **Xóm Cảng** — mà còn lạc nhịp từ quá khứ lẫn tương lai.
+# Bưu Điện Xuyên Thời Gian · *The Chrono Post*
 
-🎮 **Chơi trực tiếp trên trình duyệt:**  
-👉 **[https://longnguyenutc1312.github.io/buu-dien-xuyen-thoi-gian-the-chrono-post-/](https://longnguyenutc1312.github.io/buu-dien-xuyen-thoi-gian-the-chrono-post-/)**
+**Trinh thám Thư tín · Mô phỏng Nghiệp vụ Bưu cục 1998 · Diegetic UI**
 
----
+[![Play Online](https://img.shields.io/badge/Play%20Online-GitHub%20Pages-8b261d?style=for-the-badge&logo=github)](https://longnguyenutc1312.github.io/buu-dien-xuyen-thoi-gian-the-chrono-post-/)
+[![Tech Stack](https://img.shields.io/badge/Stack-HTML5%20%C2%B7%20CSS3%20%C2%B7%20Vanilla%20JS-2b2118?style=for-the-badge)](#kiến-trúc--cấu-trúc-dự-án)
+[![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API%20Synth-4a5d23?style=for-the-badge)](#điểm-nhấn-thiết-kế--công-nghệ)
+[![Status](https://img.shields.io/badge/Chapter%201-Vertical%20Slice%20Ready-b45309?style=for-the-badge)](#lộ-trình-phát-triển)
 
-## ✨ Giới thiệu
+<img src="Model_Props%202D/Dr.Watermark_Gemini_1796460877715.jpg" alt="Bưu Điện Xuyên Thời Gian — Ca đêm 1998" width="760" />
 
-**Bưu Điện Xuyên Thời Gian (The Chrono Post)** là tựa game web giải đố — trinh thám mô phỏng nghiệp vụ bưu cục theo phong cách **Diegetic UI 1998** (lấy cảm hứng từ *Papers, Please* và *Strange Horticulture*). 
+</div>
 
-Trong vai nhân viên trực ca đêm tháng 11/1998, bạn phải phân loại bưu phẩm đúng hộc thị trấn, kiểm tra các dấu hiệu bất thường xuyên niên đại, cân đối chi phí sinh hoạt mỗi ngày và âm thầm chắp nối manh mối để ngăn chặn thảm họa sắp ập xuống thị trấn.
-
----
-
-## 🕹️ Cơ chế & Nghiệp vụ Ca trực
-
-* **Phân loại Bưu phẩm:** Kiểm tra người gửi, người nhận, địa chỉ và dấu bưu điện trên Phong bì (`Envelope`), Bưu thiếp (`Postcard`) và Tờ rơi (`Flyer`) từ 3 niên đại (**Quá khứ 1992**, **Hiện tại 1998**, **Tương lai 2004**) để chia đúng vào hộc **Khu Mỏ Cũ** hoặc **Xóm Cảng**.
-* **Bộ 3 Dụng cụ Nghiệp vụ:**
-  * 💡 **Đèn bàn (X-Ray):** Di chuyển quầng sáng xuyên thấu lớp phong bì để phát hiện bản vẽ, vật phẩm hoặc dấu hiệu giấu kín bên trong.
-  * 🔍 **Kính lúp:** Soi kỹ tem thư, mực nhòe và dấu bưu điện để phát hiện thư giả mạo hoặc sai lệch thời gian.
-  * ♨️ **Ấm nước hơi nước:** Nhấn giữ để hơ bong keo niêm phong, đọc nội dung bí mật bên trong mà không làm rách thư (giới hạn lượt hơi nước mỗi ca).
-* **Sổ Tay Địa Lý & Bảng Điều Tra (Pinboard):** Tự động ghi nhận thay đổi tên đường/địa danh theo thời gian; cho phép liên kết các cụm manh mối để mở khóa sự thật.
-* **Ngăn Kéo Riêng & Kinh tế Sinh tồn:** Giữ lại tối đa **2 bưu phẩm** qua đêm để chờ manh mối đối chiếu (giữ quá giới hạn sẽ bị phạt tiền). Cân đối tiền lương mỗi ca với chi phí **Than sưởi (`-$25/ngày`)**.
+> *"Ca đêm tháng 11/1998. Ngọn đèn bàn hắt ánh vàng lên mặt gỗ sẫm, ngoài mái tôn mưa rơi rả rích. Những phong bì trút ra từ bao tải không chỉ mang tin tức từ **Khu Mỏ Cũ** hay **Xóm Cảng** — mà còn lạc nhịp từ quá khứ năm 1992 lẫn tương lai năm 2004."*
 
 ---
 
-## 🛠️ Công nghệ & Kiến trúc
+## Giới thiệu
 
-* **Frontend thuần (Zero-dependency):** HTML5, CSS3 (Diegetic UI, hiệu ứng ánh sáng `mask-image`, hạt hơi nước, con dấu SVG) và Vanilla JavaScript (ES6+).
-* **Âm thanh tổng hợp 0 KB (Web Audio API):** Nhạc nền Noir 1998 (`Dm9 → Bbmaj7 → Gm7 → A7`), tiếng mưa rơi, tiếng tích tắc đồng hồ `1Hz`, tiếng sột soạt giấy theo từng niên đại và tiếng đóng dấu mộc.
-* **Data-driven Engine:** Kịch bản và điều kiện rẽ nhánh (`appear_if`, `State Flags`, `Pinboard Clusters`) được tách riêng hoàn toàn bằng cấu trúc JSON.
+**Bưu Điện Xuyên Thời Gian (*The Chrono Post*)** là tựa game web trinh thám thư tín và mô phỏng nghiệp vụ bưu cục theo phong cách **Diegetic UI 1998** (lấy cảm hứng từ *Papers, Please*, *Return of the Obra Dinn* và *Strange Horticulture*).
+
+Trong vai nhân viên trực ca đêm tại Trạm Bưu Điện Liên Huyện, người chơi phải:
+- **Phân loại bưu phẩm** đúng hộc thị trấn giữa áp lực thời gian và quy định nghiệp vụ.
+- **Khai thác manh mối Fair-play** bằng bộ 3 dụng cụ (Đèn bàn X-Ray, Kính lúp, Ấm nước hơi nước) với nguồn tài nguyên khan hiếm.
+- **Định giá lòng tốt (*Pricing Kindness*):** Chấp nhận tự chịu phạt lương để dán nhãn chuyển hướng (*Re-routing*) cứu người, đối đầu trực tiếp với chi phí **than sưởi ấm (25.000đ/đêm)** và bi kịch **Hiệu ứng Cánh bướm (*Butterfly Guilt*)** giữa các thị trấn.
 
 ---
 
-## 📂 Cấu trúc Thư mục
+## Cơ chế & Nghiệp vụ Ca trực
+
+| Hệ thống | Cơ chế cốt lõi | Giá trị thiết kế |
+| :--- | :--- | :--- |
+| **Phân loại Bưu phẩm** | Kiểm tra người gửi, người nhận, địa danh và dấu bưu điện trên `Envelope`, `Postcard`, `Flyer` từ 3 niên đại (**1992–1993**, **1998**, **2004**). | Rèn khả năng đối chiếu chéo thay vì đọc nhiệm vụ thụ động. |
+| **Đèn bàn (X-Ray)** | Rê ánh sáng xuyên qua phong bì kín để soi bóng mờ vật chứng bên trong (cọc tiền, bản vẽ nứt, ống thuốc, chìa khóa). | **0 tốn tài nguyên** — tạo *Information Gap* & giúp nhận diện vật chứng không cần bóc. |
+| **Kính lúp** | Soi chất liệu giấy (pơ-luya ố vàng, kraft công vụ, giấy laser 2004), tem thư, dấu mực nhòe và mùi ẩm/cồn y tế. | Tín hiệu ngoại quan phân biệt niên đại và mức độ khẩn cấp. |
+| **Ấm nước Hơi nước** | Nhấn giữ để hơ bong keo niêm phong, đọc nội dung bí mật bên trong mà không làm rách thư. | Giới hạn **2 lượt/đêm** — ép người chơi cân nhắc giữ thư qua đêm. |
+| **Ngăn Kéo Riêng** | Giữ lại tối đa **2 bưu phẩm** qua đêm để chờ manh mối đối chiếu (quá giới hạn bị phạt **-30.000đ**). | Cơ chế *Loss Aversion*: buộc phải chọn giữ hoặc giao đi. |
+| **Nhãn Chuyển Hướng** | Dán nhãn *Re-routing* gửi thư tới đúng người cần cảnh báo ở hiện tại (**-15.000đ/lần** phạt nghiệp vụ). | *Pricing Kindness*: cứu người đồng nghĩa với việc cạn tiền mua than sưởi. |
+| **Pinboard (Rule of Three)** | Ghim đủ bộ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** để sợi chỉ đỏ căng lên xác nhận `Solved`. | Triệt tiêu đoán mò; tự động gạch đỏ manh mối cũ khi dòng thời gian thay đổi. |
+
+---
+
+## Điểm nhấn Thiết kế & Công nghệ
+
+- **Zero-Dependency Web Stack:** Xây dựng hoàn toàn bằng **HTML5, CSS3 và Vanilla JavaScript (ES6+)** — không phụ thuộc framework hay engine WASM nặng nề, giúp gói `dist/` chỉ khoảng **4.7 MB** và khởi động gần như tức thì trên cả Desktop lẫn Mobile.
+- **Diegetic UI & Game Feel:**
+  - Typography hỗ trợ 100% tiếng Việt với `IBM Plex Mono` (số liệu, tem mộc, ghi chú) và `Lora` (tiêu đề, nút bấm, văn bản cổ điển).
+  - Hiệu ứng quầng sáng X-Ray `mask-image` theo chuột và cảm ứng, hơi nước bốc hạt, mép phong bì cong theo nhiệt độ, rung bàn làm việc khi đóng dấu.
+  - **Motif cái lạnh (Poe):** Khi ngân quỹ âm vì thiếu tiền mua than, giao diện phản ánh hơi thở bốc khói và dấu mộc đóng bị lệch góc (`.stamp-crooked`) do ngón tay tê cóng.
+- **Web Audio API Synthesizer (`js/audio-synth.js`):** Tự tổng hợp toàn bộ âm thanh thời gian thực không cần file `.mp3` nặng: hợp âm Noir (`Dm9 → Bbmaj7 → Gm7 → A7`), tiếng mưa + đồng hồ `1Hz`, âm thanh môi trường ngẫu nhiên (xe chạy qua, còi xe xa, chim đêm), tiếng giấy sột soạt khác nhau theo 3 niên đại và tiếng xì hơi nước.
+- **Kiến trúc Tách biệt Dữ liệu (Data-Driven):** Toàn bộ kịch bản, `appearIf` rẽ nhánh, `State Flags` và `Pinboard` định nghĩa qua JSON Schema chuẩn hóa, dễ dàng mở rộng sang nhiều chương.
+
+---
+
+## Kiến trúc & Cấu trúc Dự án
 
 ```text
-├── index.html               # Giao diện bàn làm việc bưu điện 1998 & các modal
-├── styles.css               # Hệ thống giao diện gỗ gụ, sổ tay kẻ dòng, hộc tủ đồng thau
-├── engine.js                # Bộ máy xử lý nhân quả, rẽ nhánh ngày & đánh giá kết cục
-├── app.js                   # Điều phối vòng lặp game, kéo-thả & tương tác dụng cụ
-├── css/
-│   └── tactile-vfx.css      # Hiệu ứng xúc giác: X-ray theo chuột, hơi nước, đóng dấu
-├── js/
-│   └── audio-synth.js       # Bộ tổng hợp âm thanh & nhạc nền Web Audio API
+├── index.html                  # Giao diện chính, SVG X-Ray symbols, Intro 3 bước & Modals
+├── styles.css                  # Layout 3 cột 100vh, Diegetic UI 1998 & Responsive breakpoints
+├── css/tactile-vfx.css         # Hiệu ứng ánh sáng X-Ray, hơi nước, rung bàn & dấu mộc
+├── engine.js                   # Pure State Engine (chạy song song Browser & Node.js)
+├── app.js                      # Điều phối gameplay, kéo-thả, format tiền tệ VNĐ 1998
+├── js/audio-synth.js           # Bộ tổng hợp âm thanh Noir & môi trường (Web Audio API)
 ├── data/
-│   └── vertical_slice_khu_mo.json  # Dữ liệu kịch bản Chương 1 (4 ngày, 25 thư, 4 kết cục)
-└── Model_Props 2D/          # Tài nguyên hình ảnh & chất liệu 2D
+│   └── vertical_slice_khu_mo.json  # Kịch bản Chương 1 (4 đêm, 27 bưu phẩm, 4 kết cục)
+├── schemas/                    # JSON Schemas (letter, pinboard, town-state)
+├── docs/                       # GDD v1.1, thiết kế Chương 1, cốt truyện & tiến độ
+├── test_engine.js              # Bộ unit test Node.js cho rẽ nhánh, Pinboard & kết cục
+└── dist/                       # Bản đóng gói web sạch sẵn sàng cho GitHub Pages / Itch.io
+```
+
+---
+
+## Chạy Cục bộ & Kiểm thử
+
+**1. Chạy chơi thử cục bộ:**
+```powershell
+python -m http.server 8080
+```
+Mở trình duyệt tại `http://localhost:8080`.
+
+**2. Kiểm tra cú pháp & chạy Unit Test (Node.js):**
+```powershell
+node --check engine.js
+node --check app.js
+node --check js/audio-synth.js
+node test_engine.js
+```
+Kết quả kỳ vọng: `ALL CHAPTER 1 ENGINE TESTS PASSED!`.
+
+---
+
+## Lộ trình Phát triển
+
+| Giai đoạn | Trạng thái | Nội dung chính |
+| :--- | :---: | :--- |
+| **1. Hệ thống & JSON Schema** | Hoàn thành | Chốt `GDD_v1.1.md`, 6 cơ chế tâm lý học hành vi và 3 JSON Schema. |
+| **2. Greybox Prototype** | Hoàn thành | Vòng lặp 1 ngày, bộ 3 công cụ, kinh tế sinh tồn và Ngăn kéo riêng. |
+| **3. State Engine & Pinboard** | Hoàn thành | Bộ máy nhân quả xuyên ngày, Bảng Điều Tra và Chương 1 (*Khu Mỏ Cũ*). |
+| **4. Diegetic UI, Âm thanh & Fair-play** | Hoàn thành | Giao diện 1998, nhạc nền Noir + âm thanh môi trường, nâng cấp logic & tiền tệ 1998, đóng gói `dist/`. |
+| **5. Mở rộng Đa chương (10–14 ngày)** | Đang chuẩn bị | Thiết kế 3 thị trấn tiếp theo, nâng cấp Engine đa chương và cân bằng kinh tế dài ngày. |
+| **6. Lưu tiến độ & Blind Playtest** | Kế hoạch | Auto-save (`localStorage` + Save Code chống mất dữ liệu Safari ITP) và tối ưu phát hành. |
