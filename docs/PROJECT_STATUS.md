@@ -54,6 +54,13 @@
   - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
   - Đã đóng gói `dist/` và triển khai live tự động qua **Cloudflare Pages** (`https://tram-1998.pages.dev`, build output `dist` từ nhánh `main`) song song với `gh-pages`.
 
+### 2026-12-06 — Sửa lỗi & vệ sinh repo
+- Xóa 5 hàm onboarding khai báo trùng trong `app.js` (168 dòng thừa).
+- Thêm auto-save theo mốc đầu ngày vào `localStorage` (`chronoPost.save.v1`, `createSaveSnapshot`/`parseSaveSnapshot` trong `engine.js`, nút `Tiếp tục Đêm N →` trên màn hình splash).
+- Thêm cảnh báo toast + `console.warn` khi không tải được `data/vertical_slice_khu_mo.json` và rơi vào `FALLBACK_DATA` (nâng `z-index` của `.action-toast` lên `70` để nổi trên modal).
+- Sửa số liệu than sưởi trong `README.md` từ `25.000đ` thành `20.000đ`.
+- Xóa 3 file thừa (`audio.js`, `xray_shapes.js`, `data/sample_day1.json`), thêm `.gitignore` và gỡ theo dõi các file PDF/HTML/ảnh tham khảo nặng khỏi git index (giữ nguyên trên đĩa), đồng bộ `dist/`.
+
 ---
 
 ## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`

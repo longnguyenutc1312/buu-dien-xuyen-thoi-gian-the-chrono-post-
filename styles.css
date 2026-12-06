@@ -2338,7 +2338,7 @@ body::after {
   left: 50%;
   bottom: 110px;
   transform: translateX(-50%);
-  z-index: 49;
+  z-index: 70;
   background: rgba(20, 12, 8, 0.95);
   color: var(--paper-cream);
   border: 1.5px solid var(--brass-bright);

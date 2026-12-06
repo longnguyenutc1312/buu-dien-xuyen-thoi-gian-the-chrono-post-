@@ -169,6 +169,48 @@
     return { matched: false, deduction: null };
   }
 
+  const SAVE_VERSION = 1;
+  const SAVE_FIELDS = [
+    "day",
+    "money",
+    "flags",
+    "drawer",
+    "mapNotes",
+    "clues",
+    "solvedClusters",
+    "mapDeductions",
+    "mapDrawings",
+    "totalSortedCount",
+    "totalReroutePenalty",
+    "revealedMicroClues",
+    "coalLitTonight",
+    "coldTonight",
+    "coalNightsLit",
+    "coldNightsCount",
+    "familyFundSaved"
+  ];
+
+  function createSaveSnapshot(state) {
+    const snap = { version: SAVE_VERSION, savedAt: new Date().toISOString() };
+    for (const f of SAVE_FIELDS) {
+      snap[f] = state[f] === undefined ? null : JSON.parse(JSON.stringify(state[f]));
+    }
+    return snap;
+  }
+
+  function parseSaveSnapshot(raw, maxDay = 4) {
+    try {
+      const s = typeof raw === "string" ? JSON.parse(raw) : raw;
+      if (!s || s.version !== SAVE_VERSION) return null;
+      if (!Number.isInteger(s.day) || s.day < 1 || s.day > maxDay) return null;
+      if (typeof s.money !== "number" || !s.flags || typeof s.flags !== "object") return null;
+      if (!Array.isArray(s.drawer) || !Array.isArray(s.clues)) return null;
+      return s;
+    } catch {
+      return null;
+    }
+  }
+
   return {
     evaluateAppearIf,
     buildDaySack,
@@ -177,6 +219,10 @@
     evaluateMapDeduction,
     calculateShiftLedger,
     resolveFamilyOutcome,
-    resolveChapter1Ending
+    resolveChapter1Ending,
+    SAVE_VERSION,
+    SAVE_FIELDS,
+    createSaveSnapshot,
+    parseSaveSnapshot
   };
 });

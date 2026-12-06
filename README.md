@@ -24,7 +24,7 @@
 Trong vai nhân viên trực ca đêm tại Trạm Bưu Điện Liên Huyện, người chơi phải:
 - **Phân loại bưu phẩm** đúng hộc thị trấn giữa áp lực thời gian và quy định nghiệp vụ.
 - **Khai thác manh mối Fair-play** bằng bộ 3 dụng cụ (Đèn bàn X-Ray, Kính lúp, Ấm nước hơi nước) với nguồn tài nguyên khan hiếm.
-- **Định giá lòng tốt (*Pricing Kindness*):** Chấp nhận tự chịu phạt lương để dán nhãn chuyển hướng (*Re-routing*) cứu người, đối đầu trực tiếp với chi phí **than sưởi ấm (25.000đ/đêm)** và bi kịch **Hiệu ứng Cánh bướm (*Butterfly Guilt*)** giữa các thị trấn.
+- **Định giá lòng tốt (*Pricing Kindness*):** Chấp nhận tự chịu phạt lương để dán nhãn chuyển hướng (*Re-routing*) cứu người, đối đầu trực tiếp với chi phí **than sưởi ấm (20.000đ/đêm)** và bi kịch **Hiệu ứng Cánh bướm (*Butterfly Guilt*)** giữa các thị trấn.
 
 ---
 

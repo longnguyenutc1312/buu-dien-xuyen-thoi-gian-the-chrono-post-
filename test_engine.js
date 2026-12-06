@@ -128,4 +128,33 @@ assert(getLetter("d2_post_foreman_moving_slip").microClues.some((m) => m.reveale
 assert(getLetter("d2_doc_trong_sick_leave").microClues.some((m) => m.revealedText.includes("14/11/1998")));
 assert(getLetter("d1_env_past_cement_1992").microClues.some((m) => m.revealedText.includes("sổ cái")));
 
+// 11. Save Snapshot serialization & validation
+assert(ChronoEngine.SAVE_FIELDS.includes("familyFundSaved"), "SAVE_FIELDS must include familyFundSaved");
+const mockState = {
+  day: 3,
+  money: 15,
+  flags: { dam_warned: true, foreman_exposed: false, clinic_rescued: false },
+  drawer: [{ id: "x" }],
+  mapNotes: ["n1"],
+  clues: ["a"],
+  solvedClusters: [],
+  mapDeductions: [],
+  mapDrawings: [],
+  totalSortedCount: 10,
+  totalReroutePenalty: 15,
+  revealedMicroClues: {},
+  coalLitTonight: false,
+  coldTonight: true,
+  coalNightsLit: 1,
+  coldNightsCount: 1,
+  familyFundSaved: 15
+};
+const snap = ChronoEngine.createSaveSnapshot(mockState);
+const parsedSnap = ChronoEngine.parseSaveSnapshot(JSON.stringify(snap));
+assert(parsedSnap !== null && parsedSnap.day === 3 && parsedSnap.money === 15, "Valid snapshot must round-trip");
+assert.strictEqual(ChronoEngine.parseSaveSnapshot("{bad"), null, "Corrupt JSON must return null");
+assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, version: 99 }), null, "Wrong version must return null");
+assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, day: 9 }), null, "Out-of-range day must return null");
+assert.strictEqual(ChronoEngine.parseSaveSnapshot(null), null, "Null must return null");
+
 console.log("ALL CHAPTER 1 ENGINE TESTS PASSED!");

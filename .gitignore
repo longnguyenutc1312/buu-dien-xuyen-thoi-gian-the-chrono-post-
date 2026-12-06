@@ -1,0 +1,19 @@
+# Tài liệu tham khảo có bản quyền — chỉ giữ local
+*.pdf
+*.htm
+# Ảnh tham khảo / nguồn không rõ giấy phép / file nặng
+*_n.webp
+Model_Props 2D/Gemini_Generated_Image_*
+Model_Props 2D/Generated Image *
+Model_Props 2D/Шаблон*
+Model_Props 2D/항공*
+Model_Props 2D/Letter With Envelope Clipart*
+Model_Props 2D/7 Fun Summer Vocabulary*
+Model_Props 2D/52e0cf2097e7727f3c1bf9096c28d6bc.png
+Model_Props 2D/*.avif
+Model_Props 2D/kenney_smoke-particles.zip
+# Hệ thống
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
