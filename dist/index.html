@@ -149,27 +149,27 @@
 
     <!-- Cột giữa: Mặt bàn làm việc -->
     <section class="panel panel-center">
-      <div id="objective-bar" class="objective-bar"></div>
+      <div id="objective-bar" class="objective-bar" aria-live="polite"></div>
       <div class="tools-row">
-        <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0">
+        <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0" role="button" aria-label="Bật hoặc tắt Đèn bàn X-Ray (phím L)">
           <div class="tool-badge-row">
             <span class="tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 21h6m-3-3v3M7 10a5 5 0 0 1 10 0c0 2-1.2 3.5-2 4.5-.4.5-.5 1-.5 1.5h-5c0-.5-.1-1-.5-1.5C8.2 13.5 7 12 7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </span>
             <div class="tool-title">ĐÈN BÀN <span class="tool-tag">X-RAY</span></div>
           </div>
-          <div id="lamp-output" class="tool-desc">Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ</div>
+          <div id="lamp-output" class="tool-desc" aria-live="polite">Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ</div>
         </div>
-        <div id="zone-magnifier" class="tool-zone tool-magnifier" tabindex="0">
+        <div id="zone-magnifier" class="tool-zone tool-magnifier" tabindex="0" role="button" aria-label="Bật hoặc tắt Kính lúp vi chi tiết (phím K)">
           <div class="tool-badge-row">
             <span class="tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
             </span>
             <div class="tool-title">KÍNH LÚP <span class="tool-tag">VI CHI TIẾT</span></div>
           </div>
-          <div id="magnifier-output" class="tool-desc">Kiểm tra tem & dấu bưu điện</div>
+          <div id="magnifier-output" class="tool-desc" aria-live="polite">Kiểm tra tem & dấu bưu điện</div>
         </div>
-        <div id="zone-kettle" class="tool-zone tool-kettle" tabindex="0">
+        <div id="zone-kettle" class="tool-zone tool-kettle" tabindex="0" role="button" aria-label="Giữ để hơ hơi nước mở phong bì (giữ phím H)">
           <div class="tool-badge-row">
             <span class="tool-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 10h10v7a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-7zm2-3a3 3 0 0 1 6 0v3H8V7zm8 4h2.5a1.5 1.5 0 0 1 0 3H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -177,7 +177,7 @@
             <div class="tool-title">ẤM NƯỚC <span class="tool-tag">HƠ NƯỚC</span></div>
           </div>
           <div class="steam-bar-wrap"><div id="steam-progress" class="steam-bar"></div></div>
-          <div id="kettle-output" class="tool-desc">Giữ chuột để hơ mở phong bì (-1 hơi nước)</div>
+          <div id="kettle-output" class="tool-desc" aria-live="polite">Giữ chuột để hơ mở phong bì (-1 hơi nước)</div>
         </div>
       </div>
 
@@ -274,7 +274,7 @@
       <div class="box drawer-box">
         <h2>3. Ngăn Kéo Riêng (Tối đa 2)</h2>
         <p class="muted">Giữ thư qua đêm. Quá 2 thư bị phạt -30.000đ.</p>
-        <div id="zone-drawer" class="drop-zone">Thả vào đây để giữ qua đêm</div>
+        <div id="zone-drawer" class="drop-zone" tabindex="0" role="button" aria-label="Cất thư vào Ngăn Kéo Riêng qua đêm (phím D)">Thả vào đây để giữ qua đêm</div>
         <button id="btn-store-drawer" class="btn" disabled>Cất vào Ngăn kéo</button>
         <ul id="drawer-list" class="drawer-list"></ul>
         <div class="drawer-brass-handle" aria-hidden="true"></div>
@@ -283,7 +283,7 @@
   </main>
 
   <!-- Modal Tổng kết cuối ngày -->
-  <div id="ledger-modal" class="modal hidden">
+  <div id="ledger-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Sổ Cái Tổng Kết Ca Đêm">
     <div class="modal-card">
       <h2>Sổ Chi Tiêu Ca Đêm — Ngày <span id="ledger-day">1</span></h2>
       <div id="ledger-coal-choice-box" class="ledger-coal-choice">
@@ -303,7 +303,7 @@
   </div>
 
   <!-- Modal Bảng Điều Tra (Pinboard — Rule of Three) -->
-  <div id="pinboard-modal" class="modal hidden">
+  <div id="pinboard-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Bảng Điều Tra (Pinboard)">
     <div class="modal-card pinboard-card">
       <div class="pinboard-header">
         <div>
@@ -319,7 +319,7 @@
         <div class="pin-slot"><strong>TƯƠNG LAI:</strong> <span id="slot-future">Chưa chọn</span></div>
         <button id="btn-verify-cluster" class="btn btn-primary" disabled>Khóa Suy Luận</button>
       </div>
-      <div id="pinboard-feedback" class="pinboard-feedback muted"></div>
+      <div id="pinboard-feedback" class="pinboard-feedback muted" aria-live="polite"></div>
 
       <div class="pinboard-columns">
         <div>
@@ -335,7 +335,7 @@
   </div>
 
   <!-- Modal Bản Đồ Địa Hình & Bút Chì Đỏ -->
-  <div id="map-modal" class="modal hidden">
+  <div id="map-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Bản Đồ Địa Hình 1998 và Bút Chì Đỏ">
     <div class="modal-card map-card">
       <div class="pinboard-header">
         <div>
@@ -353,7 +353,7 @@
         </div>
       </div>
 
-      <div id="map-feedback" class="pinboard-feedback muted"></div>
+      <div id="map-feedback" class="pinboard-feedback muted" aria-live="polite"></div>
 
       <div class="map-layout">
         <div class="map-stage" id="map-stage">
@@ -369,7 +369,7 @@
   </div>
 
   <!-- Modal Bắt đầu Ca trực: Title Splash -> Mở đầu hoàn cảnh -> Hướng dẫn cách chơi -->
-  <div id="start-shift-modal" class="modal modal-intro-backdrop">
+  <div id="start-shift-modal" class="modal modal-intro-backdrop" role="dialog" aria-modal="true" aria-label="Tiếp nhận Ca trực Bưu Điện Xuyên Thời Gian">
     <div id="intro-step-splash" class="intro-splash">
       <div class="intro-splash-actions">
         <button id="btn-splash-continue" type="button" class="btn btn-primary btn-splash-main hidden">Tiếp tục ca trước →</button>
@@ -402,6 +402,7 @@
           <li><strong>3. Giao Thư &amp; Giữ Qua Đêm:</strong> Kéo thả hoặc bấm giao thư vào <em>Hộc Thị Trấn</em> (bên phải). Thư chưa kịp xử lý có thể cất vào <em>Ngăn Kéo Riêng</em> (tối đa 2 thư).</li>
           <li><strong>4. Giải Mã Hồ Sơ:</strong> Thu thập manh mối và mở <em>Bảng Điều Tra</em> trên thanh trên cùng để ghép đủ bộ <strong>Quá khứ – Hiện tại – Tương lai</strong>.</li>
           <li><strong>5. Bản Đồ &amp; Bút Chì Đỏ:</strong> Mở <em>Bản Đồ</em> để đối chiếu dấu mộc, địa hình và cự ly — bấm 2 điểm để nối lộ trình hoặc bấm đúp để khoanh điểm mù.</li>
+          <li><strong>Phím tắt:</strong> <code>1–9</code> chọn thư · <code>L</code> Đèn · <code>K</code> Kính lúp · Giữ <code>H</code> Ấm nước · <code>F</code> Lật bưu thiếp · <code>D</code> Ngăn kéo · <code>Shift+1/2</code> Giao hộc · <code>P</code> Hồ sơ · <code>M</code> Bản đồ · <code>Esc</code> Đóng hộp thoại.</li>
         </ul>
         <div class="modal-actions intro-actions">
           <button id="btn-intro-back" type="button" class="btn">← Đọc lại hoàn cảnh</button>
@@ -427,6 +428,11 @@
 
   <script src="engine.js"></script>
   <script src="js/audio-synth.js"></script>
+  <script src="js/ui-ledger.js"></script>
+  <script src="js/ui-onboarding.js"></script>
+  <script src="js/ui-pinboard.js"></script>
+  <script src="js/ui-map.js"></script>
+  <script src="js/ui-keyboard.js"></script>
   <script src="app.js"></script>
   <script>
     (function () {

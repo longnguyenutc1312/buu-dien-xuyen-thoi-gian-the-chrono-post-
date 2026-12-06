@@ -18,8 +18,10 @@
       ],
       "properties": {
         "startingMoney": { "type": "integer", "minimum": 0 },
+        "dailyShiftPay": { "type": "integer", "minimum": 0 },
         "basePayPerItem": { "type": "integer", "minimum": 0 },
         "dailyHeatingCost": { "type": "integer", "minimum": 0 },
+        "familyGoal": { "type": "integer", "minimum": 0 },
         "dailySteamLimit": { "type": "integer", "minimum": 1 },
         "maxPrivateDrawerItems": { "type": "integer", "minimum": 1 },
         "drawerOverflowPenalty": { "type": "integer", "minimum": 0 }

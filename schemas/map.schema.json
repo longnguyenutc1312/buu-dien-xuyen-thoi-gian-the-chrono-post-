@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://chronopost.local/schemas/map.schema.json",
+  "title": "MapConfig",
+  "description": "Schema cho Bản Đồ Địa Hình 1998 & cơ chế Bút Chì Đỏ trong The Chrono Post.",
+  "type": "object",
+  "required": ["image", "viewBox", "hotspots", "deductions"],
+  "properties": {
+    "image": { "type": "string" },
+    "viewBox": { "type": "string" },
+    "hotspots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "deductions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "action", "title", "summary", "mapNote"],
+        "properties": {
+          "id": { "type": "string" },
+          "action": { "type": "string", "enum": ["connect", "circle"] },
+          "points": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "target": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "mapNote": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -60,6 +60,8 @@
 - Thêm cảnh báo toast + `console.warn` khi không tải được `data/vertical_slice_khu_mo.json` và rơi vào `FALLBACK_DATA` (nâng `z-index` của `.action-toast` lên `70` để nổi trên modal).
 - Sửa số liệu than sưởi trong `README.md` từ `25.000đ` thành `20.000đ`.
 - Xóa 3 file thừa (`audio.js`, `xray_shapes.js`, `data/sample_day1.json`), thêm `.gitignore` và gỡ theo dõi các file PDF/HTML/ảnh tham khảo nặng khỏi git index (giữ nguyên trên đĩa), đồng bộ `dist/`.
+- Cập nhật `schemas/*.schema.json` (thêm `schemas/map.schema.json`) và tạo `validate_data.js` kiểm tra schema + tham chiếu chéo (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`), đồng thời xóa 3 `hiddenClueId` không tồn tại ở Ngày 3.
+- Tách `app.js` thành các module UI (`js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-pinboard.js`, `js/ui-map.js`), thêm hỗ trợ bàn phím (`js/ui-keyboard.js`) và accessibility (`role="dialog"`, `aria-modal`, `aria-live`, `:focus-visible`).
 
 ---
 

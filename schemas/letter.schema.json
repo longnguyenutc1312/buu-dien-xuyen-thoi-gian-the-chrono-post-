@@ -38,6 +38,29 @@
       "type": "string",
       "description": "ID thị trấn đích ghi trên bưu phẩm."
     },
+    "isFamilyMail": {
+      "type": "boolean",
+      "description": "Đánh dấu thư gia đình của nhân vật chính."
+    },
+    "isPersonalMail": {
+      "type": "boolean",
+      "description": "Đánh dấu thư cá nhân / nội bộ cất vào Túi Cá Nhân."
+    },
+    "microClues": {
+      "type": "array",
+      "description": "Các vi chi tiết ẩn trên mặt ngoài hoặc nội dung thư, soi bằng Kính lúp.",
+      "items": {
+        "type": "object",
+        "required": ["id", "surface", "targetLabel", "revealedText"],
+        "properties": {
+          "id": { "type": "string" },
+          "surface": { "type": "string", "enum": ["exterior", "body"] },
+          "targetLabel": { "type": "string" },
+          "revealedText": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
     "appearIf": {
       "type": "object",
       "description": "Điều kiện State Flags để bưu phẩm xuất hiện trong ca trực.",
@@ -93,6 +116,14 @@
         "updatesMapNote": {
           "type": "string",
           "description": "Thông tin cập nhật bản đồ / đổi tên đường (cho Invisible Tutorial)."
+        },
+        "attachmentImage": {
+          "type": "string",
+          "description": "Đường dẫn hình ảnh đính kèm trong thư."
+        },
+        "attachmentCaption": {
+          "type": "string",
+          "description": "Chú thích cho hình ảnh đính kèm."
         }
       },
       "additionalProperties": false

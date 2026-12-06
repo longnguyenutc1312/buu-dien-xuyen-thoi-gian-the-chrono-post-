@@ -6,16 +6,17 @@
 
 ## 2. Nguyên tắc kiến trúc & giao diện
 - **Thuần Web tĩnh (HTML / CSS / Vanilla JS + SVG):** Không thêm bundler/framework nặng; giữ gói tải `dist/` gọn nhẹ.
-- **Tách biệt logic thuần (`engine.js`) và DOM/UI (`app.js`):** Mọi logic tính toán trạng thái, rẽ nhánh, bản đồ, Pinboard, sổ cái cuối ngày phải nằm trong `engine.js` để chạy được cả trên Browser và Node.js (`test_engine.js`).
+- **Tách biệt logic thuần (`engine.js`) và DOM/UI (`app.js`, `js/ui-*.js`):** Mọi logic tính toán trạng thái, rẽ nhánh, bản đồ, Pinboard, sổ cái cuối ngày phải nằm trong `engine.js` để chạy được cả trên Browser và Node.js (`test_engine.js`). Các module UI phụ trợ (`js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-pinboard.js`, `js/ui-map.js`, `js/ui-keyboard.js`) load trước `app.js`.
 - **Trải nghiệm người chơi mới & Mobile:** Giữ luồng Action-First, thanh `#objective-bar`, toast `#action-toast`, progressive disclosure trên Đêm 1, và kiểm tra hiển thị trên màn hình nhỏ (`<= 720px`).
 
 ## 3. Quy trình đồng bộ `dist/` & kiểm thử sau khi sửa
-- Mọi thay đổi trên các file chạy web (`index.html`, `styles.css`, `css/tactile-vfx.css`, `app.js`, `engine.js`, `js/audio-synth.js`, `data/*`) phải được copy đồng bộ sang thư mục `dist/` (bản deploy Cloudflare Pages / `gh-pages`).
+- Mọi thay đổi trên các file chạy web (`index.html`, `styles.css`, `css/tactile-vfx.css`, `app.js`, `engine.js`, `js/audio-synth.js`, `js/ui-*.js`, `data/*`) phải được copy đồng bộ sang thư mục `dist/` (bản deploy Cloudflare Pages / `gh-pages`).
 - Sau mỗi lần chỉnh sửa code hoặc dữ liệu, bắt buộc chạy kiểm tra:
   ```powershell
   node --check app.js
   node --check engine.js
   node --check js/audio-synth.js
+  node validate_data.js
   node test_engine.js
   ```
 - Để chạy chơi thử local:
