@@ -1,4 +1,78 @@
 // End-of-Day Shift Ledger & Chapter 1 Ending UI
+const SHIFT_NEWS_BY_FLAG = {
+  dam_warned: "Kỹ sư Trần Minh nhận được thư lạ, lập tức đánh điện xin rút Quỹ Dự Phòng Tỉnh để gia cố Cửa xả số 3.",
+  foreman_exposed: "Thanh tra Tỉnh tiếp nhận hồ sơ kiểm toán 1993 và cho người chốt chặn trục Ngã Ba Tỉnh Lỵ.",
+  clinic_rescued: "Lệnh giải ngân được chuyển thẳng sang Kho Dược Trung tâm; xe bưu chính chuẩn bị theo tuyến đồi cao 6 km."
+};
+
+const SHIFT_NEWS_BY_LETTER = {
+  d1_post_foreman_greeting: "Thiệp chúc mừng đã tới bàn làm việc của Kỹ sư Minh; dấu mộc 08:15 được lưu lại trên sổ trực.",
+  d1_env_harbor_clinic: "Y sĩ Lan nhận công văn dự phòng kháng sinh cho 4 bệnh nhi Bến Cá.",
+  d2_post_foreman_moving_slip: "Biên nhận xe tải 21:30 đã qua trạm phân loại đúng tuyến Khu Mỏ Cũ.",
+  d2_env_present_foreman_bribe: "Phong bì dày cộm của Cai Hùng đã tới tay ông Trọng trước giờ nghỉ phép.",
+  d3_doc_road_flood_notice: "Hạt Giao Thông đóng tuyến đường đất 4 km, chỉ giữ lưu thông trên tuyến đồi cao 6 km."
+};
+
+function getShiftReportNews(log) {
+  if (log.action === "rerouted" && log.setsFlag && SHIFT_NEWS_BY_FLAG[log.setsFlag]) {
+    return SHIFT_NEWS_BY_FLAG[log.setsFlag];
+  }
+  if (log.action === "misrouted") {
+    return `Thư đi lạc sang ${log.targetTownName} thay vì ${log.expectedTownName}, có thể gây trễ tuyến sáng mai.`;
+  }
+  if (log.action === "personal") {
+    return "Đã giữ lại bên mình, không đưa vào bao tải xuất tuyến.";
+  }
+  if (SHIFT_NEWS_BY_LETTER[log.letterId]) {
+    return SHIFT_NEWS_BY_LETTER[log.letterId];
+  }
+  return `Bưu phẩm đã xếp vào bao tải chuyến sớm đi ${log.targetTownName}.`;
+}
+
+function renderShiftReport() {
+  const box = document.getElementById("ledger-shift-report");
+  if (!box) return;
+  const logs = Array.isArray(state.dayStats && state.dayStats.processedLogs)
+    ? state.dayStats.processedLogs
+    : [];
+  if (logs.length === 0) {
+    box.innerHTML = `<div class="shift-report-empty muted">Chưa có bưu phẩm nào được phân loại trong ca này.</div>`;
+    return;
+  }
+
+  const itemsHtml = logs
+    .map((log) => {
+      let badge = "";
+      let toneClass = "is-neutral";
+      if (log.action === "rerouted") {
+        badge = `🔀 Chuyển hướng tới ${log.rerouteLabel} (-${formatVnd(log.reroutePenalty)})`;
+        toneClass = "is-reroute";
+      } else if (log.action === "misrouted") {
+        badge = `⚠️ Giao nhầm tuyến (${log.targetTownName})`;
+        toneClass = "is-misrouted";
+      } else if (log.action === "personal") {
+        badge = "👜 Cất vào Túi Cá Nhân";
+      } else {
+        badge = `📬 Giao đúng quy định (${log.targetTownName})`;
+      }
+      const news = getShiftReportNews(log);
+      return `
+        <div class="shift-report-item ${toneClass}">
+          <div class="shift-report-top">
+            <span class="shift-report-recipient">${log.recipientName} <span class="muted">(${log.postmarkYear})</span></span>
+            <span class="shift-report-badge">${badge}</span>
+          </div>
+          <div class="shift-report-news">${news}</div>
+        </div>`;
+    })
+    .join("");
+
+  box.innerHTML = `
+    <div class="shift-report-title">Diễn biến ca trực (${logs.length} bưu phẩm)</div>
+    <div class="shift-report-list">${itemsHtml}</div>
+  `;
+}
+
 function getProjectedLedger(coalLitTonight) {
   const eco = state.data.campaign.economy;
   const shiftPay = eco.dailyShiftPay != null ? eco.dailyShiftPay : 35;
@@ -84,6 +158,7 @@ function endDay() {
   document.getElementById("ledger-day").textContent = state.day;
   const chkCoal = document.getElementById("chk-coal-tonight");
   if (chkCoal) chkCoal.checked = true;
+  renderShiftReport();
   updateLedgerPreview();
   document.getElementById("ledger-modal").classList.remove("hidden");
   if (state.day >= 4 && audioSynth) {
@@ -91,4 +166,3 @@ function endDay() {
     audioSynth.playStinger(ending.id === "ending_d" || ending.id === "ending_c" ? "ending_good" : "ending_bad");
   }
 }
-
