@@ -13,19 +13,21 @@ Mỗi ngày trực ca gồm **3 pha**:
    - Phân loại & kiểm tra bằng bộ công cụ:
      - **Bưu thiếp / Tờ rơi (`postcard` / `flyer`):** Lật mặt sau đọc trực tiếp (0 tốn tài nguyên). Đóng vai trò *Invisible Tutorial* (cập nhật đổi tên đường, đổi chủ tiệm, tin đồn thị trấn).
      - **Phong bì kín (`envelope`):**
-       1. **Đèn bàn (Lamp X-Ray):** Kéo phong bì qua vùng sáng để thấy bóng mờ vật thể bên trong (chìa khóa, nửa tấm ảnh rách, lọ thuốc...) — tạo *Information Gap / Zeigarnik Effect*.
-       2. **Kính lúp (Magnifier):** Soi tem, dấu bưu điện (năm gửi), nét chữ, vết mực mờ bên ngoài.
-       3. **Ấm nước (Kettle Steam):** Giữ chuột hơ hơi nước để bóc trộm đọc nội dung bên trong. Giới hạn **2–3 lượt/ngày** (tài nguyên khan hiếm).
+       1. **Đèn bàn (Lamp X-Ray):** Rê ánh sáng qua phong bì để thấy bóng mờ vật thể bên trong (chìa khóa, nửa tấm ảnh rách, lọ thuốc...) — tạo *Information Gap / Zeigarnik Effect*.
+       2. **Kính lúp (Magnifier):** Bật/tắt để soi tem, dấu bưu điện, nét chữ và **vi chi tiết (`microClues`)** ẩn trên mặt ngoài/mép phong bì & nội dung thư (dấu mộc nhòe, vết tẩy xóa).
+       3. **Ấm nước (Kettle Steam):** Giữ chuột (hoặc giữ phím `H`) hơ hơi nước để bóc trộm đọc nội dung bên trong. Giới hạn **2 lượt/ngày** (tài nguyên khan hiếm).
+   - **Bản Đồ Địa Hình & Bút Chì Đỏ:** Đối chiếu dấu mộc và lộ trình thực tế bằng cách nối 2 điểm hoặc khoanh tròn 1 điểm mù để lật tẩy bẫy địa lý.
    - Xử lý bưu phẩm:
      - Thả vào **Hộc Thị Trấn** (giao đúng địa chỉ ghi trên bì).
      - Dán **Nhãn Chuyển Hướng (`Re-routing Label`)** chọn đích danh người nhận ở hiện tại rồi thả vào hộc -> kích hoạt `State Flag` của thị trấn.
      - Cất vào **Ngăn Kéo Riêng (`Private Drawer`)** để giữ qua đêm (tối đa **2 phong bì**).
+     - Cất vào **Túi Cá Nhân (`isPersonalMail`)** đối với thư gia đình hoặc giấy tờ nội bộ trạm (không chiếm ô Ngăn Kéo Riêng).
 
 2. **Pha 2 — Tổng Kết Ca & Kinh Tế Sinh Tồn (End-of-Day Ledger):**
-   - Tính **Lương cơ bản** theo số bưu phẩm giao đúng quy định.
-   - Trừ **Phạt Nghiệp Vụ (*Pricing Kindness*)** cho mỗi lần dán nhãn Re-routing ("giao sai địa chỉ quy định").
-   - Trừ **Phạt Thanh Tra** nếu Ngăn Kéo Riêng vượt quá 2 phong bì hoặc giữ thư quá hạn quy định.
-   - Chi tiêu bắt buộc: **Than sưởi ấm trạm** (nếu không đủ tiền trả -> giảm nhiệt độ phòng / cảnh báo đóng cửa) hoặc **Nâng cấp ấm nước / mua thêm nhãn**.
+   - **Lương trực ca cố định** (`35.000đ/đêm` ở Chương 1).
+   - Trừ **Phạt Nghiệp Vụ (*Pricing Kindness*)** cho mỗi lần dán nhãn Re-routing (`-15.000đ/lần`, "giao sai địa chỉ quy định").
+   - Trừ **Phạt Thanh Tra** nếu Ngăn Kéo Riêng vượt quá 2 phong bì (`-30.000đ`).
+   - Tự chọn **Đốt than sưởi ấm trạm (`20.000đ/đêm`)** hoặc tắt lò than chịu rét (phòng phủ sương, kính lúp rung, dấu mộc đóng lệch góc) để dồn tiền đạt mục tiêu **Quỹ gia đình (`40.000đ`)**.
 
 3. **Pha 3 — Bảng Điều Tra (Pinboard — Rule of Three):**
    - Ghim các manh mối đã thu thập vào hồ sơ bí mật.
@@ -49,10 +51,13 @@ Mỗi ngày trực ca gồm **3 pha**:
 
 ## 3. Cấu trúc Dữ liệu (JSON Schemas)
 
-Toàn bộ nội dung kịch bản tách khỏi code UI, quản lý qua 3 schema trong `schemas/`:
-- `schemas/letter.schema.json`: Định nghĩa bưu phẩm (`postcard`, `flyer`, `envelope`), thông tin mặt ngoài, bóng X-ray, chi tiết kính lúp, nội dung ẩn, điều kiện `appearIf`, và `rerouteOptions`.
+Toàn bộ nội dung kịch bản tách khỏi code UI, quản lý qua 4 schema trong `schemas/` và được kiểm tra tự động bằng `validate_data.js`:
+- `schemas/letter.schema.json`: Định nghĩa bưu phẩm (`postcard`, `flyer`, `envelope`), thông tin mặt ngoài, bóng X-ray, `microClues` (Kính lúp vi chi tiết), `isFamilyMail`/`isPersonalMail`, nội dung ẩn & ảnh đính kèm, điều kiện `appearIf`, và `rerouteOptions`.
 - `schemas/pinboard.schema.json`: Định nghĩa các cụm suy luận 3 mảnh (`past`, `present`, `future`) và quy tắc `invalidatedByFlag`.
-- `schemas/town-state.schema.json`: Định nghĩa thị trấn, các `State Flags` (2–3 biến boolean/thị trấn), hệ quả *Butterfly Guilt* chéo, và tham số kinh tế ngày.
+- `schemas/town-state.schema.json`: Định nghĩa thị trấn, các `State Flags` (2–3 biến boolean/thị trấn), hệ quả *Butterfly Guilt* chéo, và tham số kinh tế ngày (`dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `dailySteamLimit`, `maxPrivateDrawerItems`, `drawerOverflowPenalty`).
+- `schemas/map.schema.json`: Định nghĩa bản đồ địa hình (`image`, `viewBox`, `hotspots`, và các suy luận `deductions` dạng `connect` / `circle`).
+
+Ngoài ra, game hỗ trợ **Auto-save theo mốc đầu ngày** vào `localStorage` (`chronoPost.save.v1`) và **điều khiển bàn phím + accessibility** (`js/ui-keyboard.js`, `role="dialog"`, `aria-live`, `:focus-visible`).
 
 ---
 

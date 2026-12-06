@@ -15,7 +15,7 @@
 | **3. State Engine & Pinboard (Vertical Slice)** | Đã xong | Bộ máy nhân quả xuyên ngày, Pinboard Hồ Sơ Vụ Án, kịch bản Chương 1 (4 ngày, 25 lá thư, 4 kết cục). |
 | **4. Đánh bóng Xúc giác, Diegetic UI & Âm thanh** | Đã xong | Giao diện bàn làm việc 1998, ảnh bìa Intro + hướng dẫn 2 bước, 10 SVG X-ray soi theo chuột/cảm ứng, nhạc nền Noir + âm thanh môi trường (xe cộ, còi, chim đêm), responsive Desktop/Mobile, bản đóng gói `dist/`. |
 | **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Chưa làm | Viết thêm 3 thị trấn còn lại (10–14 ngày chiến dịch), cân chỉnh tiền lương/than/hơi nước. |
-| **6. Blind Playtest & Đóng gói Web** | Chưa làm | Playtest mù, lưu tiến độ `localStorage`, tối ưu xuất bản (GitHub Pages / Itch.io). |
+| **6. Blind Playtest & Đóng gói Web** | Đang thực hiện | Đã xong Auto-save `localStorage` (`chronoPost.save.v1`), `validate_data.js`, dọn lịch sử Git và deploy `dist/` lên GitHub Pages (`gh-pages`) & Cloudflare Pages; còn lại Blind Playtest & xuất bản Itch.io. |
 
 ---
 
@@ -71,21 +71,24 @@
 - [index.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/index.html): Giao diện chính, 10 `<symbol>` SVG X-ray, tem thư/dấu mộc SVG, màn hình mở đầu 3 bước + nút đọc lại **Hướng dẫn**, modal **Bản Đồ & Bút Chì Đỏ** (`#map-modal`), Sổ cái tổng kết, Bảng Điều Tra, nút bật/tắt Debug `F2`.
 - [styles.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/styles.css): Layout 3 cột, bảng màu 1998, hộc tủ gỗ, sổ tay kẻ dòng, modal Bản đồ & nét bút chì đỏ, responsive breakpoints (`1120px`, `960px`, `720px`).
 - [css/tactile-vfx.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/css/tactile-vfx.css): Quầng sáng X-ray theo chuột/cảm ứng, `.mail-drag-ghost`, `.town-bin.drag-over`, `--steam-progress`, `stampSlam`, `deskShake`, `strikeRed`, `triad-solved`.
-- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `evaluateMapDeduction`, `calculateShiftLedger`, `resolveFamilyOutcome`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
+- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `evaluateMapDeduction`, `calculateShiftLedger`, `resolveFamilyOutcome`, `resolveChapter1Ending`, `createSaveSnapshot`, `parseSaveSnapshot`) chạy được cả Browser và Node.js.
 - [js/audio-synth.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/audio-synth.js): Class `PostalAudioSynth` tổng hợp Web Audio API (5 tông nhạc nền thích ứng, 7 stingers sự kiện, mưa + đồng hồ `1Hz`, xe cộ/còi/chim đêm, tiếng giấy 3 niên đại, hơi nước, mở phong bì, đóng dấu, kéo ngăn kéo).
-- [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư xem tự do, thời gian nhân vật (`15–18/11/1998`), tương tác Bản đồ Bút chì đỏ (4 bẫy), phiếu quyết toán lương động Đêm 4, hiệu ứng hạt hơi nước, kết thúc Chương 1 & chơi lại.
-- `dist/`: Bản đóng gói web sạch (20 file, gồm `Model_Props 2D/ban_do_dia_hinh_1998.jpg`) triển khai tự động lên **Cloudflare Pages** (`https://tram-1998.pages.dev`) và `gh-pages`.
+- Module UI tách riêng trong `js/`: [ui-ledger.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/ui-ledger.js) (Sổ cái cuối ngày), [ui-onboarding.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/ui-onboarding.js) (hướng dẫn trực quan), [ui-pinboard.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/ui-pinboard.js) (Bảng Điều Tra), [ui-map.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/ui-map.js) (Bản Đồ & Bút Chì Đỏ), và [ui-keyboard.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/ui-keyboard.js) (phím tắt & kích hoạt a11y).
+- [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư, dụng cụ bàn làm việc, thời gian nhân vật (`15–18/11/1998`), auto-save & cảnh báo `FALLBACK_DATA`.
+- `dist/`: Bản đóng gói web sạch đồng bộ 100% với source (gồm `js/ui-*.js`, `data/vertical_slice_khu_mo.json`, `Model_Props 2D/`), đã push lên cả `origin/main` (Cloudflare Pages `https://tram-1998.pages.dev`) và `origin/gh-pages`.
 
 ### Dữ liệu, Tài liệu & Kiểm thử
-- [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json)
+- [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json), [schemas/map.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/map.schema.json)
+- [validate_data.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/validate_data.js): Bộ kiểm tra JSON Schema & toàn vẹn tham chiếu chéo (zero-dependency).
 - [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (42 thư qua 4 ngày gồm các nhánh + 3 thư gia đình, microClues Kính lúp, bản đồ 7 hotspot + 4 bẫy Spatial Deception, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
 - [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md), [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md), [docs/Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md) & [Cot_truyen_C1.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Cot_truyen_C1.html)
-- [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 2–4, Hồ sơ 4 mảnh, Pinboard, 4 bẫy Bản đồ và 4 kết cục.
+- [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 2–4, Hồ sơ 4 mảnh, Pinboard, 4 bẫy Bản đồ, 4 kết cục và Save Snapshot.
 
 ---
 
 ## 4. Kết quả Kiểm thử gần nhất
-- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`: **Pass (exit code 0)**.
+- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js`, `validate_data.js`, `test_engine.js`: **Pass (exit code 0)**.
+- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **`ALL SCHEMA & INTEGRITY CHECKS PASSED!`** (exit code 0).
 - `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 ENGINE TESTS PASSED!`** (exit code 0).
 
 ---
@@ -99,5 +102,5 @@ python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
 Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Tiếp nhận Ca trực →** (hoặc **Bỏ qua hướng dẫn**).
 
 ### Việc tiếp theo (Giai đoạn 5 & 6)
-1. **Giai đoạn 5:** Thiết kế & viết JSON kịch bản cho **3 thị trấn tiếp theo** (mở rộng chiến dịch lên 10–14 ngày), cân bằng lại thông số kinh tế (`startingMoney`, `dailyHeatingCost`, `salaryPenalty`).
-2. **Giai đoạn 6:** Thêm **Auto-save vào `localStorage`** (lưu ngày, tiền, flags, drawer, pinboard), hoàn thiện trải nghiệm Blind Playtest, và cập nhật bản phát hành lên GitHub Pages / Itch.io.
+1. **Giai đoạn 5:** Thiết kế & viết JSON kịch bản cho **3 thị trấn tiếp theo** (mở rộng chiến dịch lên 10–14 ngày), cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.
+2. **Giai đoạn 6:** Thực hiện **Blind Playtest** trên bản live (`https://tram-1998.pages.dev` / GitHub Pages) và đóng gói phát hành lên Itch.io.
