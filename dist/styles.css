@@ -1598,6 +1598,28 @@ body::after {
   font-size: 13px;
 }
 
+.intro-splash-credit {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: rgba(228, 213, 183, 0.58);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+}
+
+.intro-splash-credit a {
+  color: rgba(228, 213, 183, 0.82);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(228, 213, 183, 0.4);
+}
+
+.intro-splash-credit a:hover {
+  color: #f3e6cc;
+  border-bottom-color: #f3e6cc;
+}
+
 .intro-card {
   width: 560px;
   max-width: 94vw;
@@ -1834,7 +1856,14 @@ body::after {
     width: 95vw;
     aspect-ratio: auto;
     min-height: 54vh;
-    padding: 16px;
+    padding: 16px 16px 32px;
+  }
+
+  .intro-splash-credit {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 8px;
+    white-space: nowrap;
   }
 
   .intro-splash-actions {
