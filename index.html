@@ -83,17 +83,23 @@
   <header class="hud">
     <div class="hud-title">BƯU ĐIỆN XUYÊN THỜI GIAN</div>
     <div class="hud-stats">
-      <div class="stat">Ca đêm · Thời gian: <strong id="hud-char-date">15/11/1998 (Ca 1)</strong></div>
-      <div class="stat">Ngân quỹ: <strong id="hud-money">0đ</strong></div>
-      <div class="stat">Quỹ bé An: <strong id="hud-family">0đ / 40.000đ</strong></div>
-      <div class="stat">Lò than: <strong id="hud-heat">Ấm (-20.000đ)</strong></div>
-      <div class="stat stat-steam">
-        <svg class="hud-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-          <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="currentColor" opacity="0.85"/>
-        </svg>
-        Hơi nước: <strong id="hud-steam">2 / 2</strong>
+      <div class="hud-group hud-finance">
+        <div class="stat">Ngân quỹ: <strong id="hud-money">0đ</strong></div>
+        <div class="stat stat-secondary">Quỹ bé An: <strong id="hud-family">0đ / 40.000đ</strong></div>
+        <div class="stat stat-secondary">Lò than: <strong id="hud-heat">Ấm (-20.000đ)</strong></div>
       </div>
-      <div class="stat">Ngăn kéo: <strong id="hud-drawer">0 / 2</strong></div>
+      <div class="hud-group hud-resources">
+        <div class="stat stat-steam">
+          <svg class="hud-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M12 2.5C12 2.5 6 9.5 6 14a6 6 0 0 0 12 0c0-4.5-6-11.5-6-11.5z" fill="currentColor" opacity="0.85"/>
+          </svg>
+          Hơi nước: <strong id="hud-steam">2 / 2</strong>
+        </div>
+        <div class="stat stat-secondary">Ngăn kéo: <strong id="hud-drawer">0 / 2</strong></div>
+      </div>
+      <div class="hud-group hud-time">
+        <div class="stat">Ca 1 · <strong id="hud-char-date">15/11/1998</strong></div>
+      </div>
     </div>
     <div class="hud-actions">
       <button id="btn-open-guide" type="button" class="btn">Hướng dẫn</button>
@@ -143,6 +149,7 @@
 
     <!-- Cột giữa: Mặt bàn làm việc -->
     <section class="panel panel-center">
+      <div id="objective-bar" class="objective-bar"></div>
       <div class="tools-row">
         <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0">
           <div class="tool-badge-row">
@@ -178,6 +185,11 @@
         <div id="desk-frost-overlay" class="desk-frost-overlay hidden" aria-hidden="true"></div>
         <div id="steam-particles" class="steam-particles"></div>
         <div id="desk-sensory-note" class="desk-sensory-note"></div>
+        <div id="desk-decoration" class="desk-decoration" aria-hidden="true">
+          <div class="desk-papers"></div>
+          <div class="desk-pencil"></div>
+          <div class="desk-inkwell"></div>
+        </div>
         <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
         <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
           <div id="magnifier-lens" class="magnifier-lens hidden" aria-hidden="true">
@@ -225,6 +237,10 @@
           <div id="mail-body-box" class="mail-body hidden">
             <strong>Nội dung:</strong>
             <p id="mail-body-text"></p>
+            <figure id="mail-attachment" class="mail-attachment hidden">
+              <img id="mail-attachment-img" src="" alt="" loading="lazy" />
+              <figcaption id="mail-attachment-caption"></figcaption>
+            </figure>
           </div>
 
           <div id="micro-clues-box" class="micro-clues-box hidden"></div>
@@ -238,7 +254,7 @@
           </div>
 
           <div id="reroute-panel" class="reroute-panel hidden">
-            <label for="reroute-select"><strong>Dán Nhãn Chuyển Hướng (Pricing Kindness):</strong></label>
+            <label for="reroute-select"><strong>Dán Nhãn Chuyển Hướng (Gửi gấp):</strong></label>
             <div class="reroute-row">
               <select id="reroute-select"></select>
               <button id="btn-apply-reroute" class="btn btn-danger">Dán nhãn</button>
@@ -371,7 +387,8 @@
           <p>Tiền lương trực đêm (<strong>35.000đ/đêm</strong>) vừa phải trang trải tiền <strong>than sưởi ấm (20.000đ/đêm)</strong>, vừa phải dành dụm <strong>40.000đ</strong> gửi về quê cho vợ và con gái nhỏ đang ốm. Mỗi quyết định giao đúng địa chỉ, dán nhãn chuyển hướng hay tắt lò than chịu rét đều có thể cứu — hoặc đẩy — cả thị trấn và gia đình vào ngã rẽ khác.</p>
         </div>
         <div class="modal-actions intro-actions">
-          <button id="btn-intro-next" type="button" class="btn btn-primary">Xem Hướng Dẫn Nghiệp Vụ →</button>
+          <button id="btn-intro-next" type="button" class="btn">Xem Sổ Tay Chữ</button>
+          <button id="btn-story-start" type="button" class="btn btn-primary">Bắt đầu Ca trực →</button>
         </div>
       </div>
 
@@ -391,6 +408,20 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Action Feedback Toast -->
+  <div id="action-toast" class="action-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Visual Highlight Onboarding Callout -->
+  <div id="coach-callout" class="coach-callout hidden" role="status" aria-live="polite">
+    <div class="coach-callout-arrow" aria-hidden="true"></div>
+    <div class="coach-callout-head">
+      <span id="coach-step-badge" class="coach-step-badge">BƯỚC 1/3</span>
+      <button id="btn-dismiss-coach" type="button" class="coach-close-btn" title="Tắt gợi ý trực quan">×</button>
+    </div>
+    <div id="coach-callout-title" class="coach-callout-title"></div>
+    <p id="coach-callout-text" class="coach-callout-text"></p>
   </div>
 
   <script src="engine.js"></script>
@@ -428,6 +459,15 @@
       }
       if (btnSplashSkip) {
         btnSplashSkip.addEventListener("click", () => {
+          window.__skipOnboardingCoach = true;
+          const startBtn = document.getElementById("btn-start-shift");
+          if (startBtn) startBtn.click();
+        });
+      }
+      const btnStoryStart = document.getElementById("btn-story-start");
+      if (btnStoryStart) {
+        btnStoryStart.addEventListener("click", () => {
+          window.__skipOnboardingCoach = false;
           const startBtn = document.getElementById("btn-start-shift");
           if (startBtn) startBtn.click();
         });
@@ -450,6 +490,7 @@
       const btnStartShift = document.getElementById("btn-start-shift");
       if (btnOpenGuide && startShiftModal && stepSplash && dossierCard && stepStory && stepGuide) {
         btnOpenGuide.addEventListener("click", () => {
+          window.__skipOnboardingCoach = true;
           stepSplash.classList.add("hidden");
           dossierCard.classList.remove("hidden");
           stepStory.classList.add("hidden");

@@ -1,0 +1,24 @@
+# Quy tắc dự án: Bưu Điện Xuyên Thời Gian (The Chrono Post)
+
+## 1. Bắt buộc đọc khi mở phiên mới
+- Đọc `docs/PROJECT_STATUS.md` để nắm trạng thái hiện tại, cấu trúc file và lộ trình (đang chuẩn bị Giai đoạn 5 & 6).
+- Khi sửa kịch bản hoặc logic game, đối chiếu thêm `docs/GDD_v1.1.md`, `schemas/*.schema.json` và `data/vertical_slice_khu_mo.json`.
+
+## 2. Nguyên tắc kiến trúc & giao diện
+- **Thuần Web tĩnh (HTML / CSS / Vanilla JS + SVG):** Không thêm bundler/framework nặng; giữ gói tải `dist/` gọn nhẹ.
+- **Tách biệt logic thuần (`engine.js`) và DOM/UI (`app.js`):** Mọi logic tính toán trạng thái, rẽ nhánh, bản đồ, Pinboard, sổ cái cuối ngày phải nằm trong `engine.js` để chạy được cả trên Browser và Node.js (`test_engine.js`).
+- **Trải nghiệm người chơi mới & Mobile:** Giữ luồng Action-First, thanh `#objective-bar`, toast `#action-toast`, progressive disclosure trên Đêm 1, và kiểm tra hiển thị trên màn hình nhỏ (`<= 720px`).
+
+## 3. Quy trình đồng bộ `dist/` & kiểm thử sau khi sửa
+- Mọi thay đổi trên các file chạy web (`index.html`, `styles.css`, `css/tactile-vfx.css`, `app.js`, `engine.js`, `js/audio-synth.js`, `data/*`) phải được copy đồng bộ sang thư mục `dist/` (bản deploy Cloudflare Pages / `gh-pages`).
+- Sau mỗi lần chỉnh sửa code hoặc dữ liệu, bắt buộc chạy kiểm tra:
+  ```powershell
+  node --check app.js
+  node --check engine.js
+  node --check js/audio-synth.js
+  node test_engine.js
+  ```
+- Để chạy chơi thử local:
+  ```powershell
+  python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
+  ```
