@@ -1,8 +1,8 @@
 # Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tóm Tắt Tiến Độ Dự Án
 
 > **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
-> **Cập nhật lần cuối:** 2026-12-05  
-> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Diegetic UI 1998, Game Feel, Ảnh Intro, Nhạc nền Noir + Âm thanh môi trường, Responsive, Nâng cấp Chương 1 Fair-play & Tiền tệ VNĐ 1998, Tài liệu cốt truyện, `README.md` và `dist/` trên GitHub**. Sẵn sàng bước vào **Giai đoạn 5**.
+> **Cập nhật lần cuối:** 2026-12-06  
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Kính Lúp Vi Chi Tiết, Gia đình Nhân vật chính & Sổ Chi Tiêu Ca Đêm, Túi Cá Nhân, Nhạc nền Web Audio thích ứng 5 tông, Fix Mobile Ngăn kéo, `Cot_truyen_C1.html` và `dist/` trên GitHub / Cloudflare Pages**. Sẵn sàng bước vào **Giai đoạn 5**.
 
 ---
 
@@ -44,6 +44,12 @@
 - **Bản đồ Địa hình 1998, Cơ chế Bút chì đỏ & Cân bằng nhịp độ Đêm 2–4:**
   - Tích hợp bản đồ [ban_do_dia_hinh_1998.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/ban_do_dia_hinh_1998.jpg) với 7 hotspot tương tác và cơ chế **Bút chì đỏ** (nối 2 điểm / khoanh tròn 1 điểm) để lật tẩy **4 cái bẫy Spatial Deception** (`evaluateMapDeduction` trong `engine.js`).
   - Nâng cấp nhịp độ Chương 1: Đêm 2 lên **9 bưu phẩm** (thêm mồi nhử Bến Cá, đơn nghỉ ốm ông Trọng, thư Chị Hoa vợ Anh Sáu), Đêm 3 thêm **3 bưu phẩm nền cố định + nhật ký Ngã Ba Tỉnh Lỵ**, Đêm 4 thành **Hồ sơ Tổng kết 4 mảnh** (Công văn + Thư cá nhân + Phiếu quyết toán lương động + Phong bì Teaser Chương 2 *Ga Xép Đèo Mây*).
+- **Nâng cấp Kính Lúp Vi Chi Tiết, Gia đình & Âm nhạc Thích ứng (2026-12-06):**
+  - **Kính Lúp Vi Chi Tiết (`#magnifier-lens`, `microClues`):** Nâng cấp thành công cụ bật/tắt (`Kính Lúp: Bật/Tắt`), rê chuột/chạm để soi dấu mộc nhòe (`08:15 — Trạm Liên Huyện`, `Ngã Ba Tỉnh Lỵ — 17:40`), vết gạch xóa (`14/11/1998` trên đơn ông Trọng), vết bút chì tẩy dở (*"Ông Hùng dặn không ghi vào sổ cái"*), và soi mép phong bì kín (bụi xi măng 1992, mã vạch 2004, cồn y tế 1998) để tiết kiệm 2 lượt hơi nước.
+  - **Gia đình Nhân vật chính & Sổ Chi Tiêu Ca Đêm:** Cân đối lại kinh tế (`startingMoney: 0`, lương trực `+35.000đ/đêm`, than sưởi `-20.000đ/đêm` tự chọn bật/tắt trong `#ledger-modal`, mục tiêu gửi về `40.000đ` cho **chị Mai & bé An**). Tắt lò than giúp tiết kiệm tiền nhưng khiến đêm sau phòng phủ sương (`.desk-frost-overlay`), kính lúp rung (`@keyframes cold-shiver`), và dấu mộc đóng lệch góc. Bổ sung 3 mảnh thư gia đình (`d1_family_letter_1`, `d3_family_letter_2`, `d4_family_epilogue`).
+  - **Túi Cá Nhân (`isPersonalMail`):** Thêm nút **Đã đọc — Cất vào Túi Cá Nhân** cho thư gia đình & giấy nội bộ trạm (không chiếm 2 ô Ngăn Kéo Riêng, không giao nhầm vào Hộc Thị Trấn).
+  - **Nhạc nền & Âm thanh Thích ứng (`PostalAudioSynth`):** 5 tông nhạc nền (`calm`, `mystery`, `tense`, `danger`, `warm_family`) + 7 stingers sự kiện (`clue_found`, `danger_reveal`, `reroute_sacrifice`, `cold_shiver`, `magnifier_tick`, `ending_good`, `ending_bad`).
+  - **Fix Mobile Ngăn Kéo & HUD:** Chạm vùng `#zone-drawer` để cất thư, bung full chiều cao `#drawer-list` trên màn hình nhỏ, chạm dòng `.drawer-item` để lấy ra kèm tự cuộn lên mặt bàn, và wrap gọn `.hud-actions`.
 - **Responsive Máy tính & Điện thoại + Đóng gói Web:**
   - Hỗ trợ đầy đủ màn hình Desktop (`100vh`), Tablet (`≤ 960px`), và Mobile (`≤ 720px`) với thứ tự cột thuận tay và thao tác chạm.
   - Đã đóng gói `dist/` và triển khai live tự động qua **Cloudflare Pages** (`https://tram-1998.pages.dev`, build output `dist` từ nhánh `main`) song song với `gh-pages`.
@@ -56,14 +62,14 @@
 - [index.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/index.html): Giao diện chính, 10 `<symbol>` SVG X-ray, tem thư/dấu mộc SVG, màn hình mở đầu 3 bước + nút đọc lại **Hướng dẫn**, modal **Bản Đồ & Bút Chì Đỏ** (`#map-modal`), Sổ cái tổng kết, Bảng Điều Tra, nút bật/tắt Debug `F2`.
 - [styles.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/styles.css): Layout 3 cột, bảng màu 1998, hộc tủ gỗ, sổ tay kẻ dòng, modal Bản đồ & nét bút chì đỏ, responsive breakpoints (`1120px`, `960px`, `720px`).
 - [css/tactile-vfx.css](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/css/tactile-vfx.css): Quầng sáng X-ray theo chuột/cảm ứng, `.mail-drag-ghost`, `.town-bin.drag-over`, `--steam-progress`, `stampSlam`, `deskShake`, `strikeRed`, `triad-solved`.
-- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `evaluateMapDeduction`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
-- [js/audio-synth.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/audio-synth.js): Class `PostalAudioSynth` tổng hợp Web Audio API (nhạc nền Noir, mưa + đồng hồ `1Hz`, xe cộ/còi/chim đêm, tiếng giấy 3 niên đại, hơi nước, mở phong bì, đóng dấu, kéo ngăn kéo).
+- [engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/engine.js): Logic thuần (`evaluateAppearIf`, `buildDaySack`, `getClueDisplayState`, `evaluatePinboardCluster`, `evaluateMapDeduction`, `calculateShiftLedger`, `resolveFamilyOutcome`, `resolveChapter1Ending`) chạy được cả Browser và Node.js.
+- [js/audio-synth.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/js/audio-synth.js): Class `PostalAudioSynth` tổng hợp Web Audio API (5 tông nhạc nền thích ứng, 7 stingers sự kiện, mưa + đồng hồ `1Hz`, xe cộ/còi/chim đêm, tiếng giấy 3 niên đại, hơi nước, mở phong bì, đóng dấu, kéo ngăn kéo).
 - [app.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/app.js): Điều phối game state, kéo-thả với drag ghost gọn, quầng sáng `pointermove`/`touchmove`, Khay Thư xem tự do, thời gian nhân vật (`15–18/11/1998`), tương tác Bản đồ Bút chì đỏ (4 bẫy), phiếu quyết toán lương động Đêm 4, hiệu ứng hạt hơi nước, kết thúc Chương 1 & chơi lại.
 - `dist/`: Bản đóng gói web sạch (20 file, gồm `Model_Props 2D/ban_do_dia_hinh_1998.jpg`) triển khai tự động lên **Cloudflare Pages** (`https://tram-1998.pages.dev`) và `gh-pages`.
 
 ### Dữ liệu, Tài liệu & Kiểm thử
 - [schemas/letter.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/letter.schema.json), [schemas/pinboard.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/pinboard.schema.json), [schemas/town-state.schema.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/schemas/town-state.schema.json)
-- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (39 thư qua 4 ngày gồm các nhánh, bản đồ 7 hotspot + 4 bẫy Spatial Deception, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
+- [data/vertical_slice_khu_mo.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/vertical_slice_khu_mo.json): Kịch bản Chương 1 hoàn chỉnh chuẩn Fair-play (42 thư qua 4 ngày gồm các nhánh + 3 thư gia đình, microClues Kính lúp, bản đồ 7 hotspot + 4 bẫy Spatial Deception, 11 manh mối, 3 cụm Pinboard, 3 State Flags).
 - [docs/GDD_v1.1.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/GDD_v1.1.md), [docs/Chapter1_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Design.md), [docs/Chapter1_Story_Content.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/docs/Chapter1_Story_Content.md) & [Cot_truyen_C1.html](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Cot_truyen_C1.html)
 - [test_engine.js](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/test_engine.js): Bộ unit test Node.js cho State Engine, rẽ nhánh Ngày 2–4, Hồ sơ 4 mảnh, Pinboard, 4 bẫy Bản đồ và 4 kết cục.
 
