@@ -2389,3 +2389,16 @@ body::after {
   color: var(--ink-muted);
   text-align: center;
 }
+
+/* Keyboard focus visibility */
+button:focus-visible,
+.mail-item:focus-visible,
+.town-bin:focus-visible,
+.tool-zone:focus-visible,
+.drawer-item:focus-visible,
+.map-hotspot:focus-visible,
+.clue-card:focus-visible,
+#zone-drawer:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
