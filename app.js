@@ -121,7 +121,11 @@ const state = {
   coldTonight: false,
   coalNightsLit: 0,
   coldNightsCount: 0,
-  familyFundSaved: 0
+  familyFundSaved: 0,
+  onboarding: {
+    active: false,
+    inspectedFirstMail: false
+  }
 };
 
 let steamTimer = null;
@@ -192,7 +196,7 @@ function getSensoryMotif(dayNum, money, coldTonight) {
 
 function getCharacterDateLabel(dayNum) {
   const baseDay = 14 + dayNum; // Ngày 1 = 15/11/1998
-  return `${baseDay}/11/1998 (Ca ${dayNum})`;
+  return `${baseDay}/11/1998`;
 }
 
 const DANGER_MAIL_IDS = new Set([
@@ -337,6 +341,7 @@ function inspectMagnifier(forceOn) {
     audioSynth.playStinger("magnifier_tick");
     audioSynth.playPaper(state.activeMail.era);
   }
+  if (state.magnifierActive) markOnboardingInspected();
 }
 
 function revealMicroClue(clueId) {
@@ -378,6 +383,7 @@ function inspectLamp() {
       "Không thấy vật thể lạ bên trong (hoặc là bưu thiếp).";
   }
   if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+  markOnboardingInspected();
 }
 
 function pulseTool(id) {
@@ -393,6 +399,7 @@ function pulseTool(id) {
 function flipPostcard() {
   if (!state.activeMail || state.activeMail.itemType === "envelope") return;
   if (audioSynth) audioSynth.playPaper(state.activeMail.era);
+  state.onboarding.inspectedFirstMail = true;
   openActiveMail(false);
 }
 
@@ -465,13 +472,20 @@ function openActiveMail(consumeSteam) {
   const body = state.activeMail.body;
   if (body.updatesMapNote && !state.mapNotes.includes(body.updatesMapNote)) {
     state.mapNotes.push(body.updatesMapNote);
+    showActionToast("📝 Đã ghi chú địa danh mới vào Sổ tay!");
   }
   if (body.hiddenClueId && !state.clues.includes(body.hiddenClueId)) {
     state.clues.push(body.hiddenClueId);
+    if (state.day === 1 && state.clues.length === 1) {
+      showActionToast("🔓 Đã mở khóa Bảng Điều Tra & thu thập manh mối đầu tiên!");
+    } else {
+      showActionToast("🔍 Đã thu thập thêm manh mối mới!");
+    }
   }
   if (audioSynth && DANGER_MAIL_IDS.has(state.activeMail.id)) {
     audioSynth.playStinger("danger_reveal");
   }
+  state.onboarding.inspectedFirstMail = true;
   renderAll();
 }
 
@@ -515,6 +529,10 @@ function sortActiveMailToTown(townId) {
   }
 
   triggerStampAndShake(mail._rerouted ? "CHUYỂN HƯỚNG" : "ĐÃ PHÂN LOẠI", Boolean(mail._rerouted));
+  const townObj = state.data.campaign.towns.find((t) => t.id === townId);
+  const remainingCount = Math.max(0, state.sack.length - 1);
+  showActionToast(`✉ Đã xếp thư vào Hộc ${townObj ? townObj.name : townId} (còn ${remainingCount} thư)`);
+  dismissOnboarding();
   setTimeout(() => {
     removeActiveMailFromTray();
     state.activeMail = null;
@@ -527,6 +545,8 @@ function keepPersonalMail() {
   if (!state.activeMail) return;
   if (!(state.activeMail.isPersonalMail || state.activeMail.isFamilyMail)) return;
   triggerStampAndShake("CẤT TÚI CÁ NHÂN", false);
+  showActionToast("👜 Đã cất thư vào Túi Cá Nhân.");
+  dismissOnboarding();
   setTimeout(() => {
     removeActiveMailFromTray();
     state.activeMail = null;
@@ -537,6 +557,8 @@ function keepPersonalMail() {
 
 function storeInDrawer() {
   if (!state.activeMail) return;
+  showActionToast("🗄️ Đã cất thư vào Ngăn kéo riêng.");
+  dismissOnboarding();
   if (audioSynth) audioSynth.playDrawerSlide();
   removeActiveMailFromTray();
   state.drawer.push(state.activeMail);
@@ -673,6 +695,7 @@ function resetCampaign() {
   state.coalNightsLit = 0;
   state.coldNightsCount = 0;
   state.familyFundSaved = 0;
+  state.onboarding = { active: false, inspectedFirstMail: false };
   startDay(1);
 }
 
@@ -794,6 +817,21 @@ function renderAll() {
       }
     }
     document.getElementById("mail-body-text").textContent = bodyText;
+    const attachBox = document.getElementById("mail-attachment");
+    const attachImg = document.getElementById("mail-attachment-img");
+    const attachCap = document.getElementById("mail-attachment-caption");
+    if (attachBox && attachImg && attachCap) {
+      if (m._opened && m.body && m.body.attachmentImage) {
+        attachImg.src = m.body.attachmentImage;
+        attachImg.alt = m.body.attachmentCaption || "Ảnh đính kèm trong thư";
+        attachCap.textContent = m.body.attachmentCaption || "";
+        attachBox.classList.remove("hidden");
+      } else {
+        attachBox.classList.add("hidden");
+        attachImg.removeAttribute("src");
+        attachCap.textContent = "";
+      }
+    }
     renderActiveMailMicroClues(m);
     syncMagnifierUI();
     updateMusicMood();
@@ -870,7 +908,235 @@ function renderAll() {
   document.getElementById("solved-count").textContent = state.solvedClusters.length;
   const mapCountEl = document.getElementById("map-deduction-count");
   if (mapCountEl) mapCountEl.textContent = state.mapDeductions.length;
+
+  // Progressive Disclosure on Day 1: hide Map/Pinboard until relevant
+  const btnMap = document.getElementById("btn-open-map");
+  if (btnMap) {
+    const showMap = state.day > 1 || state.mapNotes.length > 0 || state.totalSortedCount >= 2 || state.mapDeductions.length > 0;
+    btnMap.classList.toggle("hidden", !showMap);
+  }
+  const btnPinboard = document.getElementById("btn-open-pinboard");
+  if (btnPinboard) {
+    const showPinboard = state.day > 1 || state.clues.length > 0 || state.solvedClusters.length > 0;
+    btnPinboard.classList.toggle("hidden", !showPinboard);
+  }
+
+  renderObjectiveBar();
   renderPinboard();
+  updateOnboardingHighlight();
+}
+
+let actionToastTimer = null;
+function showActionToast(message, durationMs = 2400) {
+  const el = document.getElementById("action-toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove("hidden");
+  if (actionToastTimer) clearTimeout(actionToastTimer);
+  actionToastTimer = setTimeout(() => {
+    el.classList.add("hidden");
+  }, durationMs);
+}
+
+function renderObjectiveBar() {
+  const bar = document.getElementById("objective-bar");
+  if (!bar) return;
+  const remaining = state.sack.length;
+
+  if (remaining === 0 && !state.activeMail) {
+    bar.classList.add("is-complete");
+    bar.textContent = "✅ Đã xử lý hết thư! Bấm \"Kết thúc ca\" ở góc trên để tổng kết & nhận lương.";
+    return;
+  }
+
+  bar.classList.remove("is-complete");
+  if (!state.activeMail) {
+    bar.textContent = `📌 Việc cần làm: Chọn 1 bưu phẩm trong Khay Thư (còn ${remaining} thư).`;
+    return;
+  }
+
+  const m = state.activeMail;
+  if (m.isPersonalMail || m.isFamilyMail) {
+    bar.textContent = m._opened
+      ? `📌 Việc cần làm: Bấm "Đã đọc — Cất vào Túi Cá Nhân" (còn ${remaining} thư).`
+      : `📌 Việc cần làm: Mở đọc thư riêng, rồi bấm "Cất vào Túi Cá Nhân" (còn ${remaining} thư).`;
+    return;
+  }
+
+  if (m.itemType !== "envelope" && !m._opened) {
+    bar.textContent = `📌 Việc cần làm: Bấm "Lật mặt sau" để đọc, rồi giao vào đúng Hộc Thị Trấn (còn ${remaining} thư).`;
+    return;
+  }
+
+  bar.textContent = `📌 Việc cần làm: Kiểm tra địa chỉ / Đèn & Kính lúp, rồi kéo hoặc bấm giao vào Hộc Thị Trấn (còn ${remaining} thư).`;
+}
+
+function startOnboarding() {
+  if (state.day !== 1) return;
+  state.onboarding = { active: true, inspectedFirstMail: false };
+  updateOnboardingHighlight();
+}
+
+function dismissOnboarding() {
+  if (!state.onboarding.active) return;
+  state.onboarding.active = false;
+  updateOnboardingHighlight();
+}
+
+function markOnboardingInspected() {
+  if (!state.onboarding.active || state.onboarding.inspectedFirstMail) return;
+  state.onboarding.inspectedFirstMail = true;
+  updateOnboardingHighlight();
+}
+
+function getOnboardingTargetSpec() {
+  if (!state.activeMail) {
+    const firstItem = document.querySelector("#mail-tray-list li:first-child");
+    return firstItem
+      ? {
+          el: firstItem,
+          step: "BƯỚC 1/2",
+          title: "Chọn lá thư đầu tiên",
+          text: "Bấm vào bưu phẩm đầu tiên trong khay để đặt lên bàn kiểm tra.",
+          prefer: "right"
+        }
+      : null;
+  }
+
+  if (!state.onboarding.inspectedFirstMail) {
+    const flipBtn = document.getElementById("btn-flip-postcard");
+    if (flipBtn && !flipBtn.classList.contains("hidden")) {
+      return {
+        el: flipBtn,
+        step: "BƯỚC 1/2",
+        title: "Đọc mặt sau (Miễn phí)",
+        text: "Bưu thiếp không dán kín — bấm Lật mặt sau để đọc nội dung.",
+        prefer: "bottom"
+      };
+    }
+    if (state.activeMail.exterior && state.activeMail.exterior.xrayObject) {
+      return {
+        el: document.getElementById("btn-inspect-lamp"),
+        step: "BƯỚC 1/2",
+        title: "Soi Đèn Bàn X-Ray",
+        text: "Bấm Soi Đèn Bàn để nhìn thấu vật thể bên trong phong bì.",
+        prefer: "bottom"
+      };
+    }
+    if (Array.isArray(state.activeMail.microClues) && state.activeMail.microClues.length > 0) {
+      return {
+        el: document.getElementById("btn-inspect-mag"),
+        step: "BƯỚC 1/2",
+        title: "Bật Kính Lúp Vi Chi Tiết",
+        text: "Bật Kính Lúp rồi rê chuột lên phong bì để soi dấu vết ẩn.",
+        prefer: "bottom"
+      };
+    }
+    return {
+      el: document.getElementById("zone-lamp"),
+      step: "BƯỚC 1/2",
+      title: "Kiểm tra bưu phẩm",
+      text: "Thử bật Đèn Bàn hoặc Kính Lúp trước khi phân loại.",
+      prefer: "bottom"
+    };
+  }
+
+  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) {
+    const personalBtn = document.getElementById("btn-keep-personal");
+    if (personalBtn && !personalBtn.classList.contains("hidden")) {
+      return {
+        el: personalBtn,
+        step: "BƯỚC 2/2",
+        title: "Cất vào Túi Cá Nhân",
+        text: "Thư gia đình không cần giao — bấm để cất vào Túi Cá Nhân.",
+        prefer: "bottom"
+      };
+    }
+  }
+
+  return {
+    el: document.getElementById("town-bins"),
+    step: "BƯỚC 2/2",
+    title: "Giao vào Hộc Thị Trấn",
+    text: "Kéo lá thư từ mặt bàn (hoặc bấm trực tiếp) vào đúng Hộc Thị Trấn bên phải.",
+    prefer: "left"
+  };
+}
+
+function updateOnboardingHighlight() {
+  document.querySelectorAll(".coach-highlight").forEach((node) => {
+    node.classList.remove("coach-highlight");
+  });
+
+  const callout = document.getElementById("coach-callout");
+  if (!callout) return;
+
+  const modalOpen = !document.getElementById("start-shift-modal")?.classList.contains("hidden");
+  if (!state.onboarding.active || state.day !== 1 || modalOpen) {
+    callout.classList.add("hidden");
+    return;
+  }
+
+  const spec = getOnboardingTargetSpec();
+  if (!spec || !spec.el) {
+    callout.classList.add("hidden");
+    return;
+  }
+
+  spec.el.classList.add("coach-highlight");
+  if (window.innerWidth <= 960) {
+    const r = spec.el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      spec.el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  document.getElementById("coach-step-badge").textContent = spec.step;
+  document.getElementById("coach-callout-title").textContent = spec.title;
+  document.getElementById("coach-callout-text").textContent = spec.text;
+  callout.classList.remove("hidden");
+
+  const rect = spec.el.getBoundingClientRect();
+  const cRect = callout.getBoundingClientRect();
+  const pad = 12;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  let arrow = spec.prefer || "bottom";
+  let top = 0;
+  let left = 0;
+
+  if (vw <= 760) {
+    arrow = rect.top > vh * 0.52 ? "bottom" : "top";
+    left = Math.max(pad, Math.min(vw - cRect.width - pad, rect.left + rect.width / 2 - cRect.width / 2));
+    top = arrow === "bottom" ? rect.top - cRect.height - 12 : rect.bottom + 12;
+  } else if (arrow === "right" && rect.right + cRect.width + 20 <= vw) {
+    arrow = "left";
+    left = rect.right + 14;
+    top = rect.top + 8;
+  } else if (arrow === "left" && rect.left - cRect.width - 20 >= 0) {
+    arrow = "right";
+    left = rect.left - cRect.width - 14;
+    top = rect.top + 8;
+  } else if (arrow === "top" && rect.top - cRect.height - 20 >= 0) {
+    arrow = "bottom";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.top - cRect.height - 14;
+  } else if (arrow === "bottom" && rect.bottom + cRect.height + 20 <= vh) {
+    arrow = "top";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.bottom + 14;
+  } else {
+    arrow = "top";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.bottom + 14;
+  }
+
+  left = Math.max(pad, Math.min(vw - cRect.width - pad, left));
+  top = Math.max(pad, Math.min(vh - cRect.height - pad, top));
+
+  callout.setAttribute("data-arrow", arrow);
+  callout.style.left = `${Math.round(left)}px`;
+  callout.style.top = `${Math.round(top)}px`;
 }
 
 function openPinboard() {
@@ -912,6 +1178,175 @@ function verifyPinboardCluster() {
   const mapCountEl = document.getElementById("map-deduction-count");
   if (mapCountEl) mapCountEl.textContent = state.mapDeductions.length;
   renderPinboard();
+  updateOnboardingHighlight();
+}
+
+function startOnboarding() {
+  if (state.day !== 1) return;
+  state.onboarding = { active: true, inspectedFirstMail: false };
+  updateOnboardingHighlight();
+}
+
+function dismissOnboarding() {
+  if (!state.onboarding.active) return;
+  state.onboarding.active = false;
+  updateOnboardingHighlight();
+}
+
+function markOnboardingInspected() {
+  if (!state.onboarding.active || state.onboarding.inspectedFirstMail) return;
+  state.onboarding.inspectedFirstMail = true;
+  updateOnboardingHighlight();
+}
+
+function getOnboardingTargetSpec() {
+  if (!state.activeMail) {
+    const firstItem = document.querySelector("#mail-tray-list li:first-child");
+    return firstItem
+      ? {
+          el: firstItem,
+          step: "BƯỚC 1/2",
+          title: "Chọn lá thư đầu tiên",
+          text: "Bấm vào bưu phẩm đầu tiên trong khay để đặt lên bàn kiểm tra.",
+          prefer: "right"
+        }
+      : null;
+  }
+
+  if (!state.onboarding.inspectedFirstMail) {
+    const flipBtn = document.getElementById("btn-flip-postcard");
+    if (flipBtn && !flipBtn.classList.contains("hidden")) {
+      return {
+        el: flipBtn,
+        step: "BƯỚC 1/2",
+        title: "Đọc mặt sau (Miễn phí)",
+        text: "Bưu thiếp không dán kín — bấm Lật mặt sau để đọc nội dung.",
+        prefer: "bottom"
+      };
+    }
+    if (state.activeMail.exterior && state.activeMail.exterior.xrayObject) {
+      return {
+        el: document.getElementById("btn-inspect-lamp"),
+        step: "BƯỚC 1/2",
+        title: "Soi Đèn Bàn X-Ray",
+        text: "Bấm Soi Đèn Bàn để nhìn thấu vật thể bên trong phong bì.",
+        prefer: "bottom"
+      };
+    }
+    if (Array.isArray(state.activeMail.microClues) && state.activeMail.microClues.length > 0) {
+      return {
+        el: document.getElementById("btn-inspect-mag"),
+        step: "BƯỚC 1/2",
+        title: "Bật Kính Lúp Vi Chi Tiết",
+        text: "Bật Kính Lúp rồi rê chuột lên phong bì để soi dấu vết ẩn.",
+        prefer: "bottom"
+      };
+    }
+    return {
+      el: document.getElementById("zone-lamp"),
+      step: "BƯỚC 1/2",
+      title: "Kiểm tra bưu phẩm",
+      text: "Thử bật Đèn Bàn hoặc Kính Lúp trước khi phân loại.",
+      prefer: "bottom"
+    };
+  }
+
+  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) {
+    const personalBtn = document.getElementById("btn-keep-personal");
+    if (personalBtn && !personalBtn.classList.contains("hidden")) {
+      return {
+        el: personalBtn,
+        step: "BƯỚC 2/2",
+        title: "Cất vào Túi Cá Nhân",
+        text: "Thư gia đình không cần giao — bấm để cất vào Túi Cá Nhân.",
+        prefer: "bottom"
+      };
+    }
+  }
+
+  return {
+    el: document.getElementById("town-bins"),
+    step: "BƯỚC 2/2",
+    title: "Giao vào Hộc Thị Trấn",
+    text: "Kéo lá thư từ mặt bàn (hoặc bấm trực tiếp) vào đúng Hộc Thị Trấn bên phải.",
+    prefer: "left"
+  };
+}
+
+function updateOnboardingHighlight() {
+  document.querySelectorAll(".coach-highlight").forEach((node) => {
+    node.classList.remove("coach-highlight");
+  });
+
+  const callout = document.getElementById("coach-callout");
+  if (!callout) return;
+
+  const modalOpen = !document.getElementById("start-shift-modal")?.classList.contains("hidden");
+  if (!state.onboarding.active || state.day !== 1 || modalOpen) {
+    callout.classList.add("hidden");
+    return;
+  }
+
+  const spec = getOnboardingTargetSpec();
+  if (!spec || !spec.el) {
+    callout.classList.add("hidden");
+    return;
+  }
+
+  spec.el.classList.add("coach-highlight");
+  if (window.innerWidth <= 960) {
+    const r = spec.el.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) {
+      spec.el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  document.getElementById("coach-step-badge").textContent = spec.step;
+  document.getElementById("coach-callout-title").textContent = spec.title;
+  document.getElementById("coach-callout-text").textContent = spec.text;
+  callout.classList.remove("hidden");
+
+  const rect = spec.el.getBoundingClientRect();
+  const cRect = callout.getBoundingClientRect();
+  const pad = 12;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  let arrow = spec.prefer || "bottom";
+  let top = 0;
+  let left = 0;
+
+  if (vw <= 760) {
+    arrow = rect.top > vh * 0.52 ? "bottom" : "top";
+    left = Math.max(pad, Math.min(vw - cRect.width - pad, rect.left + rect.width / 2 - cRect.width / 2));
+    top = arrow === "bottom" ? rect.top - cRect.height - 12 : rect.bottom + 12;
+  } else if (arrow === "right" && rect.right + cRect.width + 20 <= vw) {
+    arrow = "left";
+    left = rect.right + 14;
+    top = rect.top + 8;
+  } else if (arrow === "left" && rect.left - cRect.width - 20 >= 0) {
+    arrow = "right";
+    left = rect.left - cRect.width - 14;
+    top = rect.top + 8;
+  } else if (arrow === "top" && rect.top - cRect.height - 20 >= 0) {
+    arrow = "bottom";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.top - cRect.height - 14;
+  } else if (arrow === "bottom" && rect.bottom + cRect.height + 20 <= vh) {
+    arrow = "top";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.bottom + 14;
+  } else {
+    arrow = "top";
+    left = rect.left + rect.width / 2 - cRect.width / 2;
+    top = rect.bottom + 14;
+  }
+
+  left = Math.max(pad, Math.min(vw - cRect.width - pad, left));
+  top = Math.max(pad, Math.min(vh - cRect.height - pad, top));
+
+  callout.setAttribute("data-arrow", arrow);
+  callout.style.left = `${Math.round(left)}px`;
+  callout.style.top = `${Math.round(top)}px`;
 }
 
 function renderPinboard() {
@@ -1269,7 +1704,19 @@ function bindEvents() {
         ? "Âm thanh: Bật"
         : "Âm thanh: Tắt";
     }
+    if (!window.__skipOnboardingCoach && state.day === 1) {
+      if (!state.activeMail && state.sack.length > 0) {
+        selectMailFromTray(0);
+      }
+      startOnboarding();
+    } else {
+      updateOnboardingHighlight();
+    }
   });
+
+  const btnDismissCoach = document.getElementById("btn-dismiss-coach");
+  if (btnDismissCoach) btnDismissCoach.addEventListener("click", dismissOnboarding);
+  window.addEventListener("resize", updateOnboardingHighlight);
 
   document.getElementById("btn-toggle-ambience").addEventListener("click", (e) => {
     if (!audioSynth) return;
