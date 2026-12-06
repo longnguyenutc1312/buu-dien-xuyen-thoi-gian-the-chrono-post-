@@ -17,3 +17,12 @@ Model_Props 2D/kenney_smoke-particles.zip
 Thumbs.db
 desktop.ini
 node_modules/
+
+# Asset gốc đã trích xuất vào assets/ — chỉ giữ local
+Model_Props 2D/*.zip
+Model_Props 2D/icons/
+Model_Props 2D/keyboard-input-icons/
+Model_Props 2D/mouse-input-icons/
+Model_Props 2D/FirstTimeWriting*
+Model_Props 2D/Font name without Exclamation mark/
+Model_Props 2D/GGBotNet.url
