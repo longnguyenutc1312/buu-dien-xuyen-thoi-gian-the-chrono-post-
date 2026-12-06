@@ -89,6 +89,12 @@ body::after {
   flex-shrink: 0;
 }
 
+.hud-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .hud-title {
   font-family: var(--font-stamp);
   font-size: 16px;
@@ -100,6 +106,24 @@ body::after {
   align-items: center;
   gap: 8px;
   white-space: nowrap;
+}
+
+.hud-author {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: rgba(243, 223, 182, 0.58);
+  white-space: nowrap;
+}
+
+.hud-author a {
+  color: rgba(243, 223, 182, 0.82);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(243, 223, 182, 0.38);
+}
+
+.hud-author a:hover {
+  color: #f3dfb6;
+  border-bottom-color: #f3dfb6;
 }
 
 .hud-stats {
@@ -1745,6 +1769,11 @@ body::after {
 }
 
 @media (max-width: 720px) {
+  .hud-brand {
+    width: 100%;
+    align-items: center;
+  }
+
   .hud-title {
     font-size: 14.5px;
     width: 100%;
