@@ -2402,3 +2402,214 @@ button:focus-visible,
   outline: 2px solid #f59e0b;
   outline-offset: 2px;
 }
+
+
+/* P0 + P1 + P2 UX Polish */
+.hud-emoji {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.stat[title] {
+  cursor: help;
+}
+
+.tool-kbd {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 162, 56, 0.35);
+  color: #e6d2b5;
+}
+
+.tool-desc:empty {
+  display: none;
+}
+
+.tray-mission-banner {
+  margin: 0 0 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #f3e5cc;
+  background: rgba(45, 29, 20, 0.85);
+  border: 1px solid rgba(212, 162, 56, 0.38);
+  border-left: 3px solid var(--brass-bright);
+  border-radius: 4px;
+}
+
+.badge-route {
+  background: rgba(65, 92, 74, 0.25);
+  border-color: rgba(120, 165, 134, 0.45);
+  color: #d6eadb;
+}
+
+.guide-shortcuts {
+  margin: 10px 0 6px;
+  padding: 6px 10px;
+  border: 1px dashed rgba(138, 114, 84, 0.55);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 12px;
+}
+
+.guide-shortcuts summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-main);
+}
+
+.guide-shortcuts-body {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.ledger-shift-report {
+  margin: 10px 0 12px;
+  padding: 8px 10px;
+  background: rgba(25, 17, 12, 0.06);
+  border: 1px solid rgba(138, 114, 84, 0.45);
+  border-radius: 4px;
+}
+
+.shift-report-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--ink-main);
+}
+
+.shift-report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 195px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.shift-report-item {
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: rgba(255, 250, 240, 0.65);
+  border-left: 3px solid #7d5b32;
+  font-size: 12px;
+}
+
+.shift-report-item.is-reroute {
+  border-left-color: #b45309;
+  background: rgba(254, 243, 199, 0.55);
+}
+
+.shift-report-item.is-misrouted {
+  border-left-color: #991b1b;
+  background: rgba(254, 226, 226, 0.45);
+}
+
+.shift-report-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.shift-report-recipient {
+  font-weight: 600;
+}
+
+.shift-report-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.shift-report-news {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+
+/* Game-Icons SVG, Keycap PNGs & Handwritten Font */
+@font-face {
+  font-family: "FirstTimeWriting";
+  src: url("assets/fonts/FirstTimeWriting.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.mail-card.is-handwritten #mail-body-text {
+  font-family: "FirstTimeWriting", "Lora", serif;
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: #1a120b;
+  text-shadow: 0 0 0.55px rgba(26, 18, 11, 0.7);
+}
+
+#mail-body-text {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #1f160f;
+}
+
+.micro-clue-spot .muted {
+  color: #6b4f35;
+  font-weight: 600;
+}
+
+.hud-svg-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+  color: var(--brass-bright);
+  opacity: 0.92;
+}
+
+.btn-svg-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+  margin-right: 4px;
+  opacity: 0.9;
+}
+
+.tool-svg-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  color: currentColor;
+}
+
+.keycap-icon {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-left: auto;
+  opacity: 0.88;
+  filter: sepia(0.35) saturate(1.15) brightness(0.95);
+}
+
+.keycap-hold {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #e6d2b5;
+}
+
+.keycap-hold .keycap-icon {
+  margin-left: 0;
+}

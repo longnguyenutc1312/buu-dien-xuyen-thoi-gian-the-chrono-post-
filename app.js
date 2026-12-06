@@ -114,7 +114,7 @@ const state = {
   mapDrawings: [],
   totalSortedCount: 0,
   totalReroutePenalty: 0,
-  dayStats: { sortedCount: 0, reroutePenalty: 0 },
+  dayStats: { sortedCount: 0, reroutePenalty: 0, processedLogs: [] },
   magnifierActive: false,
   revealedMicroClues: {},
   coalLitTonight: true,
@@ -303,7 +303,7 @@ function updateMusicMood() {
 function startDay(dayNum) {
   state.day = dayNum;
   state.steamLeft = state.data.campaign.economy.dailySteamLimit;
-  state.dayStats = { sortedCount: 0, reroutePenalty: 0 };
+  state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
   state.sack = ChronoEngine.buildDaySack(state.data, dayNum, state.flags);
   state.activeMail = null;
   resetToolOutputs();
@@ -347,11 +347,11 @@ function removeActiveMailFromTray() {
 }
 
 function resetToolOutputs() {
-  document.getElementById("lamp-output").textContent = "Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ";
+  document.getElementById("lamp-output").textContent = "";
   document.getElementById("magnifier-output").textContent = state.magnifierActive
-    ? "Kính lúp đang BẬT — rê chuột lên vùng nghi vấn trên thư để soi vi chi tiết."
-    : "Bật kính lúp để soi dấu mộc nhòe, vết tẩy xóa & mép phong bì";
-  document.getElementById("kettle-output").textContent = "Giữ chuột để hơ mở phong bì (-1 hơi nước)";
+    ? "Rê kính lúp lên phong bì để soi vi chi tiết..."
+    : "";
+  document.getElementById("kettle-output").textContent = "";
   document.getElementById("steam-progress").style.width = "0%";
   document.getElementById("desk-stage").classList.remove("lamp-lit");
   document.getElementById("zone-lamp").classList.remove("tool-active");
@@ -389,8 +389,8 @@ function inspectMagnifier(forceOn) {
   syncMagnifierUI();
   if (!state.activeMail) {
     document.getElementById("magnifier-output").textContent = state.magnifierActive
-      ? "Kính lúp đã BẬT — chọn một lá thư rồi rê chuột lên vùng vi chi tiết."
-      : "Bật kính lúp để soi dấu mộc nhòe, vết tẩy xóa & mép phong bì";
+      ? "Rê kính lúp lên thư để soi vi chi tiết."
+      : "";
     if (audioSynth) audioSynth.playStinger("magnifier_tick");
     return;
   }
@@ -537,8 +537,20 @@ function openActiveMail(consumeSteam) {
   }
   if (body.hiddenClueId && !state.clues.includes(body.hiddenClueId)) {
     state.clues.push(body.hiddenClueId);
+    const clusters = (state.data && state.data.pinboard && Array.isArray(state.data.pinboard.clusters))
+      ? state.data.pinboard.clusters
+      : [];
+    const matchedCluster = clusters.find(
+      (c) => c.pastClueId === body.hiddenClueId || c.presentClueId === body.hiddenClueId || c.futureClueId === body.hiddenClueId
+    );
     if (state.day === 1 && state.clues.length === 1) {
-      showActionToast("🔓 Đã mở khóa Bảng Điều Tra & thu thập manh mối đầu tiên!");
+      showActionToast(
+        matchedCluster
+          ? `🔓 Đã nối với hồ sơ "${matchedCluster.title}" — mở Bảng Điều Tra để xem!`
+          : "🔓 Đã mở khóa Bảng Điều Tra & thu thập manh mối đầu tiên!"
+      );
+    } else if (matchedCluster) {
+      showActionToast(`🔎 Đã nối manh mối với hồ sơ "${matchedCluster.title}"`);
     } else {
       showActionToast("🔍 Đã thu thập thêm manh mối mới!");
     }
@@ -591,6 +603,21 @@ function sortActiveMailToTown(townId) {
 
   triggerStampAndShake(mail._rerouted ? "CHUYỂN HƯỚNG" : "ĐÃ PHÂN LOẠI", Boolean(mail._rerouted));
   const townObj = state.data.campaign.towns.find((t) => t.id === townId);
+  const expectedTownObj = state.data.campaign.towns.find((t) => t.id === mail.townId);
+  if (!Array.isArray(state.dayStats.processedLogs)) state.dayStats.processedLogs = [];
+  state.dayStats.processedLogs.push({
+    letterId: mail.id,
+    recipientName: mail.exterior.recipientName,
+    postmarkYear: mail.exterior.postmarkYear,
+    action: mail._rerouted ? "rerouted" : (mail.townId === townId ? "delivered" : "misrouted"),
+    targetTownId: townId,
+    targetTownName: townObj ? townObj.name : townId,
+    expectedTownId: mail.townId,
+    expectedTownName: expectedTownObj ? expectedTownObj.name : mail.townId,
+    rerouteLabel: mail._rerouted ? mail._rerouted.targetLabel : null,
+    reroutePenalty: mail._rerouted ? mail._rerouted.salaryPenalty : 0,
+    setsFlag: mail._rerouted ? mail._rerouted.setsFlag : null
+  });
   const remainingCount = Math.max(0, state.sack.length - 1);
   showActionToast(`✉ Đã xếp thư vào Hộc ${townObj ? townObj.name : townId} (còn ${remainingCount} thư)`);
   dismissOnboarding();
@@ -605,6 +632,14 @@ function sortActiveMailToTown(townId) {
 function keepPersonalMail() {
   if (!state.activeMail) return;
   if (!(state.activeMail.isPersonalMail || state.activeMail.isFamilyMail)) return;
+  const mail = state.activeMail;
+  if (!Array.isArray(state.dayStats.processedLogs)) state.dayStats.processedLogs = [];
+  state.dayStats.processedLogs.push({
+    letterId: mail.id,
+    recipientName: mail.exterior.recipientName,
+    postmarkYear: mail.exterior.postmarkYear,
+    action: "personal"
+  });
   triggerStampAndShake("CẤT TÚI CÁ NHÂN", false);
   showActionToast("👜 Đã cất thư vào Túi Cá Nhân.");
   dismissOnboarding();
@@ -657,6 +692,7 @@ function resetCampaign() {
   state.mapDrawings = [];
   state.totalSortedCount = 0;
   state.totalReroutePenalty = 0;
+  state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
   state.magnifierActive = false;
   state.revealedMicroClues = {};
   state.coalLitTonight = true;
@@ -695,6 +731,8 @@ function renderActiveMailMicroClues(mail) {
 function renderAll() {
   const eco = state.data.campaign.economy;
   const familyGoal = eco.familyGoal || 40;
+  const hudDayNum = document.getElementById("hud-day-num");
+  if (hudDayNum) hudDayNum.textContent = `Ca ${state.day}`;
   document.getElementById("hud-char-date").textContent = getCharacterDateLabel(state.day);
   document.getElementById("hud-money").textContent = formatVnd(state.money);
   const hudFamily = document.getElementById("hud-family");
@@ -702,9 +740,13 @@ function renderAll() {
     const currentSaved = Math.min(familyGoal, Math.max(0, state.money));
     hudFamily.textContent = `${formatVnd(currentSaved)} / ${formatVnd(familyGoal)}`;
   }
-  document.getElementById("hud-heat").textContent = state.coldTonight
-    ? "Tắt (Lạnh cóng)"
-    : `Ấm (-${formatVnd(eco.dailyHeatingCost)})`;
+  document.getElementById("hud-heat").textContent = state.coldTonight ? "Tắt" : "Ấm";
+  const hudHeatStat = document.getElementById("hud-heat-stat");
+  if (hudHeatStat) {
+    hudHeatStat.title = state.coldTonight
+      ? "Lò than: Đã tắt (Ca sau phòng lạnh & tay run)"
+      : `Lò than: Đang đốt ấm (-${formatVnd(eco.dailyHeatingCost)}/đêm)`;
+  }
   const frostEl = document.getElementById("desk-frost-overlay");
   if (frostEl) frostEl.classList.toggle("hidden", !state.coldTonight);
   const sensoryEl = document.getElementById("desk-sensory-note");
@@ -724,10 +766,14 @@ function renderAll() {
     ? state.sack
         .map((m, idx) => {
           const isAct = state.activeMail && state.activeMail.id === m.id;
+          const isPersonal = Boolean(m.isPersonalMail || m.isFamilyMail);
+          const townObj = state.data.campaign.towns.find((t) => t.id === m.townId);
+          const routeLabel = isPersonal ? "Túi Cá Nhân" : (townObj ? townObj.name : m.townId);
           return `
             <li class="tray-item ${isAct ? "active" : ""}" onclick="selectMailFromTray(${idx})">
               <div class="tray-item-top">
-                <span class="badge">${getItemTypeLabel(m.itemType)} • ${m.exterior.postmarkYear}</span>
+                <span class="badge">Niên đại: ${m.exterior.postmarkYear}</span>
+                <span class="badge badge-route">Tuyến: ${routeLabel}</span>
                 <span class="muted">${m._opened ? "Đã mở" : "Chưa mở"}</span>
               </div>
               <div><strong>${m.exterior.recipientName}</strong></div>
@@ -749,6 +795,7 @@ function renderAll() {
     card.classList.remove("hidden", "era-past", "era-present", "era-future", "is-flyer");
     card.classList.add(`era-${m.era}`);
     card.classList.toggle("is-flyer", m.itemType === "flyer");
+    card.classList.toggle("is-handwritten", Boolean(m.isFamilyMail));
     document.getElementById("mail-type-badge").textContent = getItemTypeLabel(m.itemType);
     document.getElementById("mail-era-badge").textContent = getEraLabel(m.era);
     document.getElementById("mail-reroute-badge").classList.toggle("hidden", !m._rerouted);
