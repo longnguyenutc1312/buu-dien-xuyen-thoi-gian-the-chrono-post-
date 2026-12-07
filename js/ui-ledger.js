@@ -114,12 +114,13 @@ function updateLedgerPreview() {
 
   const endingBox = document.getElementById("chapter-ending-box");
   const nextBtn = document.getElementById("btn-next-day");
-  if (state.day >= 4) {
+  if (state.day >= getTotalDays()) {
     const totalColdNights = state.coldNightsCount + (coalLit ? 0 : 1);
-    const ending = ChronoEngine.resolveChapter1Ending(state.flags, projectedBalance, {
+    const ending = ChronoEngine.resolveChapterEnding(state.chapterId, state.flags, projectedBalance, {
       coldNights: totalColdNights,
       familyFundSaved: projectedFamily,
-      familyGoal
+      familyGoal,
+      nextChapterTeaser: state.data?.campaign?.nextChapterTeaser
     });
     endingBox.className = `ending-box tone-${ending.tone}`;
     endingBox.innerHTML = `
@@ -128,7 +129,7 @@ function updateLedgerPreview() {
       ${ending.financeNote ? `<div class="ending-finance">${ending.financeNote}</div>` : ""}
     `;
     endingBox.classList.remove("hidden");
-    nextBtn.textContent = "Chơi lại Chương 1";
+    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Đêm 1 (Chương 2)" : "Chơi lại Chương 1";
   } else {
     endingBox.classList.add("hidden");
     endingBox.innerHTML = "";
@@ -161,8 +162,8 @@ function endDay() {
   renderShiftReport();
   updateLedgerPreview();
   document.getElementById("ledger-modal").classList.remove("hidden");
-  if (state.day >= 4 && audioSynth) {
-    const ending = ChronoEngine.resolveChapter1Ending(state.flags, state.money);
+  if (state.day >= getTotalDays() && audioSynth) {
+    const ending = ChronoEngine.resolveChapterEnding(state.chapterId, state.flags, state.money);
     audioSynth.playStinger(ending.id === "ending_d" || ending.id === "ending_c" ? "ending_good" : "ending_bad");
   }
 }

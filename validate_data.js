@@ -67,25 +67,27 @@ function loadJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(__dirname, relPath), "utf8"));
 }
 
-function run() {
-  const errors = [];
-  const data = loadJson("data/vertical_slice_khu_mo.json");
-  const townStateSchema = loadJson("schemas/town-state.schema.json");
-  const letterSchema = loadJson("schemas/letter.schema.json");
-  const pinboardSchema = loadJson("schemas/pinboard.schema.json");
-  const mapSchema = loadJson("schemas/map.schema.json");
+function validateFile(relPath, schemas, errors) {
+  const fullPath = path.join(__dirname, relPath);
+  if (!fs.existsSync(fullPath)) {
+    errors.push(`Missing data file: ${relPath}`);
+    return;
+  }
+  const data = loadJson(relPath);
+  const { townStateSchema, letterSchema, pinboardSchema, mapSchema } = schemas;
+  const fileErrors = [];
 
   // 1. Schema validation
-  validateAgainstSchema(data.campaign, townStateSchema, "$.campaign", errors);
+  validateAgainstSchema(data.campaign, townStateSchema, `${relPath} -> $.campaign`, fileErrors);
   if (!Array.isArray(data.letters)) {
-    errors.push("$.letters: must be an array");
+    fileErrors.push(`${relPath} -> $.letters: must be an array`);
   } else {
     data.letters.forEach((letter, idx) => {
-      validateAgainstSchema(letter, letterSchema, `$.letters[${idx}](${letter.id || "?"})`, errors);
+      validateAgainstSchema(letter, letterSchema, `${relPath} -> $.letters[${idx}](${letter.id || "?"})`, fileErrors);
     });
   }
-  validateAgainstSchema(data.pinboard, pinboardSchema, "$.pinboard", errors);
-  validateAgainstSchema(data.map, mapSchema, "$.map", errors);
+  validateAgainstSchema(data.pinboard, pinboardSchema, `${relPath} -> $.pinboard`, fileErrors);
+  validateAgainstSchema(data.map, mapSchema, `${relPath} -> $.map`, fileErrors);
 
   // 2. Cross-reference & uniqueness checks
   const townIds = new Set((data.campaign?.towns || []).map((t) => t.id));
@@ -93,87 +95,112 @@ function run() {
 
   const letterIds = new Set();
   for (const l of data.letters || []) {
-    if (letterIds.has(l.id)) errors.push(`Duplicate letter id: ${l.id}`);
+    if (letterIds.has(l.id)) fileErrors.push(`${relPath}: Duplicate letter id: ${l.id}`);
     letterIds.add(l.id);
 
     if (!townIds.has(l.townId)) {
-      errors.push(`Letter '${l.id}' references unknown townId '${l.townId}'`);
+      fileErrors.push(`${relPath}: Letter '${l.id}' references unknown townId '${l.townId}'`);
     }
     if (l.appearIf) {
       for (const f of l.appearIf.allFlagsTrue || []) {
-        if (!flagIds.has(f)) errors.push(`Letter '${l.id}' appearIf.allFlagsTrue references unknown flag '${f}'`);
+        if (!flagIds.has(f)) fileErrors.push(`${relPath}: Letter '${l.id}' appearIf.allFlagsTrue references unknown flag '${f}'`);
       }
       for (const f of l.appearIf.allFlagsFalse || []) {
-        if (!flagIds.has(f)) errors.push(`Letter '${l.id}' appearIf.allFlagsFalse references unknown flag '${f}'`);
+        if (!flagIds.has(f)) fileErrors.push(`${relPath}: Letter '${l.id}' appearIf.allFlagsFalse references unknown flag '${f}'`);
       }
     }
     for (const r of l.rerouteOptions || []) {
       if (!flagIds.has(r.setsFlag)) {
-        errors.push(`Letter '${l.id}' reroute '${r.targetCharacterId}' references unknown flag '${r.setsFlag}'`);
+        fileErrors.push(`${relPath}: Letter '${l.id}' reroute '${r.targetCharacterId}' references unknown flag '${r.setsFlag}'`);
       }
     }
   }
 
   for (const [fKey, fVal] of Object.entries(data.campaign?.flags || {})) {
     if (!townIds.has(fVal.townId)) {
-      errors.push(`Flag '${fKey}' references unknown townId '${fVal.townId}'`);
+      fileErrors.push(`${relPath}: Flag '${fKey}' references unknown townId '${fVal.townId}'`);
     }
   }
 
   const clueIds = new Set();
   for (const c of data.pinboard?.clues || []) {
-    if (clueIds.has(c.id)) errors.push(`Duplicate clue id: ${c.id}`);
+    if (clueIds.has(c.id)) fileErrors.push(`${relPath}: Duplicate clue id: ${c.id}`);
     clueIds.add(c.id);
 
     if (!letterIds.has(c.sourceLetterId)) {
-      errors.push(`Clue '${c.id}' references unknown sourceLetterId '${c.sourceLetterId}'`);
+      fileErrors.push(`${relPath}: Clue '${c.id}' references unknown sourceLetterId '${c.sourceLetterId}'`);
     }
     if (c.invalidatedByFlag && !flagIds.has(c.invalidatedByFlag)) {
-      errors.push(`Clue '${c.id}' references unknown invalidatedByFlag '${c.invalidatedByFlag}'`);
+      fileErrors.push(`${relPath}: Clue '${c.id}' references unknown invalidatedByFlag '${c.invalidatedByFlag}'`);
     }
   }
 
   for (const l of data.letters || []) {
     const hc = l.body?.hiddenClueId;
     if (hc && !clueIds.has(hc)) {
-      errors.push(`Letter '${l.id}' body.hiddenClueId '${hc}' not found in pinboard.clues`);
+      fileErrors.push(`${relPath}: Letter '${l.id}' body.hiddenClueId '${hc}' not found in pinboard.clues`);
     }
   }
 
   const clusterIds = new Set();
   for (const cl of data.pinboard?.clusters || []) {
-    if (clusterIds.has(cl.id)) errors.push(`Duplicate cluster id: ${cl.id}`);
+    if (clusterIds.has(cl.id)) fileErrors.push(`${relPath}: Duplicate cluster id: ${cl.id}`);
     clusterIds.add(cl.id);
 
     if (!townIds.has(cl.townId)) {
-      errors.push(`Cluster '${cl.id}' references unknown townId '${cl.townId}'`);
+      fileErrors.push(`${relPath}: Cluster '${cl.id}' references unknown townId '${cl.townId}'`);
     }
     for (const field of ["pastClueId", "presentClueId", "futureClueId"]) {
       if (!clueIds.has(cl[field])) {
-        errors.push(`Cluster '${cl.id}' ${field} '${cl[field]}' not found in pinboard.clues`);
+        fileErrors.push(`${relPath}: Cluster '${cl.id}' ${field} '${cl[field]}' not found in pinboard.clues`);
       }
     }
   }
 
   const hotspotIds = new Set();
   for (const h of data.map?.hotspots || []) {
-    if (hotspotIds.has(h.id)) errors.push(`Duplicate map hotspot id: ${h.id}`);
+    if (hotspotIds.has(h.id)) fileErrors.push(`${relPath}: Duplicate map hotspot id: ${h.id}`);
     hotspotIds.add(h.id);
   }
 
   const deductionIds = new Set();
   for (const d of data.map?.deductions || []) {
-    if (deductionIds.has(d.id)) errors.push(`Duplicate map deduction id: ${d.id}`);
+    if (deductionIds.has(d.id)) fileErrors.push(`${relPath}: Duplicate map deduction id: ${d.id}`);
     deductionIds.add(d.id);
 
     for (const pt of d.points || []) {
       if (!hotspotIds.has(pt)) {
-        errors.push(`Map deduction '${d.id}' points references unknown hotspot '${pt}'`);
+        fileErrors.push(`${relPath}: Map deduction '${d.id}' points references unknown hotspot '${pt}'`);
       }
     }
     if (d.target && !hotspotIds.has(d.target)) {
-      errors.push(`Map deduction '${d.id}' target references unknown hotspot '${d.target}'`);
+      fileErrors.push(`${relPath}: Map deduction '${d.id}' target references unknown hotspot '${d.target}'`);
     }
+  }
+
+  if (fileErrors.length === 0) {
+    console.log(`PASS: ${relPath}`);
+  } else {
+    console.log(`FAIL: ${relPath} (${fileErrors.length} errors)`);
+    errors.push(...fileErrors);
+  }
+}
+
+function run() {
+  const errors = [];
+  const schemas = {
+    townStateSchema: loadJson("schemas/town-state.schema.json"),
+    letterSchema: loadJson("schemas/letter.schema.json"),
+    pinboardSchema: loadJson("schemas/pinboard.schema.json"),
+    mapSchema: loadJson("schemas/map.schema.json")
+  };
+
+  const dataFiles = [
+    "data/vertical_slice_khu_mo.json",
+    "data/chapter2_deo_may.json"
+  ];
+  for (const f of dataFiles) {
+    validateFile(f, schemas, errors);
   }
 
   if (errors.length > 0) {

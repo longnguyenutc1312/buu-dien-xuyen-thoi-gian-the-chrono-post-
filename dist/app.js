@@ -96,7 +96,21 @@ const FALLBACK_DATA = {
   ]
 };
 
+const CHAPTERS = {
+  chapter_1: {
+    id: "chapter_1",
+    dataPath: "data/vertical_slice_khu_mo.json",
+    defaultSplashImage: "Model_Props 2D/Dr.Watermark_Gemini_1796460877715.jpg"
+  },
+  chapter_2: {
+    id: "chapter_2",
+    dataPath: "data/chapter2_deo_may.json",
+    defaultSplashImage: "Model_Props 2D/gemini-watermark-removed-5-images/watermark-removed-Gemini_Generated_Image_xgvlajxgvlajxgvl.png"
+  }
+};
+
 const state = {
+  chapterId: "chapter_1",
   data: null,
   day: 1,
   money: 0,
@@ -133,26 +147,38 @@ let steamProgress = 0;
 const audioSynth = typeof PostalAudioSynth !== "undefined" ? new PostalAudioSynth() : null;
 let ambienceEnabled = false;
 
-const SAVE_KEY = "chronoPost.save.v1";
+const SAVE_KEY_BASE = "chronoPost.save.v1";
+
+function getSaveKey(chapterId = state.chapterId) {
+  return `${SAVE_KEY_BASE}.${chapterId}`;
+}
+
+function getTotalDays() {
+  return Number(state.data?.campaign?.totalDays) || 4;
+}
 
 function saveProgress() {
   if (state.usingFallbackData) return;
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(ChronoEngine.createSaveSnapshot(state)));
+    localStorage.setItem(getSaveKey(), JSON.stringify(ChronoEngine.createSaveSnapshot(state)));
   } catch {}
 }
 
-function loadSavedProgress() {
+function loadSavedProgress(chapterId = state.chapterId) {
   try {
-    return ChronoEngine.parseSaveSnapshot(localStorage.getItem(SAVE_KEY), 4);
+    const raw =
+      localStorage.getItem(getSaveKey(chapterId)) ||
+      (chapterId === "chapter_1" ? localStorage.getItem(SAVE_KEY_BASE) : null);
+    return ChronoEngine.parseSaveSnapshot(raw, getTotalDays());
   } catch {
     return null;
   }
 }
 
-function clearSavedProgress() {
+function clearSavedProgress(chapterId = state.chapterId) {
   try {
-    localStorage.removeItem(SAVE_KEY);
+    localStorage.removeItem(getSaveKey(chapterId));
+    if (chapterId === "chapter_1") localStorage.removeItem(SAVE_KEY_BASE);
   } catch {}
 }
 
@@ -172,47 +198,149 @@ function applySavedProgress(snap) {
   startDay(snap.day);
 }
 
-async function init() {
+let defaultChapter1Intro = null;
+
+function applyChapterIntroUI(chapterId) {
+  const splashEl = document.getElementById("intro-step-splash");
+  const kickerEl = document.getElementById("intro-kicker");
+  const titleEl = document.getElementById("intro-title");
+  const storyEl = document.getElementById("intro-story");
+  const camp = state.data?.campaign || {};
+  const meta = CHAPTERS[chapterId] || CHAPTERS.chapter_1;
+
+  if (!defaultChapter1Intro && kickerEl && titleEl && storyEl) {
+    defaultChapter1Intro = {
+      kicker: kickerEl.textContent,
+      title: titleEl.textContent,
+      storyHtml: storyEl.innerHTML
+    };
+  }
+
+  document.querySelectorAll(".chapter-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.chapter === chapterId);
+  });
+
+  if (splashEl) {
+    const img = camp.splashImage || meta.defaultSplashImage;
+    splashEl.style.backgroundImage = `url("${img}")`;
+  }
+
+  if (kickerEl && titleEl && storyEl) {
+    if (Array.isArray(camp.introParagraphs) && camp.introParagraphs.length > 0) {
+      kickerEl.textContent = camp.introKicker || kickerEl.textContent;
+      titleEl.textContent = camp.introTitle || camp.title || titleEl.textContent;
+      storyEl.innerHTML = camp.introParagraphs.map((p) => `<p>${p}</p>`).join("");
+    } else if (defaultChapter1Intro) {
+      kickerEl.textContent = defaultChapter1Intro.kicker;
+      titleEl.textContent = defaultChapter1Intro.title;
+      storyEl.innerHTML = defaultChapter1Intro.storyHtml;
+    }
+  }
+}
+
+function refreshContinueButton() {
+  const btnContinue = document.getElementById("btn-splash-continue");
+  if (!btnContinue) return;
+  const saved = state.usingFallbackData ? null : loadSavedProgress(state.chapterId);
+  if (saved && saved.day > 1) {
+    btnContinue.textContent = `Tiếp tục Đêm ${saved.day} →`;
+    btnContinue.classList.remove("hidden");
+  } else {
+    btnContinue.classList.add("hidden");
+  }
+}
+
+async function loadChapter(chapterId) {
+  const meta = CHAPTERS[chapterId] || CHAPTERS.chapter_1;
+  state.chapterId = meta.id;
+  if (audioSynth && typeof audioSynth.setChapter === "function") {
+    audioSynth.setChapter(state.chapterId);
+  }
+  state.usingFallbackData = false;
   try {
-    const res = await fetch("data/vertical_slice_khu_mo.json");
+    const res = await fetch(meta.dataPath, { cache: "no-store" });
     if (!res.ok) throw new Error("Fetch failed");
     state.data = await res.json();
   } catch {
     state.data = FALLBACK_DATA;
     state.usingFallbackData = true;
-    console.warn("[ChronoPost] Không tải được data/vertical_slice_khu_mo.json — dùng FALLBACK_DATA.");
+    console.warn(`[ChronoPost] Không tải được ${meta.dataPath} — dùng FALLBACK_DATA.`);
   }
 
   const eco = state.data.campaign.economy;
   state.money = eco.startingMoney;
   state.steamLeft = eco.dailySteamLimit;
+  state.flags = {};
   for (const [k, v] of Object.entries(state.data.campaign.flags)) {
     state.flags[k] = v.defaultValue;
   }
+  state.drawer = [];
+  state.mapNotes = [];
+  state.clues = [];
+  state.solvedClusters = [];
+  state.pinSelection = { past: null, present: null, future: null };
+  state.mapDeductions = [];
+  state.mapSelection = null;
+  state.mapDrawings = [];
+  state.totalSortedCount = 0;
+  state.totalReroutePenalty = 0;
+  state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
+  state.magnifierActive = false;
+  state.revealedMicroClues = {};
+  state.coalLitTonight = true;
+  state.coldTonight = false;
+  state.coalNightsLit = 0;
+  state.coldNightsCount = 0;
+  state.familyFundSaved = 0;
 
-  setupDropZones();
-  bindEvents();
+  applyChapterIntroUI(state.chapterId);
+  const mapImgEl = document.getElementById("map-bg-img");
+  const mapSvgEl = document.getElementById("map-svg-overlay");
+  if (mapImgEl && state.data?.map?.image) {
+    mapImgEl.setAttribute("src", state.data.map.image);
+  }
+  if (mapSvgEl && state.data?.map?.viewBox) {
+    mapSvgEl.setAttribute("viewBox", state.data.map.viewBox);
+  }
   startDay(1);
+  refreshContinueButton();
 
   if (state.usingFallbackData) {
     showActionToast(
-      "Không tải được kịch bản đầy đủ (data/vertical_slice_khu_mo.json) — đang chạy bản dự phòng rút gọn. Hãy mở game qua máy chủ web (python -m http.server).",
+      `Không tải được kịch bản (${meta.dataPath}) — đang chạy bản dự phòng rút gọn. Hãy mở game qua máy chủ web (python -m http.server).`,
       12000
     );
   }
+}
 
-  const saved = state.usingFallbackData ? null : loadSavedProgress();
+async function init() {
+  const params = new URLSearchParams(window.location.search);
+  const initialChapter = CHAPTERS[params.get("chapter")] ? params.get("chapter") : "chapter_1";
+
+  setupDropZones();
+  bindEvents();
+  await loadChapter(initialChapter);
+
   const btnContinue = document.getElementById("btn-splash-continue");
-  if (saved && saved.day > 1 && btnContinue) {
-    btnContinue.textContent = `Tiếp tục Đêm ${saved.day} →`;
-    btnContinue.classList.remove("hidden");
+  if (btnContinue) {
     btnContinue.addEventListener("click", () => {
+      const saved = state.usingFallbackData ? null : loadSavedProgress(state.chapterId);
+      if (!saved || saved.day <= 1) return;
       applySavedProgress(saved);
       window.__skipOnboardingCoach = true;
       document.getElementById("btn-start-shift").click();
       showActionToast(`Đã khôi phục tiến độ đầu Đêm ${saved.day}.`);
     });
   }
+
+  document.querySelectorAll(".chapter-tab").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = btn.dataset.chapter;
+      if (!target || target === state.chapterId) return;
+      await loadChapter(target);
+      showActionToast(`Đã chuyển sang ${state.data?.campaign?.title || target}.`);
+    });
+  });
 }
 
 const ITEM_TYPE_LABELS = {
@@ -242,13 +370,14 @@ function formatVnd(amount) {
 }
 
 function getSensoryMotif(dayNum, money, coldTonight) {
+  const customNotes = state.data?.campaign?.sensoryNotes || {};
   const dayNotes = {
     1: "Mưa phùn lất phất gõ mái tôn. Bếp than còn ấm, tiếng nước thượng nguồn xa xăm.",
     2: "Mưa nặng hạt dần, gió bắc lùa qua khe cửa gỗ. Nhiệt độ ngoài trời giảm sâu.",
     3: "Gió bão giật mạnh trên mái tôn, tiếng rì rầm từ phía đập vọng về mỗi lúc một rõ.",
     4: "02:15 cận kề — mưa xối xả, hơi lạnh thấm qua từng kẽ ngón tay."
   };
-  const base = dayNotes[dayNum] || dayNotes[1];
+  const base = customNotes[String(dayNum)] || dayNotes[dayNum] || dayNotes[1];
   if (coldTonight || money < 0) {
     return `${base} [Tắt lò than: hơi thở bốc khói, kính lúp rung nhẹ, dấu mộc đóng lệch góc]`;
   }
@@ -256,8 +385,12 @@ function getSensoryMotif(dayNum, money, coldTonight) {
 }
 
 function getCharacterDateLabel(dayNum) {
-  const baseDay = 14 + dayNum; // Ngày 1 = 15/11/1998
-  return `${baseDay}/11/1998`;
+  const camp = state.data?.campaign || {};
+  const startDom = Number(camp.startDayOfMonth) || 15;
+  const month = Number(camp.month) || 11;
+  const year = Number(camp.year) || 1998;
+  const dom = startDom + dayNum - 1;
+  return `${dom}/${month}/${year}`;
 }
 
 const DANGER_MAIL_IDS = new Set([
@@ -269,6 +402,12 @@ const DANGER_MAIL_IDS = new Set([
   "d4_env_ending_a",
   "d4_env_ending_b"
 ]);
+
+function isDangerMail(mailId) {
+  if (DANGER_MAIL_IDS.has(mailId)) return true;
+  const list = state.data?.campaign?.dangerMailIds;
+  return Array.isArray(list) && list.includes(mailId);
+}
 
 function updateMusicMood() {
   if (!audioSynth || typeof audioSynth.setMood !== "function") return;
@@ -284,7 +423,7 @@ function updateMusicMood() {
       audioSynth.setMood("warm_family");
       return;
     }
-    if (DANGER_MAIL_IDS.has(m.id)) {
+    if (isDangerMail(m.id)) {
       audioSynth.setMood("danger");
       return;
     }
@@ -555,7 +694,7 @@ function openActiveMail(consumeSteam) {
       showActionToast("🔍 Đã thu thập thêm manh mối mới!");
     }
   }
-  if (audioSynth && DANGER_MAIL_IDS.has(state.activeMail.id)) {
+  if (audioSynth && isDangerMail(state.activeMail.id)) {
     audioSynth.playStinger("danger_reveal");
   }
   state.onboarding.inspectedFirstMail = true;
@@ -917,9 +1056,13 @@ function renderAll() {
         .join("")
     : `<li class="muted">Chưa mở được manh mối nào.</li>`;
 
-  document.getElementById("flags-debug-list").innerHTML = Object.entries(state.flags)
-    .map(([k, v]) => `<li><code>${k}</code>: <strong>${v}</strong></li>`)
-    .join("");
+  if (typeof renderDevPanel === "function") {
+    renderDevPanel();
+  } else {
+    document.getElementById("flags-debug-list").innerHTML = Object.entries(state.flags)
+      .map(([k, v]) => `<li><code>${k}</code>: <strong>${v}</strong></li>`)
+      .join("");
+  }
 
   document.getElementById("solved-count").textContent = state.solvedClusters.length;
   const mapCountEl = document.getElementById("map-deduction-count");
@@ -1174,7 +1317,7 @@ function bindEvents() {
 
   document.getElementById("btn-next-day").addEventListener("click", () => {
     document.getElementById("ledger-modal").classList.add("hidden");
-    if (state.day >= 4) {
+    if (state.day >= getTotalDays()) {
       resetCampaign();
     } else {
       commitDayLedger();

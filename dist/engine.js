@@ -143,6 +143,32 @@
     return ending;
   }
 
+  function resolveChapterEnding(chapterId, flags, money, options = {}) {
+    if (chapterId === "chapter_2") {
+      const notes = [];
+      if (typeof money === "number" && money < 0) {
+        notes.push("Trạm bưu điện âm quỹ — hơi lạnh đèo cao ngấm qua từng kẽ ngón tay.");
+      }
+      if (typeof options.coldNights === "number" && options.coldNights > 0) {
+        notes.push(`Bạn đã tắt lò than chịu rét ${options.coldNights} đêm để dồn tiền.`);
+      }
+      if (typeof options.familyFundSaved === "number") {
+        const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40);
+        notes.push(`Quỹ gửi về quê (Đêm 1): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
+      }
+      return {
+        id: "c2_day1_slice_complete",
+        tone: "info",
+        title: "HẾT CA ĐÊM 1 — CHƯƠNG 2 (VERTICAL SLICE)",
+        summary:
+          options.nextChapterTeaser ||
+          "04:00 sáng 20/11/1998. Ngoài cửa chính, khe thả thư khẽ kêu cạch — một góc phong bì trắng ngà của ca sớm vừa trượt vào: BỆNH XÁ THỊ TRẤN — HỒ SƠ LƯU TRỮ 12/1989.",
+        financeNote: notes.join(" ")
+      };
+    }
+    return resolveChapter1Ending(flags, money, options);
+  }
+
   function evaluateMapDeduction(deductions, action, points) {
     if (!Array.isArray(deductions) || !Array.isArray(points)) {
       return { matched: false, deduction: null };
@@ -171,6 +197,7 @@
 
   const SAVE_VERSION = 1;
   const SAVE_FIELDS = [
+    "chapterId",
     "day",
     "money",
     "flags",
@@ -202,6 +229,7 @@
     try {
       const s = typeof raw === "string" ? JSON.parse(raw) : raw;
       if (!s || s.version !== SAVE_VERSION) return null;
+      if (!s.chapterId) s.chapterId = "chapter_1";
       if (!Number.isInteger(s.day) || s.day < 1 || s.day > maxDay) return null;
       if (typeof s.money !== "number" || !s.flags || typeof s.flags !== "object") return null;
       if (!Array.isArray(s.drawer) || !Array.isArray(s.clues)) return null;
@@ -220,6 +248,7 @@
     calculateShiftLedger,
     resolveFamilyOutcome,
     resolveChapter1Ending,
+    resolveChapterEnding,
     SAVE_VERSION,
     SAVE_FIELDS,
     createSaveSnapshot,

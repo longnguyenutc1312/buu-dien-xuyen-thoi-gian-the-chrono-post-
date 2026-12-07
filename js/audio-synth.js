@@ -10,6 +10,11 @@ class PostalAudioSynth {
     this.ambienceNodes = null;
     this.muted = false;
     this.mood = "calm";
+    this.chapterId = "chapter_1";
+  }
+
+  setChapter(chapterId) {
+    this.chapterId = chapterId || "chapter_1";
   }
 
   init() {
@@ -352,7 +357,47 @@ class PostalAudioSynth {
       });
     } else if (type === "magnifier_tick") {
       tone(1400, now, 0.04, 0.04, "triangle", 900);
+    } else if (type === "train_whistle") {
+      this._playTrainWhistle();
     }
+  }
+
+  _playTrainWhistle() {
+    if (this.muted || !this.ctx) return;
+    const now = this.ctx.currentTime;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 820;
+    const master = this.ctx.createGain();
+    master.gain.value = 0.055;
+    lp.connect(master).connect(this.ctx.destination);
+
+    // 3 nhịp còi tàu hỏa vang vọng qua hẻm núi Đèo Mây
+    const blasts = [
+      { start: 0.0, dur: 0.42 },
+      { start: 0.56, dur: 0.42 },
+      { start: 1.12, dur: 0.72 }
+    ];
+    const chord = [277.18, 349.23, 415.3]; // C#4, F4, G#4
+    blasts.forEach((b) => {
+      chord.forEach((f, idx) => {
+        const t = now + b.start;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = idx === 0 ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(f * 0.99, t);
+        osc.frequency.linearRampToValueAtTime(f, t + 0.08);
+        osc.frequency.linearRampToValueAtTime(f * 0.985, t + b.dur);
+        const w = idx === 0 ? 0.42 : 0.28;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(w, t + 0.07);
+        g.gain.setValueAtTime(w * 0.85, t + b.dur - 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0005, t + b.dur);
+        osc.connect(g).connect(lp);
+        osc.start(t);
+        osc.stop(t + b.dur + 0.04);
+      });
+    });
   }
 
   toggleAmbience(enable) {
@@ -521,9 +566,15 @@ class PostalAudioSynth {
       this.ambienceNodes.envTimer = setTimeout(() => {
         if (!this.muted && this.ctx && this.ambienceNodes) {
           const r = Math.random();
-          if (r < 0.42) this._playPassingCar();
-          else if (r < 0.72) this._playNightBird();
-          else this._playDistantHorn();
+          if (this.chapterId === "chapter_2") {
+            if (r < 0.45) this._playTrainWhistle();
+            else if (r < 0.78) this._playNightBird();
+            else this._playDistantHorn();
+          } else {
+            if (r < 0.42) this._playPassingCar();
+            else if (r < 0.72) this._playNightBird();
+            else this._playDistantHorn();
+          }
         }
         scheduleEnvEvent();
       }, delayMs);

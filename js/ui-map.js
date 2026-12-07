@@ -107,6 +107,14 @@ function renderMapModal() {
   const svg = document.getElementById("map-svg-overlay");
   if (!mapCfg || !svg) return;
 
+  const imgEl = document.getElementById("map-bg-img");
+  if (imgEl && mapCfg.image && imgEl.getAttribute("src") !== mapCfg.image) {
+    imgEl.setAttribute("src", mapCfg.image);
+  }
+  if (mapCfg.viewBox && svg.getAttribute("viewBox") !== mapCfg.viewBox) {
+    svg.setAttribute("viewBox", mapCfg.viewBox);
+  }
+
   const byId = Object.fromEntries(mapCfg.hotspots.map((h) => [h.id, h]));
 
   const linesSvg = state.mapDrawings

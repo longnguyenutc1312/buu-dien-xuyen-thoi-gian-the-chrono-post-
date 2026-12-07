@@ -156,5 +156,30 @@ assert.strictEqual(ChronoEngine.parseSaveSnapshot("{bad"), null, "Corrupt JSON m
 assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, version: 99 }), null, "Wrong version must return null");
 assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, day: 9 }), null, "Out-of-range day must return null");
 assert.strictEqual(ChronoEngine.parseSaveSnapshot(null), null, "Null must return null");
+assert.strictEqual(parsedSnap.chapterId, "chapter_1", "Legacy snapshot without chapterId defaults to chapter_1");
 
-console.log("ALL CHAPTER 1 ENGINE TESTS PASSED!");
+// 12. Chapter 2 (Ga Xep Deo May) Vertical Slice Day 1 tests
+const ch2Data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/chapter2_deo_may.json"), "utf8"));
+const ch2Flags = { train04_warned: false, khai_exposed: false, xom_rung_supplied: false };
+const ch2Day1 = ChronoEngine.buildDaySack(ch2Data, 1, ch2Flags);
+assert.strictEqual(ch2Day1.length, 9, "Chapter 2 Day 1 must load 9 items (5 open + 3 sealed + ticket intro)");
+
+const ch2MapDed = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "connect", ["ga_da_trang", "ga_deo_may"]);
+assert(ch2MapDed.matched && ch2MapDed.deduction.id === "c2_ded_clock_12min", "Chapter 2 map deduction 12-min trap must match");
+
+const ch2PartialPin = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, ["c2_clue_car7_1989", "c2_clue_crash_2003"]);
+assert.strictEqual(ch2PartialPin.matched, false, "Chapter 2 Pinboard must NOT match with only 2 clues");
+
+const ch2Ending = ChronoEngine.resolveChapterEnding("chapter_2", ch2Flags, 15, {
+  coldNights: 0,
+  familyFundSaved: 15,
+  familyGoal: 40,
+  nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
+});
+assert.strictEqual(ch2Ending.id, "c2_day1_slice_complete", "Chapter 2 Day 1 ending must resolve cleanly");
+
+const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 1 });
+const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 1);
+assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2", "Chapter 2 snapshot must preserve chapterId");
+
+console.log("ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!");

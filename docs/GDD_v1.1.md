@@ -66,3 +66,14 @@ Ngoài ra, game hỗ trợ **Auto-save theo mốc đầu ngày** vào `localStor
 1. **Reverse Plotting (Viết ngược từ Đáp án về Manh mối):** Luôn viết kết cục thảm họa ở Tương lai trước, sau đó bẻ nhỏ nguyên nhân thành các lá thư rải ngược về Hiện tại và Quá khứ để đảm bảo 100% mảnh ghép khớp nhau, không sinh manh mối thừa.
 2. **Three Clue Rule (Quy tắc 3 Manh mối):** Mỗi sự thật quan trọng (ví dụ: đổi tên đường) phải có ít nhất **3 nguồn gợi ý khác nhau** (Danh bạ, Bưu thiếp/Tờ rơi, lời kể cư dân) để tránh soft-lock nếu người chơi lỡ bỏ qua 1 lá thư.
 3. **Hoàn thành 1 Thị trấn trước khi nhân bản:** Hoàn thiện trọn vẹn chuỗi bí mật của **Khu Mỏ Cũ** trong Vertical Slice trước khi mở rộng sang 3 thị trấn còn lại.
+
+---
+
+## 5. Kiến trúc Đa Chương (Multi-Chapter) & Dev Director
+
+- **Cấu hình Chương qua JSON (`schemas/town-state.schema.json`):** Mỗi chương định nghĩa metadata riêng trong `campaign` (`chapterId`, `chapterNumber`, `title`, `totalDays`, `startDayOfMonth`, `month`, `year`, `splashImage`, `introKicker`, `introTitle`, `introParagraphs`, `sensoryNotes`, `dangerMailIds`, `nextChapterTeaser`).
+- **Bộ máy đa chương (`engine.js`, `app.js`, `js/ui-ledger.js`):**
+  - Thanh chọn chương `#chapter-selector` trên màn hình bìa (hoặc query `?chapter=chapter_2`) cho phép nạp độc lập dữ liệu từng chương (kèm cập nhật động ảnh nền `#map-bg-img`, `viewBox` bản đồ và ảnh đính kèm `attachmentImage` trong thư) và lưu tiến độ `localStorage` tách riêng theo chương (`chronoPost.save.v1.<chapterId>`).
+  - Âm thanh thích ứng theo chương (`PostalAudioSynth.setChapter`): Chương 2 bổ sung hồi còi tàu hỏa 3 nhịp ngắn vang vọng qua hẻm núi (`_playTrainWhistle()`) thay cho tiếng xe hơi ở Chương 1.
+  - Hàm `resolveChapterEnding(chapterId, flags, money, options)` xử lý kết cục riêng theo từng chương.
+- **Dev Director (`js/ui-dev.js`, phím `F2` hoặc `?debug=1`):** Cung cấp bảng điều khiển dành cho tác giả/playtester để chuyển chương, nhảy cóc thẳng tới bất kỳ Đêm nào, bật/tắt trực tiếp `State Flags`, kích hoạt nhanh từng Kết cục (Ending A/B/C/D), hoặc chỉnh hơi nước/tiền/rét mà không cần chơi lại từ đầu.

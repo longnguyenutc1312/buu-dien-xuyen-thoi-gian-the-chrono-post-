@@ -1,8 +1,8 @@
 # Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tóm Tắt Tiến Độ Dự Án
 
 > **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
-> **Cập nhật lần cuối:** 2026-12-06  
-> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Kính Lúp Vi Chi Tiết, Gia đình Nhân vật chính & Sổ Chi Tiêu Ca Đêm, Túi Cá Nhân, Nhạc nền Web Audio thích ứng 5 tông, Fix Mobile Ngăn kéo, `Cot_truyen_C1.html` và `dist/` trên GitHub / Cloudflare Pages**. Sẵn sàng bước vào **Giai đoạn 5**.
+> **Cập nhật lần cuối:** 2026-12-07  
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Nâng cấp Kính Lúp Vi Chi Tiết, Gia đình Nhân vật chính, Túi Cá Nhân, Nhạc nền Web Audio 5 tông, kiến trúc Multi-Chapter, Vertical Slice Đêm 1 Chương 2 (*Ga Xép Đèo Mây*), và Dev Director (`F2`)**. Đang chuyển sang hoàn thiện nội dung Đêm 2–4 của Chương 2 (**Giai đoạn 5**).
 
 ---
 
@@ -14,7 +14,7 @@
 | **2. Greybox Prototype (Core Loop)** | Đã xong | Vòng lặp 1 ngày, kéo-thả/bấm nút dụng cụ, kinh tế sinh tồn, Ngăn kéo riêng (max 2). |
 | **3. State Engine & Pinboard (Vertical Slice)** | Đã xong | Bộ máy nhân quả xuyên ngày, Pinboard Hồ Sơ Vụ Án, kịch bản Chương 1 (4 ngày, 25 lá thư, 4 kết cục). |
 | **4. Đánh bóng Xúc giác, Diegetic UI & Âm thanh** | Đã xong | Giao diện bàn làm việc 1998, ảnh bìa Intro + hướng dẫn 2 bước, 10 SVG X-ray soi theo chuột/cảm ứng, nhạc nền Noir + âm thanh môi trường (xe cộ, còi, chim đêm), responsive Desktop/Mobile, bản đóng gói `dist/`. |
-| **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Chưa làm | Viết thêm 3 thị trấn còn lại (10–14 ngày chiến dịch), cân chỉnh tiền lương/than/hơi nước. |
+| **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Đang thực hiện | Đã hoàn thành kiến trúc Multi-Chapter, Vertical Slice **Đêm 1 Chương 2** (`data/chapter2_deo_may.json`, `assets/map_deo_may_1998.svg`) & `docs/Chapter2_Design.md`; còn lại viết Đêm 2–4 Chương 2 và các chương tiếp theo. |
 | **6. Blind Playtest & Đóng gói Web** | Đang thực hiện | Đã xong Auto-save `localStorage` (`chronoPost.save.v1`), `validate_data.js`, dọn lịch sử Git và deploy `dist/` lên GitHub Pages (`gh-pages`) & Cloudflare Pages; còn lại Blind Playtest & xuất bản Itch.io. |
 
 ---
@@ -63,6 +63,15 @@
 - Cập nhật `schemas/*.schema.json` (thêm `schemas/map.schema.json`) và tạo `validate_data.js` kiểm tra schema + tham chiếu chéo (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`), đồng thời xóa 3 `hiddenClueId` không tồn tại ở Ngày 3.
 - Tách `app.js` thành các module UI (`js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-pinboard.js`, `js/ui-map.js`), thêm hỗ trợ bàn phím (`js/ui-keyboard.js`) và accessibility (`role="dialog"`, `aria-modal`, `aria-live`, `:focus-visible`).
 
+### 2026-12-07 — Multi-Chapter, Vertical Slice Đêm 1 Chương 2, Dev Director & Pixelcore
+- **Kiến trúc Multi-Chapter:** Mở rộng `schemas/town-state.schema.json` (metadata chương), `validate_data.js` (validate đồng thời nhiều file JSON), `engine.js` (`resolveChapterEnding`, `chapterId` trong save snapshot), `app.js` & `js/ui-ledger.js` (`CHAPTERS` registry, `loadChapter`, tách save theo chương), và thêm `#chapter-selector` trên màn hình splash (`index.html`, `styles.css`).
+- **Vertical Slice Đêm 1 Chương 2 (*Ga Xép Đèo Mây*):**
+  - Tạo [data/chapter2_deo_may.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/chapter2_deo_may.json) sát văn bản Đêm 1 (19/11/1998): 9 bưu phẩm (Vé tàu 1989, Thư chị Mai, Thông cáo Hoàng Văn Khải, Tin kỷ luật Trần Hùng, Bưu thiếp hành khách `01:28` + microClue `01:20`, Công văn Xóm Rừng, 3 phong bì kín A/B/C), 3 cụm Pinboard, 1 bẫy bản đồ `ga_da_trang` ↔ `ga_deo_may` (`14 km / 42 km/h = 20 phút`), và teaser Bệnh Xá Thị Trấn cuối ca.
+  - Tạo bản đồ địa hình [assets/map_deo_may_1998.svg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/assets/map_deo_may_1998.svg) và `<symbol id="broken_lead_seal">` trong `index.html`.
+- **Dev Director (`js/ui-dev.js`, phím `F2` / `?debug=1`):** Cho phép người làm game/playtester chuyển Chương, nhảy cóc Đêm, bật/tắt `State Flags`, kích hoạt thẳng Ending A/B/C/D, hồi hơi nước, chỉnh tiền/rét, mở hết manh mối và dọn khay thư tức thì.
+- **Ảnh & Âm thanh Chương 2:** Tích hợp bộ ảnh tả thực 1998 mới từ `Model_Props 2D/` (ảnh bìa `Generated Image December 07, 2026 - 2_52PM.jpg`, bản đồ địa hình Đèo Mây `Gemini_Generated_Image_y4bhcjy4bhcjy4bh.png`, tranh bé An `Gemini_Generated_Image_9ekka89ekka89ekk.png`, vật chứng kẹp chì & sơ đồ ta-luy `Gemini_Generated_Image_rfn8r6rfn8r6rfn8.png`), sửa `renderMapModal()` + `loadChapter()` đổi ảnh/viewBox bản đồ động, thêm cache-busting `?v=20261207`, và bổ sung tiếng còi tàu 3 nhịp `_playTrainWhistle()` trong `js/audio-synth.js`. Đã sửa layout 2 tầng cho nút chọn chương và nút vào ca trên màn hình bìa, đồng bộ toàn bộ sang `dist/`.
+- **Tài liệu:** Tạo [docs/Chapter2_Design.md](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuyên%20Th%E1%BB%9Di%20Gian/docs/Chapter2_Design.md) và cập nhật `docs/GDD_v1.1.md`.
+
 ---
 
 ## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`
@@ -87,9 +96,9 @@
 ---
 
 ## 4. Kết quả Kiểm thử gần nhất
-- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js`, `validate_data.js`, `test_engine.js`: **Pass (exit code 0)**.
-- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **`ALL SCHEMA & INTEGRITY CHECKS PASSED!`** (exit code 0).
-- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 ENGINE TESTS PASSED!`** (exit code 0).
+- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js` (bao gồm `js/ui-dev.js`), `validate_data.js`, `test_engine.js`: **Pass (exit code 0)**.
+- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **PASS** cả `data/vertical_slice_khu_mo.json` và `data/chapter2_deo_may.json` (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`, exit code 0).
+- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!`** (exit code 0).
 
 ---
 
