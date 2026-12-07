@@ -2118,7 +2118,7 @@ body::after {
 .map-hotspot-ring {
   fill: rgba(255, 248, 232, 0.65);
   stroke: #8f1d1d;
-  stroke-width: 6;
+  stroke-width: calc(6 * var(--map-scale, 1));
   transition: transform 0.15s ease, fill 0.15s ease, stroke-width 0.15s ease;
 }
 
@@ -2128,13 +2128,13 @@ body::after {
 
 .map-hotspot-group:hover .map-hotspot-ring {
   fill: rgba(254, 226, 226, 0.9);
-  stroke-width: 9;
+  stroke-width: calc(9 * var(--map-scale, 1));
 }
 
 .map-hotspot-group.is-selected .map-hotspot-ring {
   fill: rgba(254, 202, 202, 0.92);
   stroke: #dc2626;
-  stroke-width: 11;
+  stroke-width: calc(11 * var(--map-scale, 1));
 }
 
 .map-hotspot-label {

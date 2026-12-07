@@ -115,6 +115,14 @@ function renderMapModal() {
     svg.setAttribute("viewBox", mapCfg.viewBox);
   }
 
+  const vbWidth = Number(String(mapCfg.viewBox || "0 0 2400 1792").trim().split(/\s+/)[2]) || 2400;
+  const mapScale = vbWidth / 2400;
+  svg.style.setProperty("--map-scale", String(mapScale));
+  const hitR = Math.round(76 * Math.max(mapScale, 0.48));
+  const ringR = Math.round(36 * mapScale);
+  const dotR = Math.round(14 * mapScale);
+  const circleR = Math.round(88 * mapScale);
+
   const byId = Object.fromEntries(mapCfg.hotspots.map((h) => [h.id, h]));
 
   const linesSvg = state.mapDrawings
@@ -126,7 +134,7 @@ function renderMapModal() {
       }
       if (d.type === "circle" && byId[d.target]) {
         const p = byId[d.target];
-        return `<circle class="red-pencil-circle" cx="${p.x}" cy="${p.y}" r="88" />`;
+        return `<circle class="red-pencil-circle" cx="${p.x}" cy="${p.y}" r="${circleR}" />`;
       }
       return "";
     })
@@ -137,9 +145,9 @@ function renderMapModal() {
       const selected = state.mapSelection === h.id;
       return `
         <g class="map-hotspot-group ${selected ? "is-selected" : ""}" data-hotspot-id="${h.id}">
-          <circle class="map-hotspot-hit" cx="${h.x}" cy="${h.y}" r="76" />
-          <circle class="map-hotspot-ring" cx="${h.x}" cy="${h.y}" r="36" />
-          <circle class="map-hotspot-dot" cx="${h.x}" cy="${h.y}" r="14" />
+          <circle class="map-hotspot-hit" cx="${h.x}" cy="${h.y}" r="${hitR}" />
+          <circle class="map-hotspot-ring" cx="${h.x}" cy="${h.y}" r="${ringR}" />
+          <circle class="map-hotspot-dot" cx="${h.x}" cy="${h.y}" r="${dotR}" />
         </g>`;
     })
     .join("");
