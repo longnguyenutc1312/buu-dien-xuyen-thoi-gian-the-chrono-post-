@@ -943,6 +943,21 @@ function renderAll() {
     document.getElementById("mail-address").textContent = m.exterior.addressText;
     document.getElementById("mail-year").textContent = m.exterior.postmarkYear;
 
+    const eraHintEl = document.getElementById("mail-era-routing-hint");
+    if (eraHintEl) {
+      const isAnomalousEra = (m.era === "past" || m.era === "future") && !(m.isPersonalMail || m.isFamilyMail);
+      if (isAnomalousEra) {
+        const hasReroute = Array.isArray(m.rerouteOptions) && m.rerouteOptions.length > 0 && !m._rerouted;
+        eraHintEl.textContent = hasReroute
+          ? "⏳ Thư lạc niên đại — Có thể dán Nhãn Chuyển Hướng bên dưới để can thiệp, xếp vào hộc thị trấn liên quan, hoặc cất Ngăn Kéo."
+          : "⏳ Thư lạc niên đại — Không có địa chỉ 1998; hãy xếp vào hộc thị trấn liên quan vụ việc để hoàn tất ca hoặc cất Ngăn Kéo để đối chiếu.";
+        eraHintEl.classList.remove("hidden");
+      } else {
+        eraHintEl.classList.add("hidden");
+        eraHintEl.textContent = "";
+      }
+    }
+
     document.getElementById("mail-body-box").classList.toggle("hidden", !m._opened);
     let bodyText = m.body.text;
     if (m.id === "d4_payroll_summary" || m.id === "d4_family_epilogue") {
@@ -1017,9 +1032,9 @@ function renderAll() {
     .map(
       (t) => `
       <div class="town-bin" data-town-id="${t.id}">
-        <div>
+        <div class="town-bin-info">
           <strong>${t.name}</strong>
-          <div class="muted">${t.id}</div>
+          <div class="town-bin-desc">${t.description || ""}</div>
         </div>
         <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${disableTownBins ? "disabled" : ""}>Giao vào hộc</button>
       </div>`

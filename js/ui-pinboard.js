@@ -30,6 +30,11 @@ function verifyPinboardCluster() {
     fb.textContent = `ĐÃ GIẢI MÃ: ${result.cluster.topicTitle}`;
     fb.style.color = "#4ade80";
     if (audioSynth) audioSynth.playStinger("clue_found");
+  } else if (result.partialMatch && result.partialMatch.cluster) {
+    const eraLabels = { past: "QUÁ KHỨ", present: "HIỆN TẠI", future: "TƯƠNG LAI" };
+    const missingLabel = eraLabels[result.partialMatch.mismatchedEra] || result.partialMatch.mismatchedEra;
+    fb.textContent = `Gần khớp với «${result.partialMatch.cluster.topicTitle}» (2/3 mốc đã đúng trục nhân quả) — hãy thử đổi lại manh mối mốc ${missingLabel}!`;
+    fb.style.color = "#fbbf24";
   } else {
     fb.textContent = "Chưa khớp thành một chuỗi nhân quả hoàn chỉnh. Hãy kiểm tra lại 3 mốc thời gian.";
     fb.style.color = "#fbbf24";
@@ -59,35 +64,71 @@ function renderPinboard() {
     solvedClueIds.add(sc.pastClueId);
     solvedClueIds.add(sc.presentClueId);
     solvedClueIds.add(sc.futureClueId);
+    (sc.altPastClueIds || []).forEach((id) => solvedClueIds.add(id));
+    (sc.altPresentClueIds || []).forEach((id) => solvedClueIds.add(id));
+    (sc.altFutureClueIds || []).forEach((id) => solvedClueIds.add(id));
   });
 
   const cluesEl = document.getElementById("pinboard-clues");
-  cluesEl.innerHTML = unlocked.length
-    ? unlocked
-        .map((c) => {
-          const isSel = state.pinSelection[c.era] === c.id;
-          const isTriadSolved = solvedClueIds.has(c.id);
-          const disp = ChronoEngine.getClueDisplayState(c, state.flags);
+  if (!unlocked.length) {
+    cluesEl.innerHTML = `<p class="muted">Chưa có manh mối nào được mở. Hãy hơ nước đọc phong bì hoặc lật bưu thiếp trong ca trực.</p>`;
+  } else {
+    const groups = [
+      { era: "past", label: "MỐC QUÁ KHỨ" },
+      { era: "present", label: "MỐC HIỆN TẠI (1998)" },
+      { era: "future", label: "MỐC TƯƠNG LAI" }
+    ];
+    cluesEl.innerHTML = groups
+      .map((g) => {
+        const items = unlocked.filter((c) => c.era === g.era);
+        const cardsHtml = items.length
+          ? items
+              .map((c) => {
+                const isSel = state.pinSelection[c.era] === c.id;
+                const isTriadSolved = solvedClueIds.has(c.id);
+                const disp = ChronoEngine.getClueDisplayState(c, state.flags);
+                return `
+                  <div class="clue-card ${isSel ? "selected" : ""} ${disp.isInvalidated ? "invalidated" : ""} ${isTriadSolved ? "triad-solved" : ""}" onclick="toggleClueSelection('${c.id}', '${c.era}')">
+                    <div class="clue-card-head">
+                      <span><span class="badge">${getEraLabel(c.era)}</span> <strong>${c.title}</strong></span>
+                      ${isTriadSolved ? `<span class="clue-solved-pill">✓ Đã khép hồ sơ</span>` : ""}
+                    </div>
+                    <div class="clue-orig">${c.summary}</div>
+                    ${disp.isInvalidated ? `<div class="clue-overwrite">${disp.displaySummary}</div>` : ""}
+                  </div>`;
+              })
+              .join("")
+          : `<div class="muted pinboard-era-empty">Chưa mở manh mối mốc này.</div>`;
+        return `
+          <div class="pinboard-era-group">
+            <div class="pinboard-era-heading">${g.label} (${items.length})</div>
+            ${cardsHtml}
+          </div>`;
+      })
+      .join("");
+  }
+
+  const allClusters = Array.isArray(state.data.pinboard.clusters) ? state.data.pinboard.clusters : [];
+  const solvedById = Object.fromEntries(state.solvedClusters.map((sc) => [sc.id, sc]));
+  document.getElementById("pinboard-solved").innerHTML = allClusters.length
+    ? allClusters
+        .map((cl) => {
+          const solved = solvedById[cl.id];
+          if (solved) {
+            return `
+              <div class="solved-card">
+                <div class="solved-card-tag">✓ ĐÃ GIẢI MÃ</div>
+                <strong>${solved.topicTitle}</strong>
+                <p>${solved.resolutionText}</p>
+              </div>`;
+          }
           return `
-            <div class="clue-card ${isSel ? "selected" : ""} ${disp.isInvalidated ? "invalidated" : ""} ${isTriadSolved ? "triad-solved" : ""}" onclick="toggleClueSelection('${c.id}', '${c.era}')">
-              <div><span class="badge">${getEraLabel(c.era)}</span> <strong>${c.title}</strong></div>
-              <div class="clue-orig">${c.summary}</div>
-              ${disp.isInvalidated ? `<div class="clue-overwrite">${disp.displaySummary}</div>` : ""}
+            <div class="solved-card is-locked">
+              <div class="locked-card-tag">🔒 CHƯA KHÉP HỒ SƠ</div>
+              <strong>${cl.topicTitle}</strong>
+              <p class="muted">Cần ghép đủ 3 mốc: Quá khứ • Hiện tại • Tương lai.</p>
             </div>`;
         })
         .join("")
-    : `<p class="muted">Chưa có manh mối nào được mở. Hãy hơ nước đọc phong bì hoặc lật bưu thiếp trong ca trực.</p>`;
-
-  document.getElementById("pinboard-solved").innerHTML = state.solvedClusters.length
-    ? state.solvedClusters
-        .map(
-          (sc) => `
-          <div class="solved-card">
-            <strong>${sc.topicTitle}</strong>
-            <p>${sc.resolutionText}</p>
-          </div>`
-        )
-        .join("")
-    : `<p class="muted">Chưa giải mã hồ sơ nào.</p>`;
+    : `<p class="muted">Chưa có hồ sơ vụ án nào.</p>`;
 }
-

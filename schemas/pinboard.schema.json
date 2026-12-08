@@ -50,6 +50,18 @@
           "pastClueId": { "type": "string" },
           "presentClueId": { "type": "string" },
           "futureClueId": { "type": "string" },
+          "altPastClueIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "altPresentClueIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "altFutureClueIds": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
           "resolutionText": { "type": "string" }
         },
         "additionalProperties": false

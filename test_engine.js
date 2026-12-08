@@ -76,6 +76,22 @@ const cluster1 = ChronoEngine.evaluatePinboardCluster(data.pinboard.clusters, [
 assert.strictEqual(cluster1.matched, true);
 assert.strictEqual(cluster1.cluster.id, "cluster_dam_conspiracy");
 
+const cluster1Alt = ChronoEngine.evaluatePinboardCluster(data.pinboard.clusters, [
+  "clue_past_cement_cut",
+  "clue_present_bribe",
+  "clue_future_minh_regret"
+]);
+assert.strictEqual(cluster1Alt.matched, true, "Cluster 1 should also accept Tran Minh 2004 regret letter");
+assert.strictEqual(cluster1Alt.cluster.id, "cluster_dam_conspiracy");
+
+const partialCluster1 = ChronoEngine.evaluatePinboardCluster(data.pinboard.clusters, [
+  "clue_past_cement_cut",
+  "clue_present_bribe",
+  "clue_future_harbor_loss"
+]);
+assert.strictEqual(partialCluster1.matched, false);
+assert(partialCluster1.partialMatch && partialCluster1.partialMatch.mismatchedEra === "future", "Partial match must flag mismatchedEra=future");
+
 const cluster3 = ChronoEngine.evaluatePinboardCluster(data.pinboard.clusters, [
   "clue_past_secret_warehouse",
   "clue_present_seized_safe",
@@ -158,28 +174,59 @@ assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, day: 9 }), null, "O
 assert.strictEqual(ChronoEngine.parseSaveSnapshot(null), null, "Null must return null");
 assert.strictEqual(parsedSnap.chapterId, "chapter_1", "Legacy snapshot without chapterId defaults to chapter_1");
 
-// 12. Chapter 2 (Ga Xep Deo May) Vertical Slice Day 1 tests
+// 12. Chapter 2 (Ga Xep Deo May) Day 1 & Day 2 tests
 const ch2Data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/chapter2_deo_may.json"), "utf8"));
 const ch2Flags = { train04_warned: false, khai_exposed: false, xom_rung_supplied: false };
 const ch2Day1 = ChronoEngine.buildDaySack(ch2Data, 1, ch2Flags);
-assert.strictEqual(ch2Day1.length, 9, "Chapter 2 Day 1 must load 9 items (5 open + 3 sealed + ticket intro)");
+assert.strictEqual(ch2Day1.length, 11, "Chapter 2 Day 1 must load 11 items (7 open/side + 3 sealed + ticket intro)");
+
+const ch2Day2 = ChronoEngine.buildDaySack(ch2Data, 2, ch2Flags);
+assert.strictEqual(ch2Day2.length, 11, "Chapter 2 Day 2 must load 11 items (7 open/side + 3 sealed + family mail)");
 
 const ch2MapDed = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "connect", ["ga_da_trang", "ga_deo_may"]);
 assert(ch2MapDed.matched && ch2MapDed.deduction.id === "c2_ded_clock_12min", "Chapter 2 map deduction 12-min trap must match");
 
+const ch2MapDed2 = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "connect", ["ga_deo_may", "tram_gac_deo_may"]);
+assert(ch2MapDed2.matched && ch2MapDed2.deduction.id === "c2_ded_alibi_road", "Chapter 2 Day 2 map deduction alibi road must match");
+
+const ch2MapDed3 = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "circle", ["nhanh_tranh_cu"]);
+assert(ch2MapDed3.matched && ch2MapDed3.deduction.id === "c2_ded_taluy_car7", "Chapter 2 Day 2 map deduction Vach Ta-luy Tay must match");
+
 const ch2PartialPin = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, ["c2_clue_car7_1989", "c2_clue_crash_2003"]);
 assert.strictEqual(ch2PartialPin.matched, false, "Chapter 2 Pinboard must NOT match with only 2 clues");
 
-const ch2Ending = ChronoEngine.resolveChapterEnding("chapter_2", ch2Flags, 15, {
-  coldNights: 0,
-  familyFundSaved: 15,
+const ch2Cluster1 = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
+  "c2_clue_clock_0128",
+  "c2_clue_clock_1998_d2",
+  "c2_clue_warning_2003"
+]);
+assert(ch2Cluster1.matched && ch2Cluster1.cluster.id === "c2_cluster_12min", "Chapter 2 Cluster 1 (12 min) must solve on Day 2");
+
+const ch2Cluster2Alt = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
+  "c2_clue_car7_1989",
+  "c2_clue_drill_12m_1998",
+  "c2_clue_crash_2003"
+]);
+assert(ch2Cluster2Alt.matched && ch2Cluster2Alt.cluster.id === "c2_cluster_car7", "Chapter 2 Cluster 2 (Car 7) must solve via drill_12m_1998 without Envelope C");
+
+const ch2Cluster2Seal = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
+  "c2_clue_car7_1989",
+  "c2_clue_seal_1998",
+  "c2_clue_crash_2003"
+]);
+assert(ch2Cluster2Seal.matched && ch2Cluster2Seal.cluster.id === "c2_cluster_car7", "Chapter 2 Cluster 2 (Car 7) must also solve via seal_1998");
+
+const ch2Ending = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true, khai_exposed: true }, 20, {
+  coldNights: 1,
+  familyFundSaved: 20,
   familyGoal: 40,
   nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
 });
-assert.strictEqual(ch2Ending.id, "c2_day1_slice_complete", "Chapter 2 Day 1 ending must resolve cleanly");
+assert.strictEqual(ch2Ending.id, "c2_day2_slice_complete", "Chapter 2 Day 2 ending must resolve cleanly");
+assert(ch2Ending.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 2 ending must warn about Butterfly Guilt when train04_warned is true");
 
-const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 1 });
-const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 1);
-assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2", "Chapter 2 snapshot must preserve chapterId");
+const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 2 });
+const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 2);
+assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2" && ch2Parsed.day === 2, "Chapter 2 Day 2 snapshot must preserve chapterId and day");
 
 console.log("ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!");

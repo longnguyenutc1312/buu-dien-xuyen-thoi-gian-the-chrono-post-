@@ -56,7 +56,9 @@
           "id": { "type": "string" },
           "surface": { "type": "string", "enum": ["exterior", "body"] },
           "targetLabel": { "type": "string" },
-          "revealedText": { "type": "string" }
+          "revealedText": { "type": "string" },
+          "x": { "type": "number", "minimum": 0, "maximum": 100 },
+          "y": { "type": "number", "minimum": 0, "maximum": 100 }
         },
         "additionalProperties": false
       }

@@ -1165,7 +1165,10 @@
         "pastClueId": "clue_past_cement_cut",
         "presentClueId": "clue_present_bribe",
         "futureClueId": "clue_future_dam_collapse",
-        "resolutionText": "Xác nhận: Cai Hùng rút ruột xi măng từ 1992 và hối lộ che giấu vết nứt dẫn đến thảm họa 1998."
+        "resolutionText": "Xác nhận: Cai Hùng rút ruột xi măng từ 1992 và hối lộ che giấu vết nứt dẫn đến thảm họa 1998.",
+        "altFutureClueIds": [
+          "clue_future_minh_regret"
+        ]
       },
       {
         "id": "cluster_butterfly_tradeoff",

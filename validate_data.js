@@ -155,6 +155,13 @@ function validateFile(relPath, schemas, errors) {
         fileErrors.push(`${relPath}: Cluster '${cl.id}' ${field} '${cl[field]}' not found in pinboard.clues`);
       }
     }
+    for (const altField of ["altPastClueIds", "altPresentClueIds", "altFutureClueIds"]) {
+      for (const altId of cl[altField] || []) {
+        if (!clueIds.has(altId)) {
+          fileErrors.push(`${relPath}: Cluster '${cl.id}' ${altField} '${altId}' not found in pinboard.clues`);
+        }
+      }
+    }
   }
 
   const hotspotIds = new Set();

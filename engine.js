@@ -42,17 +42,40 @@
 
   function evaluatePinboardCluster(clusters, selectedIds) {
     if (!Array.isArray(selectedIds) || selectedIds.length !== 3) {
-      return { matched: false, cluster: null };
+      return { matched: false, cluster: null, partialMatch: null };
     }
     const set = new Set(selectedIds);
-    if (set.size !== 3) return { matched: false, cluster: null };
+    if (set.size !== 3) return { matched: false, cluster: null, partialMatch: null };
 
     for (const c of clusters) {
-      if (set.has(c.pastClueId) && set.has(c.presentClueId) && set.has(c.futureClueId)) {
-        return { matched: true, cluster: c };
+      const pastSet = new Set([c.pastClueId, ...(c.altPastClueIds || [])]);
+      const presentSet = new Set([c.presentClueId, ...(c.altPresentClueIds || [])]);
+      const futureSet = new Set([c.futureClueId, ...(c.altFutureClueIds || [])]);
+      const hasPast = selectedIds.some((id) => pastSet.has(id));
+      const hasPresent = selectedIds.some((id) => presentSet.has(id));
+      const hasFuture = selectedIds.some((id) => futureSet.has(id));
+      if (hasPast && hasPresent && hasFuture) {
+        return { matched: true, cluster: c, partialMatch: null };
       }
     }
-    return { matched: false, cluster: null };
+
+    let partialMatch = null;
+    for (const c of clusters) {
+      const pastSet = new Set([c.pastClueId, ...(c.altPastClueIds || [])]);
+      const presentSet = new Set([c.presentClueId, ...(c.altPresentClueIds || [])]);
+      const futureSet = new Set([c.futureClueId, ...(c.altFutureClueIds || [])]);
+      const hasPast = selectedIds.some((id) => pastSet.has(id));
+      const hasPresent = selectedIds.some((id) => presentSet.has(id));
+      const hasFuture = selectedIds.some((id) => futureSet.has(id));
+      const count = (hasPast ? 1 : 0) + (hasPresent ? 1 : 0) + (hasFuture ? 1 : 0);
+      if (count === 2) {
+        const mismatchedEra = !hasPast ? "past" : !hasPresent ? "present" : "future";
+        partialMatch = { cluster: c, matchedCount: 2, mismatchedEra };
+        break;
+      }
+    }
+
+    return { matched: false, cluster: null, partialMatch };
   }
 
   function calculateShiftLedger({
@@ -146,6 +169,16 @@
   function resolveChapterEnding(chapterId, flags, money, options = {}) {
     if (chapterId === "chapter_2") {
       const notes = [];
+      const activeActions = [];
+      if (flags.train04_warned) {
+        activeActions.push("Đã phát lệnh dừng Chuyến tàu đêm số 04 & sơ tán Vách Ta-luy Tây.");
+      }
+      if (flags.khai_exposed) {
+        activeActions.push("Đã chuyển hồ sơ Thanh tra 1989 tới Thanh tra Đường sắt Trung ương để khám kho Ga Đá Trắng.");
+      }
+      if (flags.train04_warned && !flags.xom_rung_supplied) {
+        notes.push("CẢNH BÁO BUTTERFLY GUILT: Tuyến đơn Đèo Mây bị phong tỏa có nguy cơ cắt đứt đoàn tàu tiếp tế số 06 lên Xóm Rừng.");
+      }
       if (typeof money === "number" && money < 0) {
         notes.push("Trạm bưu điện âm quỹ — hơi lạnh đèo cao ngấm qua từng kẽ ngón tay.");
       }
@@ -154,15 +187,19 @@
       }
       if (typeof options.familyFundSaved === "number") {
         const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40);
-        notes.push(`Quỹ gửi về quê (Đêm 1): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
+        notes.push(`Quỹ gửi về quê (Đêm 1–2): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
       }
+      const actionSummary = activeActions.length
+        ? `${activeActions.join(" ")} `
+        : "Chưa kích hoạt can thiệp chuyển hướng nào trong Đêm 2. ";
       return {
-        id: "c2_day1_slice_complete",
-        tone: "info",
-        title: "HẾT CA ĐÊM 1 — CHƯƠNG 2 (VERTICAL SLICE)",
+        id: "c2_day2_slice_complete",
+        tone: flags.train04_warned && flags.khai_exposed ? "good" : "info",
+        title: "HẾT CA ĐÊM 2 — CHƯƠNG 2 (VERTICAL SLICE)",
         summary:
-          options.nextChapterTeaser ||
-          "04:00 sáng 20/11/1998. Ngoài cửa chính, khe thả thư khẽ kêu cạch — một góc phong bì trắng ngà của ca sớm vừa trượt vào: BỆNH XÁ THỊ TRẤN — HỒ SƠ LƯU TRỮ 12/1989.",
+          actionSummary +
+          (options.nextChapterTeaser ||
+            "04:00 sáng 21/11/1998. Ngoài cửa chính, khe thả thư kêu xoẹt — một góc phong bì trắng dày mã vạch 2003 loang vệt dầu hỏa cạn vừa trượt vào nền gạch."),
         financeNote: notes.join(" ")
       };
     }
