@@ -74,7 +74,7 @@ Ngoài ra, game hỗ trợ **Auto-save theo mốc đầu ngày** vào `localStor
 
 ## 5. Kiến trúc Đa Chương (Multi-Chapter) & Dev Director
 
-- **Cấu hình Chương qua JSON (`schemas/town-state.schema.json`):** Mỗi chương định nghĩa metadata riêng trong `campaign` (`chapterId`, `chapterNumber`, `title`, `totalDays`, `startDayOfMonth`, `month`, `year`, `splashImage`, `introKicker`, `introTitle`, `introParagraphs`, `sensoryNotes`, `dangerMailIds`, `nextChapterTeaser`).
+- **Cấu hình Chương qua JSON (`schemas/town-state.schema.json`):** Mỗi chương định nghĩa metadata riêng trong `campaign` (`chapterId`, `chapterNumber`, `title` — đã chuẩn hóa `"Chương 1: Khu Mỏ Cũ"` và `"Chương 2: Chuyến Tàu Đêm Số 04"`, `totalDays`, `startDayOfMonth`, `month`, `year`, `splashImage`, `introKicker`, `introTitle`, `introParagraphs`, `sensoryNotes`, `dangerMailIds`, `nextChapterTeaser`).
 - **Bộ máy đa chương (`engine.js`, `app.js`, `js/ui-ledger.js`):**
   - Thanh chọn chương `#chapter-selector` trên màn hình bìa (hoặc query `?chapter=chapter_2`) cho phép nạp độc lập dữ liệu từng chương (kèm cập nhật động ảnh nền `#map-bg-img`, `viewBox` bản đồ và ảnh đính kèm `attachmentImage` trong thư) và lưu tiến độ `localStorage` tách riêng theo chương (`chronoPost.save.v1.<chapterId>`).
   - Âm thanh thích ứng theo chương (`PostalAudioSynth.setChapter`): Chương 2 bổ sung hồi còi tàu hỏa 3 nhịp ngắn vang vọng qua hẻm núi (`_playTrainWhistle()`) thay cho tiếng xe hơi ở Chương 1.

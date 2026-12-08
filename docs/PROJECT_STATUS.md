@@ -83,7 +83,8 @@
   - **Rõ ràng hóa quy ước thư Quá khứ / Tương lai:** Thay raw ID kỹ thuật trên Hộc Thị Trấn bằng mô tả `t.description`, thêm thanh quy ước `#routing-guide-note` và gợi ý `#mail-era-routing-hint` trực tiếp trên thư lạc niên đại.
   - **Làm mượt Pinboard (`engine.js`, `js/ui-pinboard.js`, `schemas/pinboard.schema.json`):** Hỗ trợ `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds` (Chương 1 nhận thêm `clue_future_minh_regret` cho `cluster_dam_conspiracy`; Chương 2 giải được `c2_cluster_car7` bằng cả `c2_clue_drill_12m_1998` lẫn `c2_clue_seal_1998`), chia manh mối theo 3 nhóm niên đại, hiển thị trạng thái toàn bộ hồ sơ (đã giải mã / chưa khép), và phản hồi `partialMatch` khi ghép đúng 2/3 mốc.
   - **Kính Lúp:** Giữ nguyên cơ chế soi trực tiếp khung `[Soi Kính Lúp: ...]` cổ điển theo đúng lựa chọn của tác giả.
-- **Deploy:** Đồng bộ `dist/` và đẩy lên cả `origin/main` (`5c1b185`) và `origin/gh-pages` (`a95fe4f`).
+- **Đồng bộ tiêu đề chuyển chương (2026-12-09):** Thêm `"title": "Chương 1: Khu Mỏ Cũ"` vào `campaign` trong `data/vertical_slice_khu_mo.json` để thông báo chuyển chương (cả màn hình bìa lẫn Dev Director `F2`) hiển thị `Đã chuyển sang Chương 1: Khu Mỏ Cũ.` đồng bộ với Chương 2 thay vì fallback về `"chapter_1"`.
+- **Deploy:** Đã cập nhật docs ở `00a3a5b` trên `origin/main` (trước đó đã đồng bộ `dist/` tại `5c1b185` và `gh-pages` tại `a95fe4f`); cần đồng bộ lại `dist/` cho thay đổi `vertical_slice_khu_mo.json` trước lần deploy kế tiếp.
 
 ---
 
@@ -124,5 +125,5 @@ python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
 Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Tiếp nhận Ca trực →** (hoặc **Bỏ qua hướng dẫn**).
 
 ### Việc tiếp theo (Giai đoạn 5 & 6)
-1. **Giai đoạn 5:** Thiết kế & viết JSON kịch bản cho **3 thị trấn tiếp theo** (mở rộng chiến dịch lên 10–14 ngày), cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.
-2. **Giai đoạn 6:** Thực hiện **Blind Playtest** trên bản live (`https://tram-1998.pages.dev` / GitHub Pages) và đóng gói phát hành lên Itch.io.
+1. **Giai đoạn 5:** Hoàn thiện **Đêm 3–4 của Chương 2** (*Ga Xép Đèo Mây*), sau đó thiết kế & viết JSON kịch bản cho các chương tiếp theo, cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.
+2. **Giai đoạn 6:** Đồng bộ `dist/` sau các chỉnh sửa mới, thực hiện **Blind Playtest** trên bản live (`https://tram-1998.pages.dev` / GitHub Pages) và đóng gói phát hành lên Itch.io.

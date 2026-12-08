@@ -127,4 +127,4 @@ Bản đồ `ban_do_dia_hinh_1998.jpg` kết hợp cùng **Kính lúp** và **B�
 
 ---
 
-> **Ghi chú đồng bộ hệ thống (12/2026):** Toàn bộ 42 bưu phẩm, 4 bẫy bản đồ và 4 kết cục Chương 1 đã hoàn chỉnh; bảng Pinboard bổ sung thêm gợi ý phân nhóm 3 niên đại, chấp nhận cả thư hối hận 2004 của Trần Minh (`clue_future_minh_regret`) trong cụm `cluster_dam_conspiracy` (`altFutureClueIds`), và hiển thị hướng dẫn quy ước gửi thư Quá khứ / Tương lai trên bàn làm việc.
+> **Ghi chú đồng bộ hệ thống (12/2026):** Toàn bộ 42 bưu phẩm, 4 bẫy bản đồ và 4 kết cục Chương 1 đã hoàn chỉnh; `data/vertical_slice_khu_mo.json` đã bổ sung `campaign.title = "Chương 1: Khu Mỏ Cũ"` để đồng bộ thông báo chuyển chương với Chương 2; bảng Pinboard bổ sung thêm gợi ý phân nhóm 3 niên đại, chấp nhận cả thư hối hận 2004 của Trần Minh (`clue_future_minh_regret`) trong cụm `cluster_dam_conspiracy` (`altFutureClueIds`), và hiển thị hướng dẫn quy ước gửi thư Quá khứ / Tương lai trên bàn làm việc.
