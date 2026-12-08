@@ -2,7 +2,10 @@
 const SHIFT_NEWS_BY_FLAG = {
   dam_warned: "Kỹ sư Trần Minh nhận được thư lạ, lập tức đánh điện xin rút Quỹ Dự Phòng Tỉnh để gia cố Cửa xả số 3.",
   foreman_exposed: "Thanh tra Tỉnh tiếp nhận hồ sơ kiểm toán 1993 và cho người chốt chặn trục Ngã Ba Tỉnh Lỵ.",
-  clinic_rescued: "Lệnh giải ngân được chuyển thẳng sang Kho Dược Trung tâm; xe bưu chính chuẩn bị theo tuyến đồi cao 6 km."
+  clinic_rescued: "Lệnh giải ngân được chuyển thẳng sang Kho Dược Trung tâm; xe bưu chính chuẩn bị theo tuyến đồi cao 6 km.",
+  train04_warned: "Trực ban Ga Đá Trắng tiếp nhận cảnh báo khẩn cấp, phát lệnh dừng Chuyến tàu đêm số 04 và sơ tán đội khoan Vách Ta-luy Tây.",
+  khai_exposed: "Thanh tra Đường sắt Trung ương tiếp nhận hồ sơ 1989 và lập tổ kiểm tra hộp đèn tín hiệu tại kho Ga Đá Trắng.",
+  xom_rung_supplied: "Đoàn tàu tiếp tế số 06 đã được mở ghi rẽ qua Trạm Gác Đèo Mây lên Xóm Rừng."
 };
 
 const SHIFT_NEWS_BY_LETTER = {
@@ -10,7 +13,11 @@ const SHIFT_NEWS_BY_LETTER = {
   d1_env_harbor_clinic: "Y sĩ Lan nhận công văn dự phòng kháng sinh cho 4 bệnh nhi Bến Cá.",
   d2_post_foreman_moving_slip: "Biên nhận xe tải 21:30 đã qua trạm phân loại đúng tuyến Khu Mỏ Cũ.",
   d2_env_present_foreman_bribe: "Phong bì dày cộm của Cai Hùng đã tới tay ông Trọng trước giờ nghỉ phép.",
-  d3_doc_road_flood_notice: "Hạt Giao Thông đóng tuyến đường đất 4 km, chỉ giữ lưu thông trên tuyến đồi cao 6 km."
+  d3_doc_road_flood_notice: "Hạt Giao Thông đóng tuyến đường đất 4 km, chỉ giữ lưu thông trên tuyến đồi cao 6 km.",
+  c2_d1_dispatch_xom_rung: "Ga Xép Đèo Mây tiếp nhận công văn dự phòng dầu sưởi & gạo cho 30 hộ công nhân và 18 cháu nội trú Xóm Rừng.",
+  c2_d2_locker_report_hung: "Biên bản khám tủ đồ Trần Hùng đã chuyển về Ga Xép Đèo Mây để làm căn cứ tạm giữ hành chính.",
+  c2_d2_letter_co_thao: "Thư cô giáo Thảo đã xuống túi sớm đi Xóm Rừng giữa đợt rét 6°C.",
+  c2_d2_env_hung_private: "Thư riêng kèm đơn thuốc tim của mẹ Trần Hùng đã đi đúng tuyến ga."
 };
 
 function getShiftReportNews(log) {
@@ -129,7 +136,7 @@ function updateLedgerPreview() {
       ${ending.financeNote ? `<div class="ending-finance">${ending.financeNote}</div>` : ""}
     `;
     endingBox.classList.remove("hidden");
-    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Đêm 1 (Chương 2)" : "Chơi lại Chương 1";
+    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Chương 2 (Đêm 1–2)" : "Chơi lại Chương 1";
   } else {
     endingBox.classList.add("hidden");
     endingBox.innerHTML = "";
