@@ -124,3 +124,7 @@ Bản đồ `ban_do_dia_hinh_1998.jpg` kết hợp cùng **Kính lúp** và **B�
 2. **Bẫy 2 — Điểm mù `[Khu Phố Cũ 1992]` (Khoanh tròn `Kho Bãi Số 4`):** Xác định đúng Kho Bãi Số 4 (nơi giấu 300 tấn xi măng PC40) nằm sát chân Cầu Hạ Lưu (đầu Tây Đường Bình Minh) chứ không phải rìa Đông.
 3. **Bẫy 3 — Hướng tẩu thoát giả (Khoanh tròn `Ngã Ba Tỉnh Lỵ`):** Phân tách Đường nhựa nét đôi (trục Đường Bình Minh → Ngã Ba Tỉnh Lỵ mang dấu vuông) với Đường đất/đê hẹp nét đứt xuống Bến Cá (mồi nhử chuyến ghe 22:00), chốt đúng hướng chặn xe tải 21:30.
 4. **Bẫy 4 — Tuyến giao thuốc hỏa tốc (`Ngã Ba Tỉnh Lỵ` ⇄ `Xóm Cảng`):** Vùng ngập lụt phủ kín nhánh đường đất `4 km`, buộc chuyến xe bưu chính đi theo **tuyến đồi cao 6 km phía Đông qua Trạm Xá**.
+
+---
+
+> **Ghi chú đồng bộ hệ thống (12/2026):** Toàn bộ 42 bưu phẩm, 4 bẫy bản đồ và 4 kết cục Chương 1 đã hoàn chỉnh; bảng Pinboard bổ sung thêm gợi ý phân nhóm 3 niên đại, chấp nhận cả thư hối hận 2004 của Trần Minh (`clue_future_minh_regret`) trong cụm `cluster_dam_conspiracy` (`altFutureClueIds`), và hiển thị hướng dẫn quy ước gửi thư Quá khứ / Tương lai trên bàn làm việc.

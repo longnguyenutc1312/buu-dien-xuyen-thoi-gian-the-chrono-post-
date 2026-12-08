@@ -1,8 +1,8 @@
 # Chương 2: Chuyến Tàu Đêm Số 04 (Ga Xép Đèo Mây)
 
-> **Bối cảnh:** Trạm Bưu Điện Liên Huyện — Ca trực đêm (19/11/1998 – 22/11/1998)
-> **Thị trấn chính:** Ga Xép Đèo Mây *(phụ: Xóm Rừng — Lâm Trường Cũ tạo hiệu ứng Butterfly Guilt; gia đình nhân vật chính: chị Mai & bé An)*
-> **Trạng thái hiện tại:** Đã triển khai **Vertical Slice Đêm 1** trong [data/chapter2_deo_may.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/chapter2_deo_may.json) kèm bộ ảnh 1998 ([Generated Image December 07, 2026 - 2_52PM.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/Generated%20Image%20December%2007,%202026%20-%202_52PM.jpg), bản đồ [Gemini_Generated_Image_y4bhcjy4bhcjy4bh.png](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/Gemini_Generated_Image_y4bhcjy4bhcjy4bh.png), ảnh đính kèm thư gia đình & vật chứng ta-luy) và âm thanh còi tàu 3 nhịp (`_playTrainWhistle()`); Đêm 2–4 đang lên kịch bản chi tiết theo [MASTER RULEBOOK.txt](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/C%E1%BB%91t%20truy%E1%BB%87n/MASTER%20RULEBOOK.txt).
+> **Bối cảnh:** Trạm Bưu Điện Liên Huyện — Ca trực đêm (19/11/1998 – 22/11/1998)  
+> **Thị trấn chính:** Ga Xép Đèo Mây *(phụ: Xóm Rừng — Lâm Trường Cũ tạo hiệu ứng Butterfly Guilt; gia đình nhân vật chính: chị Mai & bé An)*  
+> **Trạng thái hiện tại:** Đã hoàn thiện **Đêm 1 & Đêm 2 (`totalDays: 2`)** trong [data/chapter2_deo_may.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/chapter2_deo_may.json) (23 mục JSON: 11 bưu phẩm Đêm 1 + 11 bưu phẩm Đêm 2 + 1 placeholder Đêm 3), **3 Bẫy Bản đồ** trên bản đồ sạch [ban_do_deo_may_1998.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/gemini-watermark-removed-5-images/ban_do_deo_may_1998.jpg), **3 Cụm Pinboard** (2/3 cụm giải được ngay ở Đêm 2), và âm thanh còi tàu 3 nhịp (`_playTrainWhistle()`); Đêm 3–4 đang tiếp tục triển khai theo [MASTER RULEBOOK.txt](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/C%E1%BB%91t%20truy%E1%BB%87n/MASTER%20RULEBOOK.txt).
 
 ---
 
@@ -15,9 +15,8 @@
 
 ---
 
-## 2. Cấu trúc Vertical Slice Đêm 1 (`19/11/1998`)
+## 2. Cấu trúc Đêm 1 (`19/11/1998` — 11 Bưu phẩm)
 
-### 9 Bưu phẩm trong Ca Đêm 1
 | ID | Loại & Niên đại | Nội dung chính | Công cụ & Manh mối |
 | :--- | :--- | :--- | :--- |
 | `c2_d1_ticket_intro` | Bưu thiếp (`1989`) | Vé tàu đêm số 04 ngày `12/12/1989` + lời cảnh báo viết chì than | `isPersonalMail` (Túi Cá Nhân) |
@@ -26,18 +25,45 @@
 | `c2_d1_bulletin_hung` | Tờ rơi (`1998`) | Bản tin kỷ luật **Lái tàu Trần Hùng** (cờ-lê dính dầu, rượu trắng, lời đe dọa) | *Red Herring* |
 | `c2_d1_postcard_passenger_1989` | Bưu thiếp (`1989`) | Hành khách toa 03 thấy bóng áo mưa chạy ra cần bẻ ghi lúc đồng hồ hiên ga chỉ `01:28` | **Kính lúp**: `01:20` niêm phong túi 04 tại Ga Đá Trắng → `c2_clue_clock_0128` |
 | `c2_d1_dispatch_xom_rung` | Tờ rơi (`1998`) | Phiếu tiếp tế khẩn cấp Xóm Rừng (tàu 06 bám đuôi tàu 04) | `c2_clue_xom_rung_supply` |
+| `c2_d1_weather_bulletin` | Tờ rơi (`1998`) | Bản tin rét đậm & sương muối 6–9°C của Đài Khí Tượng | *Tin thư đời sống* (Hộc Xóm Rừng) |
+| `c2_d1_postcard_canteen_1998` | Bưu thiếp (`1998`) | Bà Tư quán nước Ga Đá Trắng gửi gừng khô, chè mạn cho tổ trực đèo | *Tin thư đời sống* (Hộc Ga Đèo Mây) |
 | `c2_d1_env_manifest_1989` | Phong bì A (`1989`) | Phiếu ghép 06 toa đạt chuẩn (giấy đen bụi than, tem 100đ) | **Ấm nước + Kính lúp**: vết tẩy *"Toa số 7... Ký duyệt: H.V.K."* → `c2_clue_car7_1989` |
 | `c2_d1_env_report_2003` | Phong bì B (`2003`) | Trích lục sự cố 114/2003: `01:40` tàu 04 lao vào nhánh tránh cũ vùi lấp đội Lan Anh | **Kính lúp**: mã vạch `2003`, cháy xém → `c2_clue_crash_2003` |
-| `c2_d1_env_secret_khai_1998` | Phong bì C (`1998`) | Thư nặc danh đóng dấu **MẬT** gửi Hoàng Văn Khải | **X-Ray (`broken_lead_seal`)**: kẹp chì gãy + sơ đồ ta-luy (giới hạn 2 lượt hơi nước ép cất Ngăn kéo riêng) |
-
-### 3 Cụm Pinboard, Bản đồ & Âm thanh Chương 2
-- **Pinboard (Rule of Three):** `c2_cluster_12min` (*12 Phút Bị Đánh Cắp*), `c2_cluster_car7` (*Toa Số 7 Dưới Chân Ta-luy*), `c2_cluster_xom_rung` (*Nút Thắt Tuyến Tiếp Tế Xóm Rừng*). Ở Đêm 1, không cụm nào đủ 3 mảnh để đảm bảo chống đoán mò.
-- **Bản đồ Địa hình Đèo Mây 1998 (`viewBox="0 0 1000 562"`):** Sử dụng [Gemini_Generated_Image_y4bhcjy4bhcjy4bh.png](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/Gemini_Generated_Image_y4bhcjy4bhcjy4bh.png) với 5 hotspot (`ga_da_trang`, `ga_deo_may`, `nhanh_tranh_cu`, `xom_rung`, `benh_xa_thi_tran`). **Bẫy Bản đồ 1 (`connect`: `ga_da_trang` ↔ `ga_deo_may`):** `14 km` ở tốc độ tối đa `42 km/h` cần tối thiểu `20 phút` (`01:20 + 20p = 01:40 ≠ 01:28`), lật tẩy đồng hồ hiên ga bị chỉnh chậm 12 phút.
-- **Ảnh đính kèm thư & Âm thanh:** Tranh bút sáp bé An (`Gemini_Generated_Image_9ekka89ekka89ekk.png`) gắn vào `c2_d1_family_mai`; kẹp chì gãy & mảnh sơ đồ ta-luy (`Gemini_Generated_Image_rfn8r6rfn8r6rfn8.png`) gắn vào `c2_d1_env_secret_khai_1998`; `PostalAudioSynth` tự chuyển sang phát hồi còi tàu hỏa 3 nhịp (`_playTrainWhistle()`) trong nền đêm Đèo Mây.
+| `c2_d1_env_secret_khai_1998` | Phong bì C (`1998`) | Thư nặc danh đóng dấu **MẬT** gửi Hoàng Văn Khải | **X-Ray (`broken_lead_seal`)**: kẹp chì gãy + sơ đồ ta-luy (tùy chọn cất Ngăn kéo riêng) |
 
 ---
 
-## 3. Lộ trình tiếp theo (Đêm 2 – Đêm 4)
-1. **Đêm 2 (`20/11/1998`):** Mở tiếp hồ sơ *Bệnh Xá Thị Trấn — Hồ Sơ Lưu Trữ 12/1989* để tung cú *Double Bluff* (ngoại phạm giả của Hoàng Văn Khải) + Bẫy bản đồ 2.
-2. **Đêm 3 (`21/11/1998`):** Phản hồi nhánh theo `train04_warned` / `khai_exposed`, giải bài toán *Butterfly Guilt* giữa Chuyến tàu 04 và tàu tiếp tế 06 cho Xóm Rừng + Bẫy bản đồ 3–4.
-3. **Đêm 4 (`22/11/1998`):** Hồ sơ Tổng kết 4 mảnh, 4 kết cục Chương 2 và teaser Chương 3.
+## 3. Cấu trúc Đêm 2 (`20/11/1998` — 11 Bưu phẩm: Ngoại Phạm Giả & Ngã Rẽ Định Mệnh)
+
+| ID | Loại & Niên đại | Nội dung chính | Công cụ & Vai trò |
+| :--- | :--- | :--- | :--- |
+| `c2_d2_family_mai_short` | Bưu thiếp (`1998`) | Chị Mai gửi kèm cao dán giữ ấm, báo bé An đã bớt ho | `isFamilyMail`, `isPersonalMail` |
+| `c2_d2_hospital_alibi_1989` | Bưu thiếp (`1989`) | Trích lục bệnh án 418/89: Hoàng Văn Khải nhập viện lúc `23:30` (*Double Bluff*) | **Kính lúp**: vết cạo `02:30 → 23:30` + dấu tiếp nhận sau sự cố → `c2_clue_alibi_faked_1989` |
+| `c2_d2_locker_report_hung` | Tờ rơi (`1998`) | Biên bản khám tủ đồ Trần Hùng (sơ đồ `[H]`, cờ-lê dính bùn đỏ) | Đẩy mạnh nghi ngờ sang kẻ thế thân |
+| `c2_d2_inventory_4years` | Tờ rơi (`1998`) | Bảng kiểm kê thiết bị chòi trực 4 kỳ 1988–1991 | Kỳ bổ sung 12/1989 lộ chìa khóa lục giác đồng hồ tường & kẹp chì `04-89-HVK` → `c2_clue_clock_1998_d2` |
+| `c2_d2_drill_log_lan_anh` | Tờ rơi (`1998`) | Phiếu khoan địa chất Kỹ sư Lan Anh tại Vách Ta-luy Tây | Mũi khoan cách vỏ sắt ngầm **12 mét** (chống soft-lock) → `c2_clue_drill_12m_1998` |
+| `c2_d2_letter_co_thao` | Bưu thiếp (`1998`) | Thư cô giáo Thảo: 18 cháu nội trú & bé Mít sốt rét cạn dầu sưởi | Neo cảm xúc *Butterfly Guilt* → `c2_clue_xom_rung_thao_1998` |
+| `c2_d2_forestry_salary_slip` | Tờ rơi (`1998`) | Thông báo phụ cấp quý IV & kiểm tra mái tôn kho gạo Xóm Rừng | *Tin thư đời sống* (Hộc Xóm Rừng) |
+| `c2_d2_switch_lock_notice` | Tờ rơi (`1998`) | Thông báo khóa liên động ghi nhánh `Trạm Gác Đèo Mây (⊕)` lên Xóm Rừng | Chuẩn bị nền logic cứu Xóm Rừng Đêm 3 |
+| `c2_d2_env_hung_private` | Phong bì (`1998`) | Thư riêng em gái gửi Trần Hùng | **X-Ray (`medicine_vial`)**: đơn thuốc tim của mẹ già (bẫy tiết kiệm hơi nước) |
+| `c2_d2_env_warning_2003` | Phong bì (`2003`) | Thư đồng nghiệp sống sót liệt tay phải kể lại vụ sập `01:40` | **Hơi nước 1** + **Re-routing (`-15k`)** gửi Ga Đá Trắng → **`train04_warned = true`** (`c2_clue_warning_2003`) |
+| `c2_d2_env_inspector_1989` | Phong bì (`1989`) | Sổ tay Thanh tra 1989 + Tự khai Ông Ba Tín (giấu chìa khóa mở ghi ở kho Ga Đá Trắng) | **Hơi nước 2** + **Re-routing (`-15k`)** gửi Thanh tra TW → **`khai_exposed = true`** (`c2_clue_inspector_1989`) |
+
+---
+
+## 4. Bản Đồ Địa Hình 1998, Pinboard & Âm Thanh Chương 2
+
+* **Bản đồ Địa hình Đèo Mây 1998 (`viewBox="0 0 1000 562"`):** Sử dụng [ban_do_deo_may_1998.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/gemini-watermark-removed-5-images/ban_do_deo_may_1998.jpg) với 5 hotspot (`ga_da_trang`, `ga_deo_may`, `tram_gac_deo_may`, `xom_rung`, `nhanh_tranh_cu`):
+  1. **Bẫy 1 (`connect`: `ga_da_trang` ↔ `ga_deo_may`):** `14 km / 42 km/h = 20 phút` (`01:20 + 20p = 01:40 ≠ 01:28`) → lật tẩy đồng hồ chậm 12 phút.
+  2. **Bẫy 2 (`connect`: `ga_deo_may` ↔ `tram_gac_deo_may`):** Đường công vụ chỉ dẫn lên ngõ cụt Xóm Rừng; đường ray đơn về Ga Đá Trắng bị phong tỏa `23:00–01:40` → đập tan ngoại phạm `23:30` của Khải.
+  3. **Bẫy 3 (`circle`: `nhanh_tranh_cu`):** Khoanh vùng Vách Ta-luy Tây / Nhánh Tránh Cũ `[H]` — xác nhận nơi chôn xác Toa số 7 cách mũi khoan Lan Anh 12m.
+* **Pinboard (Rule of Three):**
+  * `c2_cluster_12min` (*12 Phút Bị Đánh Cắp*) & `c2_cluster_car7` (*Toa Số 7 Dưới Chân Ta-luy*) **giải mã được ngay cuối Đêm 2** (hỗ trợ `alt*ClueIds` chống soft-lock).
+  * `c2_cluster_xom_rung` (*Nút Thắt Tuyến Tiếp Tế Xóm Rừng*) còn khuyết mảnh Tương lai `2003` (`c2_clue_xom_rung_2003_d3`) sang Đêm 3.
+* **Ảnh đính kèm & Âm thanh:** Tranh bút sáp bé An (`watermark-removed-Gemini_Generated_Image_9ekka89ekka89ekk.png`) gắn vào `c2_d1_family_mai`; kẹp chì gãy & sơ đồ ta-luy (`watermark-removed-Gemini_Generated_Image_rfn8r6rfn8r6rfn8.png`) gắn vào `c2_d1_env_secret_khai_1998`; `PostalAudioSynth` phát hồi còi tàu hỏa 3 nhịp (`_playTrainWhistle()`).
+
+---
+
+## 5. Lộ trình tiếp theo (Đêm 3 – Đêm 4)
+1. **Đêm 3 (`21/11/1998`):** Phản hồi nhánh theo `train04_warned` / `khai_exposed`, tung Sóng phản hồi Tương lai `2003` từ Xóm Rừng và quyết định ẩn mở ghi độc lập cứu tàu tiếp tế số 06 (`xom_rung_supplied`).
+2. **Đêm 4 (`22/11/1998`):** Hồ sơ Tổng kết 4 mảnh, 4 kết cục Chương 2 và teaser Chương 3.

@@ -30,9 +30,12 @@ Mỗi ngày trực ca gồm **3 pha**:
    - Tự chọn **Đốt than sưởi ấm trạm (`20.000đ/đêm`)** hoặc tắt lò than chịu rét (phòng phủ sương, kính lúp rung, dấu mộc đóng lệch góc) để dồn tiền đạt mục tiêu **Quỹ gia đình (`40.000đ`)**.
 
 3. **Pha 3 — Bảng Điều Tra (Pinboard — Rule of Three):**
-   - Ghim các manh mối đã thu thập vào hồ sơ bí mật.
-   - **Quy tắc Bộ 3 (Anti-Brute-Force):** Không báo Đúng/Sai khi ghim 1 hoặc 2 mảnh. Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật, sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`.
+   - Ghim các manh mối đã thu thập vào hồ sơ bí mật (danh sách manh mối chia rõ 3 nhóm niên đại `Quá khứ` / `Hiện tại` / `Tương lai`, cột bên phải hiển thị tiến độ toàn bộ các hồ sơ đã giải mã & chưa khép).
+   - **Quy tắc Bộ 3 (Anti-Brute-Force):** Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật (bao gồm cả các manh mối thay thế hợp lệ trong `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds`), sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`. Nếu ghép đúng 2/3 mốc (`partialMatch`), hệ thống gợi ý mốc còn lệch để tránh trúc trắc khi giải mã cuối.
    - Khi một `State Flag` thay đổi dòng thời gian, các manh mối cũ bị vô hiệu hóa sẽ tự động **gạch đỏ / cập nhật ghi chú**.
+
+- **Rõ ràng hóa Quy ước Phân loại (`#routing-guide-note` & `#mail-era-routing-hint`):**
+  - Thư Quá khứ / Tương lai không có địa chỉ 1998 hiển thị gợi ý trực tiếp trên mặt thư, kết hợp bảng quy ước ở Hộc Thị Trấn (hiển thị mô tả thị trấn thay cho ID kỹ thuật thô).
 
 ---
 
@@ -53,7 +56,7 @@ Mỗi ngày trực ca gồm **3 pha**:
 
 Toàn bộ nội dung kịch bản tách khỏi code UI, quản lý qua 4 schema trong `schemas/` và được kiểm tra tự động bằng `validate_data.js`:
 - `schemas/letter.schema.json`: Định nghĩa bưu phẩm (`postcard`, `flyer`, `envelope`), thông tin mặt ngoài, bóng X-ray, `microClues` (Kính lúp vi chi tiết), `isFamilyMail`/`isPersonalMail`, nội dung ẩn & ảnh đính kèm, điều kiện `appearIf`, và `rerouteOptions`.
-- `schemas/pinboard.schema.json`: Định nghĩa các cụm suy luận 3 mảnh (`past`, `present`, `future`) và quy tắc `invalidatedByFlag`.
+- `schemas/pinboard.schema.json`: Định nghĩa các cụm suy luận 3 mảnh (`past`, `present`, `future`), các mảng manh mối thay thế hợp lệ (`altPastClueIds`, `altPresentClueIds`, `altFutureClueIds`) chống soft-lock, và quy tắc `invalidatedByFlag`.
 - `schemas/town-state.schema.json`: Định nghĩa thị trấn, các `State Flags` (2–3 biến boolean/thị trấn), hệ quả *Butterfly Guilt* chéo, và tham số kinh tế ngày (`dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `dailySteamLimit`, `maxPrivateDrawerItems`, `drawerOverflowPenalty`).
 - `schemas/map.schema.json`: Định nghĩa bản đồ địa hình (`image`, `viewBox`, `hotspots`, và các suy luận `deductions` dạng `connect` / `circle`).
 

@@ -2,7 +2,7 @@
 
 > **Bối cảnh:** Trạm Bưu Điện Liên Huyện — Ca trực đêm (15/11/1998 – 18/11/1998)
 > **Thị trấn chính:** Khu Mỏ Cũ *(phụ: Xóm Cảng — tạo hiệu ứng Butterfly Guilt; gia đình nhân vật chính ở quê: vợ chị Mai & con gái bé An)*
-> **Thời lượng:** 4 Ngày trực ca (42 bưu phẩm trong JSON gồm thư rẽ nhánh & 3 thư gia đình) | **3 State Flags** | **3 Cụm Pinboard** | **4 Bẫy Bản đồ** | **4 Kết cục**
+> **Thời lượng:** 4 Ngày trực ca (42 bưu phẩm trong JSON gồm thư rẽ nhánh & 3 thư gia đình) | **3 State Flags** | **3 Cụm Pinboard** *(hỗ trợ `altFutureClueIds` cho `cluster_dam_conspiracy` & gợi ý `partialMatch` 2/3 mốc)* | **4 Bẫy Bản đồ** | **4 Kết cục**
 
 ---
 
