@@ -1766,6 +1766,16 @@ body::after {
   border-bottom-color: #f3e6cc;
 }
 
+.intro-splash-disclaimer {
+  margin: 4px 0 0;
+  max-width: 540px;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  color: rgba(228, 213, 183, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
 .intro-card {
   width: 560px;
   max-width: 94vw;
@@ -1796,6 +1806,17 @@ body::after {
   border: 1px solid #cbb795;
   border-left: 3px solid var(--brass);
   padding: 12px 14px;
+  border-radius: 2px;
+}
+
+.intro-disclaimer {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #5c4936;
+  background: rgba(139, 98, 57, 0.08);
+  border: 1px dashed #cbb795;
+  padding: 8px 11px;
   border-radius: 2px;
 }
 

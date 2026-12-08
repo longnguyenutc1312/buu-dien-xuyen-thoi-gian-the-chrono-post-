@@ -102,3 +102,11 @@ Kết quả kỳ vọng: `ALL CHAPTER 1 ENGINE TESTS PASSED!`.
 | **4. Diegetic UI, Âm thanh & Fair-play** | Hoàn thành | Giao diện 1998, nhạc nền Noir + âm thanh môi trường, nâng cấp logic & tiền tệ 1998, đóng gói `dist/`. |
 | **5. Mở rộng Đa chương (10–14 ngày)** | Đang chuẩn bị | Thiết kế 3 thị trấn tiếp theo, nâng cấp Engine đa chương và cân bằng kinh tế dài ngày. |
 | **6. Lưu tiến độ & Blind Playtest** | Kế hoạch | Auto-save (`localStorage` + Save Code chống mất dữ liệu Safari ITP) và tối ưu phát hành. |
+
+---
+
+## Tuyên bố Miễn trừ Trách nhiệm (Disclaimer)
+
+*Bưu Điện Xuyên Thời Gian (The Chrono Post)* là một tác phẩm hư cấu. Mọi nhân vật, tổ chức, địa danh, dòng thời gian, tình tiết và nội dung thư từ xuất hiện trong trò chơi đều là sản phẩm sáng tạo của tác giả; mọi sự trùng hợp với thực tế (nếu có) hoàn toàn là ngẫu nhiên.
+
+Các nghiệp vụ, hành động của nhân vật trong game (bao gồm việc bóc mở, giữ lại hoặc chuyển hướng thư từ) chỉ phục vụ mục đích kể chuyện và giải đố, không đại diện cho quy trình thực tế của ngành bưu chính và không khuyến khích áp dụng ngoài đời thực.
