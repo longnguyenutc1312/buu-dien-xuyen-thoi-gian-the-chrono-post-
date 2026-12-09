@@ -49,7 +49,13 @@ function initKeyboardControls() {
       }
       if (isModalOpen("map-modal")) {
         e.preventDefault();
-        closeMapModal();
+        if (typeof state !== "undefined" && state.mapSelection) {
+          state.mapSelection = null;
+          if (typeof hideMapPreviewLine === "function") hideMapPreviewLine();
+          renderMapModal();
+        } else {
+          closeMapModal();
+        }
         return;
       }
       return;
@@ -75,7 +81,13 @@ function initKeyboardControls() {
     if (key === "m") {
       if (isModalOpen("map-modal")) {
         e.preventDefault();
-        closeMapModal();
+        if (typeof state !== "undefined" && state.mapSelection) {
+          state.mapSelection = null;
+          if (typeof hideMapPreviewLine === "function") hideMapPreviewLine();
+          renderMapModal();
+        } else {
+          closeMapModal();
+        }
         return;
       }
       if (!anyModalOpen()) {

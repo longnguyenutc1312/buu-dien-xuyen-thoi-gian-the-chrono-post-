@@ -37,7 +37,9 @@
           "target": { "type": "string" },
           "title": { "type": "string" },
           "summary": { "type": "string" },
-          "mapNote": { "type": "string" }
+          "mapNote": { "type": "string" },
+          "hint": { "type": "string" },
+          "hintDay": { "type": "integer", "minimum": 1 }
         },
         "additionalProperties": false
       }

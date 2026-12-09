@@ -788,9 +788,11 @@
           "ga_da_trang",
           "ga_deo_may"
         ],
-        "title": "Lật tẩy Bẫy Thời Gian 12 Phút (Km 0 -> Km 14)",
+        "title": "Lệch 12 phút trên tuyến Km 0 → Km 14",
         "summary": "Quãng đường 14 km với tốc độ tối đa 42 km/h đòi hỏi ít nhất 20 phút chạy tàu. Túi thư đóng ở Ga Đá Trắng lúc 01:20 thì tàu tới Ga Xép Đèo Mây không thể sớm hơn 01:40 — đồng hồ hiên ga chỉ 01:28 đã bị chỉnh chậm ít nhất 12 phút.",
-        "mapNote": "BẪY BẢN ĐỒ 1: 14 km / 42 km/h = tối thiểu 20 phút -> 01:20 + 20p = 01:40 ≠ 01:28 (Đồng hồ hiên ga chậm 12 phút)."
+        "mapNote": "BẪY BẢN ĐỒ 1: 14 km / 42 km/h = tối thiểu 20 phút -> 01:20 + 20p = 01:40 ≠ 01:28 (Đồng hồ hiên ga chậm 12 phút).",
+        "hintDay": 1,
+        "hint": "Túi thư niêm phong 01:20 ở Ga Đá Trắng, đồng hồ ga Đèo Mây chỉ 01:28. Tàu chạy kịp không?"
       },
       {
         "id": "c2_ded_alibi_road",
@@ -801,7 +803,9 @@
         ],
         "title": "Đập tan Ngoại phạm giả 23:30 (Đường công vụ ngõ cụt)",
         "summary": "Đường công vụ từ Ga Xép Đèo Mây qua Trạm Gác Đèo Mây chỉ dẫn ngược lên ngõ cụt Xóm Rừng; phía Tây Bắc là vách núi dựng đứng. Để về Bệnh Xá Thị Trấn chỉ có duy nhất đường ray đơn về Ga Đá Trắng (Km 0), nhưng tuyến bị phong tỏa 23:00–01:40 đón Tàu 04 — Khải chỉ có thể rời ga lúc 02:30 sau tai nạn!",
-        "mapNote": "BẪY BẢN ĐỒ 2: Đường công vụ lên Trạm Gác Đèo Mây vào ngõ cụt Xóm Rừng; ray đơn phong tỏa 23:00–01:40 -> Khải rời ga lúc 02:30 sau tai nạn."
+        "mapNote": "BẪY BẢN ĐỒ 2: Đường công vụ lên Trạm Gác Đèo Mây vào ngõ cụt Xóm Rừng; ray đơn phong tỏa 23:00–01:40 -> Khải rời ga lúc 02:30 sau tai nạn.",
+        "hintDay": 2,
+        "hint": "Khải khai nhập viện 23:30. Từ Ga Đèo Mây có đường nào rời đi lúc đó?"
       },
       {
         "id": "c2_ded_taluy_car7",
@@ -809,7 +813,9 @@
         "target": "nhanh_tranh_cu",
         "title": "Điểm mù Vách Ta-luy Tây / Nhánh Tránh Cũ [H]",
         "summary": "Vùng gạch chéo đỏ dưới chân Vách Ta-luy Tây chính là nơi chôn xác Toa số 7 năm 1989. Mũi khoan của Kỹ sư Lan Anh chỉ còn cách vỏ sắt 12 mét — vụ trật bánh 1998 nhằm chôn vùi vĩnh viễn mũi khoan địa chất.",
-        "mapNote": "BẪY BẢN ĐỒ 3: Chân Vách Ta-luy Tây / Nhánh Tránh Cũ [H] chôn xác Toa 7 (1989) cách mũi khoan Lan Anh 12m."
+        "mapNote": "BẪY BẢN ĐỒ 3: Chân Vách Ta-luy Tây / Nhánh Tránh Cũ [H] chôn xác Toa 7 (1989) cách mũi khoan Lan Anh 12m.",
+        "hintDay": 2,
+        "hint": "Mũi khoan Lan Anh cách vỏ sắt ngầm 12 m. Vỏ sắt đó nằm ở đâu?"
       }
     ]
   }

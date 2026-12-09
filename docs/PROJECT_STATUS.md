@@ -84,6 +84,10 @@
   - **Làm mượt Pinboard (`engine.js`, `js/ui-pinboard.js`, `schemas/pinboard.schema.json`):** Hỗ trợ `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds` (Chương 1 nhận thêm `clue_future_minh_regret` cho `cluster_dam_conspiracy`; Chương 2 giải được `c2_cluster_car7` bằng cả `c2_clue_drill_12m_1998` lẫn `c2_clue_seal_1998`), chia manh mối theo 3 nhóm niên đại, hiển thị trạng thái toàn bộ hồ sơ (đã giải mã / chưa khép), và phản hồi `partialMatch` khi ghép đúng 2/3 mốc.
   - **Kính Lúp:** Giữ nguyên cơ chế soi trực tiếp khung `[Soi Kính Lúp: ...]` cổ điển theo đúng lựa chọn của tác giả.
 - **Đồng bộ tiêu đề chuyển chương (2026-12-09):** Thêm `"title": "Chương 1: Khu Mỏ Cũ"` vào `campaign` trong `data/vertical_slice_khu_mo.json` để thông báo chuyển chương (cả màn hình bìa lẫn Dev Director `F2`) hiển thị `Đã chuyển sang Chương 1: Khu Mỏ Cũ.` đồng bộ với Chương 2 thay vì fallback về `"chapter_1"`.
+- **Nâng cấp UX Bản đồ & Hướng dẫn mở đầu (Laptop + Điện thoại, 2026-12-09):**
+  - Thêm `hint` + `hintDay` vào `schemas/map.schema.json` và 7 bẫy của Chương 1–2 (`getMapDeductionHints` trong `engine.js`), hiển thị câu hỏi nghi vấn theo đêm trong cột *Nghi vấn & Phát hiện* (dạng `<details>` thu gọn được).
+  - Nâng cấp `js/ui-map.js` & `styles.css`: khung hướng dẫn lần đầu mở bản đồ (`chronoPost.mapTutorialSeen` + nút `?`), nhãn tên địa điểm (hover/chọn trên laptop, luôn hiện trên cảm ứng), nét preview chạy theo con trỏ, nét sai rung và tự mờ sau 2,5 giây, hủy chọn bằng `Esc`/chạm vùng trống, tính lại vùng chạm tối thiểu `48px` theo kích thước hiển thị và modal toàn màn hình trên điện thoại (`≤ 720px`).
+  - Đổi nút chính ở màn hình Hoàn cảnh thành **Xem hướng dẫn nhanh →** và viết lại hướng dẫn thành 4 việc cốt lõi (gồm Bản đồ & Bảng Điều Tra). Đã đồng bộ sang `dist/`.
 - **Deploy:** Đã cập nhật docs ở `00a3a5b` trên `origin/main` (trước đó đã đồng bộ `dist/` tại `5c1b185` và `gh-pages` tại `a95fe4f`); cần đồng bộ lại `dist/` cho thay đổi `vertical_slice_khu_mo.json` trước lần deploy kế tiếp.
 
 ---

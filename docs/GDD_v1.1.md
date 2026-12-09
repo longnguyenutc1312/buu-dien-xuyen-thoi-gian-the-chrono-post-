@@ -16,7 +16,7 @@ Mỗi ngày trực ca gồm **3 pha**:
        1. **Đèn bàn (Lamp X-Ray):** Rê ánh sáng qua phong bì để thấy bóng mờ vật thể bên trong (chìa khóa, nửa tấm ảnh rách, lọ thuốc...) — tạo *Information Gap / Zeigarnik Effect*.
        2. **Kính lúp (Magnifier):** Bật/tắt để soi tem, dấu bưu điện, nét chữ và **vi chi tiết (`microClues`)** ẩn trên mặt ngoài/mép phong bì & nội dung thư (dấu mộc nhòe, vết tẩy xóa).
        3. **Ấm nước (Kettle Steam):** Giữ chuột (hoặc giữ phím `H`) hơ hơi nước để bóc trộm đọc nội dung bên trong. Giới hạn **2 lượt/ngày** (tài nguyên khan hiếm).
-   - **Bản Đồ Địa Hình & Bút Chì Đỏ:** Đối chiếu dấu mộc và lộ trình thực tế bằng cách nối 2 điểm hoặc khoanh tròn 1 điểm mù để lật tẩy bẫy địa lý.
+   - **Bản Đồ Địa Hình & Bút Chì Đỏ:** Đối chiếu dấu mộc và lộ trình thực tế bằng cách nối 2 điểm hoặc khoanh tròn 1 điểm mù để lật tẩy bẫy địa lý. Cột *Nghi vấn & Phát hiện* mở gợi ý theo từng đêm (`hint` / `hintDay` trong `schemas/map.schema.json`), kèm khung hướng dẫn lần đầu mở bản đồ, nhãn địa điểm, nét preview trên desktop, nét sai tự mờ và vùng chạm tối thiểu `48px` trên thiết bị cảm ứng.
    - Xử lý bưu phẩm:
      - Thả vào **Hộc Thị Trấn** (giao đúng địa chỉ ghi trên bì).
      - Dán **Nhãn Chuyển Hướng (`Re-routing Label`)** chọn đích danh người nhận ở hiện tại rồi thả vào hộc -> kích hoạt `State Flag` của thị trấn.

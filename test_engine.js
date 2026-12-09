@@ -209,6 +209,32 @@ const ch2Cluster2Alt = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clu
 ]);
 assert(ch2Cluster2Alt.matched && ch2Cluster2Alt.cluster.id === "c2_cluster_car7", "Chapter 2 Cluster 2 (Car 7) must solve via drill_12m_1998 without Envelope C");
 
+// 13. Map deduction hints (getMapDeductionHints)
+const ch1HintsDay1 = ChronoEngine.getMapDeductionHints(data.map.deductions, 1);
+assert.strictEqual(ch1HintsDay1.length, 4, "Chapter 1 must return 4 map deduction hints");
+assert.strictEqual(ch1HintsDay1[0].unlocked, true, "C1 Day 1 Trap 1 must be unlocked");
+assert(typeof ch1HintsDay1[0].hint === "string" && ch1HintsDay1[0].hint.length > 0, "C1 Day 1 Trap 1 must have non-empty hint");
+assert.strictEqual(ch1HintsDay1[1].unlocked, true, "C1 Day 1 Trap 2 must be unlocked");
+assert.strictEqual(ch1HintsDay1[2].unlocked, false, "C1 Day 1 Trap 3 (hintDay 2) must be locked");
+assert.strictEqual(ch1HintsDay1[2].hint, null, "Locked hint must be null");
+assert.strictEqual(ch1HintsDay1[3].unlocked, false, "C1 Day 1 Trap 4 (hintDay 3) must be locked");
+assert.strictEqual(ch1HintsDay1[3].hint, null, "Locked hint must be null");
+
+const ch1HintsDay3 = ChronoEngine.getMapDeductionHints(data.map.deductions, 3);
+assert(ch1HintsDay3.every((h) => h.unlocked && typeof h.hint === "string"), "C1 Day 3 must unlock all 4 map hints");
+
+const ch2HintsDay1 = ChronoEngine.getMapDeductionHints(ch2Data.map.deductions, 1);
+assert.strictEqual(ch2HintsDay1[0].unlocked, true, "C2 Day 1 Trap 1 must be unlocked");
+assert.strictEqual(ch2HintsDay1[1].unlocked, false, "C2 Day 1 Trap 2 must be locked");
+assert.strictEqual(ch2HintsDay1[2].unlocked, false, "C2 Day 1 Trap 3 must be locked");
+
+const ch2HintsDay2 = ChronoEngine.getMapDeductionHints(ch2Data.map.deductions, 2);
+assert(ch2HintsDay2.every((h) => h.unlocked && typeof h.hint === "string"), "C2 Day 2 must unlock all 3 map hints");
+
+const noHintTest = ChronoEngine.getMapDeductionHints([{ id: "no_hint", action: "circle" }], 5);
+assert.strictEqual(noHintTest[0].unlocked, false, "Deduction without hint must remain locked");
+assert.strictEqual(noHintTest[0].hint, null, "Deduction without hint must return null hint");
+
 const ch2Cluster2Seal = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
   "c2_clue_car7_1989",
   "c2_clue_seal_1998",

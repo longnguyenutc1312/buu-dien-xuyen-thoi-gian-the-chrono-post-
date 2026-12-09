@@ -1246,25 +1246,31 @@
           "cua_xa_3",
           "buu_dien"
         ],
-        "title": "Bẫy 1: Lộ trình bất khả thi (7 km trong 45 phút)",
+        "title": "Lộ trình bất khả thi (7 km trong 45 phút)",
         "summary": "Bờ Đông Cửa xả số 3 bị vách núi chặn kín. Đường đất vòng qua Cầu Hạ Lưu tới Trạm Bưu Điện dài 5 km + 2 km = 7 km — Cai Hùng không thể đi bộ trong 45 phút!",
-        "mapNote": "Bút chì đỏ: Bờ Đông Cửa xả số 3 không có đường; Cai Hùng nói dối về giờ đi bộ lúc 07:30."
+        "mapNote": "Bút chì đỏ: Bờ Đông Cửa xả số 3 không có đường; Cai Hùng nói dối về giờ đi bộ lúc 07:30.",
+        "hintDay": 1,
+        "hint": "Cai Hùng khai 07:30 đi bộ kiểm tra Cửa xả số 3 rồi gửi thiệp lúc 08:15. Quãng đường đó có đi bộ kịp không?"
       },
       {
         "id": "trap_2_warehouse_1992",
         "action": "circle",
         "target": "kho_bai_4",
-        "title": "Bẫy 2: Điểm mù [Khu Phố Cũ 1992]",
+        "title": "Điểm mù [Khu Phố Cũ 1992]",
         "summary": "Kho Bãi Số 4 (nơi giấu 300 tấn xi măng PC40) nằm trong ranh giới [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu, không phải rìa Đông Đường Bình Minh.",
-        "mapNote": "Bút chì đỏ: Kho Bãi Số 4 nằm trong [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu."
+        "mapNote": "Bút chì đỏ: Kho Bãi Số 4 nằm trong [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu.",
+        "hintDay": 1,
+        "hint": "Phiếu xuất kho 1992 ghi \"kho bãi số 4 – cuối Phố Đập Cũ\". Ngày nay nơi đó nằm ở đâu?"
       },
       {
         "id": "trap_3_escape_highway",
         "action": "circle",
         "target": "nga_ba_tinh_ly",
-        "title": "Bẫy 3: Tuyến thoát thân duy nhất bằng xe tải (21:30)",
+        "title": "Tuyến thoát thân bằng xe tải (21:30)",
         "summary": "Chỉ có Đường Bình Minh → Ngã Ba Tỉnh Lỵ (dấu vuông) là Đường nhựa 2 vạch đủ khổ cho xe tải thùng kín 3,5 tấn; nhánh xuống Bến Cá là đường đất/đê hẹp.",
-        "mapNote": "Bút chì đỏ: Chốt chặn hướng Ngã Ba Tỉnh Lỵ (Đường nhựa) — loại trừ hướng Bến Cá."
+        "mapNote": "Bút chì đỏ: Chốt chặn hướng Ngã Ba Tỉnh Lỵ (Đường nhựa) — loại trừ hướng Bến Cá.",
+        "hintDay": 2,
+        "hint": "Xe tải thùng kín 21:30 và chuyến ghe 22:00 — đâu mới là hướng thoát thật?"
       },
       {
         "id": "trap_4_high_road_meds",
@@ -1273,9 +1279,11 @@
           "nga_ba_tinh_ly",
           "xom_cang"
         ],
-        "title": "Bẫy 4: Tuyến đồi cao 6 km giao thuốc hỏa tốc",
+        "title": "Tuyến đồi cao 6 km giao thuốc hỏa tốc",
         "summary": "Nhánh 4 km qua đồng trũng bị ngập lụt. Xe bưu chính chở thuốc về Trạm Xá – Xóm Cảng bắt buộc vòng tuyến đồi cao 6 km từ Ngã Ba Tỉnh Lỵ.",
-        "mapNote": "Bút chì đỏ: Tuyến giao thuốc an toàn qua đồi cao phía Đông (6 km) tới Trạm Xá Xóm Cảng."
+        "mapNote": "Bút chì đỏ: Tuyến giao thuốc an toàn qua đồi cao phía Đông (6 km) tới Trạm Xá Xóm Cảng.",
+        "hintDay": 3,
+        "hint": "Đường 4 km đã ngập. Xe chở thuốc phải đi tuyến nào tới Trạm Xá?"
       }
     ]
   }
