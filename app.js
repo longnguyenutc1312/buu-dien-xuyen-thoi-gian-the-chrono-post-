@@ -105,7 +105,7 @@ const CHAPTERS = {
   chapter_2: {
     id: "chapter_2",
     dataPath: "data/chapter2_deo_may.json",
-    defaultSplashImage: "Model_Props 2D/gemini-watermark-removed-5-images/watermark-removed-Gemini_Generated_Image_xgvlajxgvlajxgvl.png"
+    defaultSplashImage: "Model_Props 2D/poster_chrono_post_1998_titled.jpg"
   }
 };
 

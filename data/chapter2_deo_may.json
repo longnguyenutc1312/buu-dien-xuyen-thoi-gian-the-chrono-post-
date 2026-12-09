@@ -9,7 +9,7 @@
     "month": 11,
     "year": 1998,
     "isVerticalSlice": true,
-    "splashImage": "Model_Props 2D/gemini-watermark-removed-5-images/watermark-removed-Gemini_Generated_Image_xgvlajxgvlajxgvl.png",
+    "splashImage": "Model_Props 2D/poster_chrono_post_1998_titled.jpg",
     "introKicker": "HỒ SƠ TIẾP NHẬN CA TRỰC · 19/11/1998",
     "introTitle": "Sương Mù Trên Đèo Mây",
     "introParagraphs": [
@@ -87,7 +87,8 @@
         "stampNote": "Tấm vé tàu hỏa cũ màu nâu xỉn in mực tím, mép dán phong bì đã bong sẵn một góc."
       },
       "body": {
-        "text": "TỔNG CÔNG TY ĐƯỜNG SẮT — GA ĐÁ TRẮNG -> GA CUỐI\nCHUYẾN TÀU ĐÊM SỐ 04 — NGÀY 12/12/1989\nTOA NGỒI CỨNG SỐ 03 — GIÁ VÉ: 1.200 ĐỒNG\n\n[Mặt sau viết bằng bút chì than, nét chữ nghiêng gấp]:\nChuyến tàu đêm số 04 tối 21/11 sẽ lặp lại đúng điểm gãy của mười hai tháng mười hai năm tám chín. Bóc túi thư đêm nay trước khi đồng hồ trạm gõ mười hai giờ."
+        "text": "TỔNG CÔNG TY ĐƯỜNG SẮT — GA ĐÁ TRẮNG -> GA CUỐI\nCHUYẾN TÀU ĐÊM SỐ 04 — NGÀY 12/12/1989\nTOA NGỒI CỨNG SỐ 03 — GIÁ VÉ: 1.200 ĐỒNG\n\n[Mặt sau viết bằng bút chì than, nét chữ nghiêng gấp]:\nChuyến tàu đêm số 04 tối 21/11 sẽ lặp lại đúng điểm gãy của mười hai tháng mười hai năm tám chín. Bóc túi thư đêm nay trước khi đồng hồ trạm gõ mười hai giờ.",
+        "attachmentImage": "Model_Props 2D/c2_d1_train04_ticket_1989.jpg"
       }
     },
     {
@@ -376,6 +377,7 @@
       "body": {
         "text": "TRÍCH LỤC BỆNH ÁN CẤP CỨU — SỐ 418/89\n\nHọ và tên bệnh nhân: Hoàng Văn Khải — Chức vụ: Trưởng ga Ga Xép Đèo Mây.\nThời gian nhập viện: 23:30 ngày 12/12/1989.\nChẩn đoán: Cơn đau dạ dày cấp, trụy mạch nhẹ.\nPhương tiện chuyển tuyến: Rời ga bằng đường công vụ / xe goòng máy đường sắt.\nTheo dõi tại phòng trực cấp cứu đến 07:00 ngày 13/12/1989. Đủ điều kiện xuất viện.\n\n(Ký tên: Y sĩ trực Nguyễn Văn Hòa)",
         "hiddenClueId": "c2_clue_alibi_faked_1989",
+        "attachmentImage": "Model_Props 2D/c2_d2_alibi_418_1989.jpg",
         "updatesMapNote": "1989: Bệnh án ghi Khải rời Ga Xép lúc 23:30 bằng đường công vụ / xe goòng máy về Bệnh Xá Thị Trấn — cần đối chiếu đường công vụ trên bản đồ."
       }
     },
@@ -411,7 +413,8 @@
       },
       "body": {
         "text": "BẢNG KIỂM KÊ THIẾT BỊ BÀN GIAO CHÒI TRỰC GA XÉP ĐÈO MÂY (1988 – 1991)\n\n• Kỳ kiểm kê tháng 12/1988: 02 đèn dầu bão, 04 tim bấc dự phòng, 02 bộ cờ đuôi nheo đỏ-vàng, 01 hộp phấn viết bảng, 01 chổi cước quét ghi, 01 sổ trực ban.\n• Kỳ kiểm kê tháng 12/1990: 02 đèn dầu bão, 04 tim bấc dự phòng, 02 bộ cờ đuôi nheo đỏ-vàng, 01 hộp phấn viết bảng, 01 chổi cước quét ghi, 01 sổ trực ban.\n• Kỳ kiểm kê tháng 12/1991: 02 đèn dầu bão, 03 tim bấc dự phòng, 02 bộ cờ đuôi nheo đỏ-vàng, 01 hộp phấn viết bảng, 01 chổi cước quét ghi, 01 sổ trực ban.\n• Kỳ kiểm kê bổ sung tháng 12/1989: 02 đèn dầu bão, 02 bộ cờ đuôi nheo, 01 sổ trực ban, 01 bộ kẹp chì niêm phong mã riêng 04-89-HVK, 01 chìa khóa lục giác mở mặt kính đồng hồ tường (bàn giao trực tiếp Trưởng ga giữ riêng), 01 đèn bão dự phòng.",
-        "hiddenClueId": "c2_clue_clock_1998_d2"
+        "hiddenClueId": "c2_clue_clock_1998_d2",
+        "attachmentImage": "Model_Props 2D/c2_d2_clock_key_seal.jpg"
       }
     },
     {
@@ -430,6 +433,7 @@
       "body": {
         "text": "PHIẾU BÁO TIẾN ĐỘ KHOAN THĂM DÒ — NGÀY 20/11/1998\n\nNgười lập: Kỹ sư Nguyễn Lan Anh — Vị trí lán trại: Chân Vách Ta-luy Tây (giáp Nhánh Tránh Cũ / Hầm [H]).\nMáy dò từ tính tại mũi khoan số 03 sáng nay vừa phát hiện một khối khung kim loại rỗng lớn (chiều dài ước tính hơn 12 mét) nằm vùi sâu trong lớp đất đá sạt lở cũ năm 1989, không có trong hồ sơ địa chất tuyến.\nMũi khoan hiện chỉ còn cách lớp vỏ sắt đúng 12 mét, dự kiến sẽ khoan chạm tới vật thể vào sáng ngày 22/11 để lấy mẫu xác minh.\n\nTái bút: Tối 19/11 khoảng 22:30, trực lán thấy có ánh đèn pin rọi sát miệng hố khoan nhưng người lạ đã bỏ chạy về phía đường ray khi chó trong lán sủa.",
         "hiddenClueId": "c2_clue_drill_12m_1998",
+        "attachmentImage": "Model_Props 2D/c2_d2_drill_12m_taluy.jpg",
         "updatesMapNote": "1998: Mũi khoan số 03 của Kỹ sư Lan Anh ở Vách Ta-luy Tây (giáp Nhánh Tránh Cũ [H]) còn cách khối khung sắt ngầm đúng 12 mét."
       }
     },
@@ -784,9 +788,11 @@
           "ga_da_trang",
           "ga_deo_may"
         ],
-        "title": "Lật tẩy Bẫy Thời Gian 12 Phút (Km 0 -> Km 14)",
+        "title": "Lệch 12 phút trên tuyến Km 0 → Km 14",
         "summary": "Quãng đường 14 km với tốc độ tối đa 42 km/h đòi hỏi ít nhất 20 phút chạy tàu. Túi thư đóng ở Ga Đá Trắng lúc 01:20 thì tàu tới Ga Xép Đèo Mây không thể sớm hơn 01:40 — đồng hồ hiên ga chỉ 01:28 đã bị chỉnh chậm ít nhất 12 phút.",
-        "mapNote": "BẪY BẢN ĐỒ 1: 14 km / 42 km/h = tối thiểu 20 phút -> 01:20 + 20p = 01:40 ≠ 01:28 (Đồng hồ hiên ga chậm 12 phút)."
+        "mapNote": "BẪY BẢN ĐỒ 1: 14 km / 42 km/h = tối thiểu 20 phút -> 01:20 + 20p = 01:40 ≠ 01:28 (Đồng hồ hiên ga chậm 12 phút).",
+        "hintDay": 1,
+        "hint": "Túi thư niêm phong 01:20 ở Ga Đá Trắng, đồng hồ ga Đèo Mây chỉ 01:28. Tàu chạy kịp không?"
       },
       {
         "id": "c2_ded_alibi_road",
@@ -797,7 +803,9 @@
         ],
         "title": "Đập tan Ngoại phạm giả 23:30 (Đường công vụ ngõ cụt)",
         "summary": "Đường công vụ từ Ga Xép Đèo Mây qua Trạm Gác Đèo Mây chỉ dẫn ngược lên ngõ cụt Xóm Rừng; phía Tây Bắc là vách núi dựng đứng. Để về Bệnh Xá Thị Trấn chỉ có duy nhất đường ray đơn về Ga Đá Trắng (Km 0), nhưng tuyến bị phong tỏa 23:00–01:40 đón Tàu 04 — Khải chỉ có thể rời ga lúc 02:30 sau tai nạn!",
-        "mapNote": "BẪY BẢN ĐỒ 2: Đường công vụ lên Trạm Gác Đèo Mây vào ngõ cụt Xóm Rừng; ray đơn phong tỏa 23:00–01:40 -> Khải rời ga lúc 02:30 sau tai nạn."
+        "mapNote": "BẪY BẢN ĐỒ 2: Đường công vụ lên Trạm Gác Đèo Mây vào ngõ cụt Xóm Rừng; ray đơn phong tỏa 23:00–01:40 -> Khải rời ga lúc 02:30 sau tai nạn.",
+        "hintDay": 2,
+        "hint": "Khải khai nhập viện 23:30. Từ Ga Đèo Mây có đường nào rời đi lúc đó?"
       },
       {
         "id": "c2_ded_taluy_car7",
@@ -805,7 +813,9 @@
         "target": "nhanh_tranh_cu",
         "title": "Điểm mù Vách Ta-luy Tây / Nhánh Tránh Cũ [H]",
         "summary": "Vùng gạch chéo đỏ dưới chân Vách Ta-luy Tây chính là nơi chôn xác Toa số 7 năm 1989. Mũi khoan của Kỹ sư Lan Anh chỉ còn cách vỏ sắt 12 mét — vụ trật bánh 1998 nhằm chôn vùi vĩnh viễn mũi khoan địa chất.",
-        "mapNote": "BẪY BẢN ĐỒ 3: Chân Vách Ta-luy Tây / Nhánh Tránh Cũ [H] chôn xác Toa 7 (1989) cách mũi khoan Lan Anh 12m."
+        "mapNote": "BẪY BẢN ĐỒ 3: Chân Vách Ta-luy Tây / Nhánh Tránh Cũ [H] chôn xác Toa 7 (1989) cách mũi khoan Lan Anh 12m.",
+        "hintDay": 2,
+        "hint": "Mũi khoan Lan Anh cách vỏ sắt ngầm 12 m. Vỏ sắt đó nằm ở đâu?"
       }
     ]
   }

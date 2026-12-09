@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207" />
-  <link rel="stylesheet" href="css/tactile-vfx.css" />
+  <link rel="stylesheet" href="styles.css?v=20261209" />
+  <link rel="stylesheet" href="css/tactile-vfx.css?v=20261209" />
 </head>
 <body>
   <!-- SVG Sprite 10 bóng mờ X-ray -->
@@ -395,6 +395,7 @@
         <div class="map-toolbar-actions">
           <button id="btn-map-circle" type="button" class="btn btn-warn" disabled>Khoanh tròn điểm chọn</button>
           <button id="btn-map-clear" type="button" class="btn">Xóa nét tạm</button>
+          <button id="btn-map-help" type="button" class="btn btn-mini" title="Xem hướng dẫn dùng Bản đồ">?</button>
         </div>
       </div>
 
@@ -404,10 +405,21 @@
         <div class="map-stage" id="map-stage">
           <img id="map-bg-img" src="Model_Props 2D/ban_do_dia_hinh_1998.jpg" alt="Bản đồ địa hình và tuyến bưu chính 1998" draggable="false" />
           <svg id="map-svg-overlay" class="map-svg-overlay" viewBox="0 0 2400 1792" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="map-tutorial-overlay" class="map-tutorial-overlay hidden" role="region" aria-label="Hướng dẫn dùng Bản đồ">
+            <h3>Cách dùng Bản Đồ &amp; Bút Chì Đỏ</h3>
+            <ul>
+              <li><strong>Nối lộ trình:</strong> <span class="map-verb">Bấm</span> điểm A → <span class="map-verb">Bấm</span> điểm B để kiểm tra khoảng cách/đường đi.</li>
+              <li><strong>Khoanh điểm mù:</strong> <span class="map-verb">Bấm</span> 1 điểm → bấm nút <em>Khoanh tròn điểm chọn</em> (hoặc bấm lại chính điểm đó).</li>
+            </ul>
+            <p class="map-tutorial-note">Xem cột <strong>Nghi vấn</strong> để biết cần kiểm chứng lời khai nào.</p>
+            <button id="btn-map-tutorial-ok" type="button" class="btn btn-primary">Đã hiểu</button>
+          </div>
         </div>
         <div class="map-deductions-side">
-          <h3>Phát hiện Địa hình (<span id="map-side-count">0</span>/4)</h3>
-          <div id="map-deductions-list" class="map-deductions-list"></div>
+          <details id="map-deductions-details" class="map-deductions-details" open>
+            <summary class="map-deductions-summary">Nghi vấn &amp; Phát hiện (<span id="map-side-count">0</span>/<span id="map-side-total">4</span>)</summary>
+            <div id="map-deductions-list" class="map-deductions-list"></div>
+          </details>
         </div>
       </div>
     </div>
@@ -446,8 +458,8 @@
           <strong>LƯU Ý HỒ SƠ:</strong> Toàn bộ tên riêng, địa danh (<em>Khu Mỏ Cũ, Xóm Cảng, Đèo Mây...</em>), sự kiện, dấu bưu điện và hoàn cảnh trong trò chơi đều là hư cấu phục vụ trải nghiệm trinh thám. Trò chơi không phản ánh hay nhắm tới bất kỳ cá nhân, cơ quan, địa phương hay sự kiện có thật nào.
         </p>
         <div class="modal-actions intro-actions">
-          <button id="btn-intro-next" type="button" class="btn">Xem Sổ Tay Chữ</button>
-          <button id="btn-story-start" type="button" class="btn btn-primary">Bắt đầu Ca trực →</button>
+          <button id="btn-intro-next" type="button" class="btn btn-primary">Xem hướng dẫn nhanh →</button>
+          <button id="btn-story-start" type="button" class="btn">Vào ca ngay</button>
         </div>
       </div>
 
@@ -455,9 +467,10 @@
         <div class="intro-kicker">SỔ TAY NGHIỆP VỤ BƯU TÁ</div>
         <h2>Hướng Dẫn Nhanh Trước Khi Vào Ca</h2>
         <ul class="intro-guide-list">
-          <li><strong>1. Đọc &amp; Giao thư:</strong> Kéo thư thường vào đúng hộc <em>Khu Mỏ Cũ</em> hoặc <em>Xóm Cảng</em> để nhận lương cuối ca.</li>
-          <li><strong>2. Soi dấu bất thường:</strong> Gặp thư có dấu năm lạ (<code>1992</code>, <code>2004</code>) hoặc lời khai mâu thuẫn, dùng <strong>X-ray / Kính lúp / Bản đồ</strong> để kiểm chứng và <strong>Ấm nước</strong> (2 lượt/đêm) để bóc kín.</li>
-          <li><strong>3. Chuyển hướng cứu người:</strong> Dán <strong>Nhãn Chuyển Hướng</strong> gửi thư tới người cần cảnh báo ở hiện tại (bị phạt <code>-15.000đ</code>/lần, nhưng có thể thay đổi tương lai).</li>
+          <li><strong>1. Kiểm tra thư:</strong> Dùng <strong>Đèn X-Ray</strong>, <strong>Kính lúp</strong> để soi dấu bất thường và <strong>Ấm nước</strong> (2 lượt/đêm) để bóc phong bì kín.</li>
+          <li><strong>2. Xử lý &amp; Chuyển hướng:</strong> Giao thư vào đúng hộc thị trấn, cất thư gia đình vào <strong>Túi cá nhân</strong>, hoặc dán <strong>Nhãn Chuyển Hướng</strong> (<code>-15.000đ</code>) để can thiệp tương lai.</li>
+          <li><strong>3. Kiểm chứng trên Bản đồ:</strong> Mở <strong>Bản Đồ</strong>, xem cột <em>Nghi vấn</em> rồi nối 2 điểm hoặc khoanh tròn 1 điểm bằng bút chì đỏ.</li>
+          <li><strong>4. Ghép hồ sơ vụ án:</strong> Mở <strong>Bảng Điều Tra</strong>, nối đủ 3 mảnh (<em>Quá khứ + Hiện tại + Tương lai</em>) để khóa chân tướng.</li>
         </ul>
         <details class="guide-shortcuts">
           <summary>Phím tắt điều khiển</summary>
@@ -485,15 +498,15 @@
     <p id="coach-callout-text" class="coach-callout-text"></p>
   </div>
 
-  <script src="engine.js?v=20261207"></script>
-  <script src="js/audio-synth.js?v=20261207"></script>
-  <script src="js/ui-ledger.js?v=20261207"></script>
-  <script src="js/ui-onboarding.js?v=20261207"></script>
-  <script src="js/ui-pinboard.js?v=20261207"></script>
-  <script src="js/ui-map.js?v=20261207"></script>
-  <script src="js/ui-keyboard.js?v=20261207"></script>
-  <script src="js/ui-dev.js?v=20261207"></script>
-  <script src="app.js?v=20261207"></script>
+  <script src="engine.js?v=20261209"></script>
+  <script src="js/audio-synth.js?v=20261209"></script>
+  <script src="js/ui-ledger.js?v=20261209"></script>
+  <script src="js/ui-onboarding.js?v=20261209"></script>
+  <script src="js/ui-pinboard.js?v=20261209"></script>
+  <script src="js/ui-map.js?v=20261209"></script>
+  <script src="js/ui-keyboard.js?v=20261209"></script>
+  <script src="js/ui-dev.js?v=20261209"></script>
+  <script src="app.js?v=20261209"></script>
   <script>
     (function () {
       const debugPanel = document.getElementById("debug-panel");

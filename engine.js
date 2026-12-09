@@ -232,6 +232,25 @@
     return { matched: false, deduction: null };
   }
 
+  function getMapDeductionHints(deductions, day) {
+    if (!Array.isArray(deductions)) {
+      return [];
+    }
+    const currentDay = Number.isFinite(Number(day)) ? Number(day) : 1;
+    return deductions.map((d) => {
+      const hintDay = d.hintDay ?? 1;
+      const hasHint = typeof d.hint === "string" && d.hint.length > 0;
+      const unlocked = hasHint && currentDay >= hintDay;
+      return {
+        id: d.id,
+        action: d.action,
+        unlocked,
+        hint: unlocked ? d.hint : null,
+        hintDay
+      };
+    });
+  }
+
   const SAVE_VERSION = 1;
   const SAVE_FIELDS = [
     "chapterId",
@@ -282,6 +301,7 @@
     getClueDisplayState,
     evaluatePinboardCluster,
     evaluateMapDeduction,
+    getMapDeductionHints,
     calculateShiftLedger,
     resolveFamilyOutcome,
     resolveChapter1Ending,
