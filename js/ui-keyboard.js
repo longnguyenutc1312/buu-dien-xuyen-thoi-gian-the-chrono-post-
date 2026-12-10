@@ -71,7 +71,7 @@ function initKeyboardControls() {
         closePinboard();
         return;
       }
-      if (!anyModalOpen()) {
+      if (!anyModalOpen() && (typeof isPinboardUnlocked !== "function" || isPinboardUnlocked())) {
         e.preventDefault();
         openPinboard();
         return;
@@ -90,7 +90,7 @@ function initKeyboardControls() {
         }
         return;
       }
-      if (!anyModalOpen()) {
+      if (!anyModalOpen() && (typeof isMapUnlocked !== "function" || isMapUnlocked())) {
         e.preventDefault();
         openMapModal();
         return;
@@ -141,7 +141,7 @@ function initKeyboardControls() {
       e.preventDefault();
       inspectMagnifier();
     } else if (key === "f") {
-      if (state.activeMail && (state.activeMail.itemType === "postcard" || state.activeMail.itemType === "flyer")) {
+      if (state.activeMail && (state.activeMail.itemType === "postcard" || state.activeMail.itemType === "flyer" || state.activeMail.freeOpen)) {
         e.preventDefault();
         flipPostcard();
       }

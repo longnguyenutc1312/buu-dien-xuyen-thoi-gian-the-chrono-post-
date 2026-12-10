@@ -46,6 +46,10 @@
       "type": "boolean",
       "description": "Đánh dấu thư cá nhân / nội bộ cất vào Túi Cá Nhân."
     },
+    "freeOpen": {
+      "type": "boolean",
+      "description": "Cho phép mở phong bì không tốn hơi nước (ví dụ: mép phong bì đã rách sẵn)."
+    },
     "microClues": {
       "type": "array",
       "description": "Các vi chi tiết ẩn trên mặt ngoài hoặc nội dung thư, soi bằng Kính lúp.",

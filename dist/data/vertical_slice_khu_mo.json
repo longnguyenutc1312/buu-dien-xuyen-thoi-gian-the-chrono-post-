@@ -23,6 +23,12 @@
         "name": "Xóm Cảng",
         "binColor": "#0369a1",
         "description": "Làng chài ven vịnh phụ thuộc vào nguồn thuốc men từ ngân sách tỉnh."
+      },
+      {
+        "id": "tuyen_tinh",
+        "name": "Tuyến Tỉnh / Ngoại Huyện",
+        "binColor": "#475569",
+        "description": "Chuyển tiếp thư gửi Tỉnh Lỵ, Sở/Ban ngành hoặc ngoài Khu Mỏ & Xóm Cảng."
       }
     ],
     "flags": {
@@ -46,96 +52,18 @@
   },
   "letters": [
     {
-      "id": "d1_post_street_1",
-      "day": 1,
-      "itemType": "postcard",
-      "era": "present",
-      "townId": "khu_mo",
-      "exterior": {
-        "senderName": "Bà Tư Tạp Hóa",
-        "recipientName": "Chú Ba Thợ Mỏ",
-        "addressText": "Số 12 Phố Đập Cũ, Khu Mỏ Cũ",
-        "postmarkYear": 1998,
-        "stampNote": "Tem phổ thông 1998, mực đóng dấu còn mới."
-      },
-      "body": {
-        "text": "Chú Ba nhớ ghé tiệm mới nhé, Phố Đập Cũ vừa đổi tên thành Đường Bình Minh tuần trước rồi! À, nghe đâu thằng Sáu thợ hàn mới bị ông Cai Hùng trừ lương vì tội say xỉn, sáng nay nó đi rêu rao khắp chợ chuyện nước rỉ dưới chân đập đấy.",
-        "updatesMapNote": "Phố Đập Cũ (cũ) -> Đường Bình Minh (1998)"
-      }
-    },
-    {
-      "id": "d1_flyer_directory",
-      "day": 1,
-      "itemType": "flyer",
-      "era": "present",
-      "townId": "khu_mo",
-      "exterior": {
-        "senderName": "Ủy Ban Thị Trấn",
-        "recipientName": "Cư dân Khu Mỏ Cũ",
-        "addressText": "Toàn khu vực Khu Mỏ Cũ",
-        "postmarkYear": 1998,
-        "stampNote": "Tờ rơi thông báo hành chính."
-      },
-      "body": {
-        "text": "THÔNG BÁO: Từ tháng 10/1998, Trạm Thủy Lợi chuyển về đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu). Kỹ sư trưởng mới nhậm chức là ông Trần Minh.",
-        "updatesMapNote": "Kỹ sư Trần Minh trực tại Trạm Thủy Lợi (Đường Bình Minh)",
-        "hiddenClueId": "clue_present_engineer_post"
-      }
-    },
-    {
-      "id": "d1_post_foreman_greeting",
-      "day": 1,
-      "itemType": "postcard",
-      "era": "present",
-      "townId": "khu_mo",
-      "exterior": {
-        "senderName": "Cai Mỏ Hùng",
-        "recipientName": "Kỹ sư Trần Minh",
-        "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
-        "postmarkYear": 1998,
-        "stampNote": "Thiệp chúc mừng giấy láng; dấu bưu điện ở góc phải bị nhòe mực nước mưa, mắt thường không đọc rõ giờ và tên trạm."
-      },
-      "body": {
-        "text": "Chú Minh mới về nhận công tác, mưa gió lạnh lẽo chú giữ sức khỏe. Sáng nay lúc 07:30 tôi đã trực tiếp đi bộ men theo bờ Đông lên kiểm tra Cửa xả số 3, thấy khô ráo an toàn rồi mới quay về Bưu Điện gửi thiệp chúc mừng chú lúc 08:15. Chiều rảnh ghé phòng trực làm chén trà nóng với tôi nhé!"
-      },
-      "microClues": [
-        {
-          "id": "mc_d1_greeting_stamp",
-          "surface": "exterior",
-          "targetLabel": "Dấu mộc nhòe mực mưa",
-          "revealedText": "08:15 — Trạm Bưu Điện Liên Huyện (15/11/1998)"
-        }
-      ]
-    },
-    {
-      "id": "d1_post_mine_rumor",
-      "day": 1,
-      "itemType": "postcard",
-      "era": "present",
-      "townId": "xom_cang",
-      "exterior": {
-        "senderName": "Anh Sáu Thợ Hàn",
-        "recipientName": "Vợ ở Xóm Cảng",
-        "addressText": "Bến Cá, Xóm Cảng",
-        "postmarkYear": 1998,
-        "stampNote": "Bưu thiếp nhàu góc, viết vội bằng bút bi xanh."
-      },
-      "body": {
-        "text": "Mấy hôm nay nước rỉ ra ở chân Cửa xả số 3 đục ngầu như nước phù sa, nhưng ông Cai Hùng cấm tiệt thợ thuyền bén mảng lại gần."
-      }
-    },
-    {
       "id": "d1_env_dam_report_2004",
       "day": 1,
       "itemType": "envelope",
       "era": "future",
       "townId": "khu_mo",
+      "freeOpen": true,
       "exterior": {
         "senderName": "Lưu trữ Bưu cục TW",
         "recipientName": "Kỹ sư Trần Minh",
         "addressText": "Trạm Thủy Lợi, Phố Đập Cũ, Khu Mỏ Cũ",
         "postmarkYear": 2004,
-        "stampNote": "Giấy trắng dày bất thường, mã vạch in laser lạ lẫm, tem mới chưa từng phát hành, góc bì ẩm lạnh mùi nước lũ.",
+        "stampNote": "Giấy trắng dày bất thường, mã vạch in laser lạ lẫm, mép phong bì đã rách sẵn do ẩm nước lũ (có thể mở đọc miễn phí).",
         "xrayObject": {
           "shapeId": "broken_blueprint",
           "hintText": "Bóng mờ của mảnh bản vẽ kỹ thuật có dấu X đỏ ở cửa xả."
@@ -153,6 +81,114 @@
           "revealedText": "Vân mã vạch in laser sắc nét chuẩn năm 2004 — không cần tốn hơi nước vẫn nhận ra bưu phẩm Tương Lai."
         }
       ]
+    },
+    {
+      "id": "d1_family_letter_1",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "isFamilyMail": true,
+      "exterior": {
+        "senderName": "Chị Mai & Bé An (Quê nhà — Huyện Bên)",
+        "recipientName": "Chồng — Nhân viên Trực Ca Đêm",
+        "addressText": "Trạm Bưu Điện Liên Huyện, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Phong bì giấy học sinh gấp tay, bên trong kẹp mảnh giấy vẽ nguệch ngoạc hình cái bưu điện có ống khói của bé An."
+      },
+      "body": {
+        "text": "Anh ơi, bé An ho mấy hôm nay mà áo bông cũ đã chật. Cuối đợt ca (sáng 18/11) ráng gửi về 40.000đ mua áo ấm, thuốc ho và đóng tiền học cho con; trực đêm nhớ giữ ấm nhé.",
+        "attachmentImage": "Model_Props 2D/be_an_drawing_1998.webp",
+        "attachmentCaption": "Tranh sáp màu của bé An vẽ trên vở ô ly gửi kèm theo thư."
+      },
+      "microClues": [
+        {
+          "id": "mc_d1_family_drawing",
+          "surface": "body",
+          "targetLabel": "Góc mảnh giấy vẽ của bé An",
+          "revealedText": "Nét bút sáp nguệch ngoạc: \"Bố ơi gửi áo ấm cho con nha\" — vẽ hình bố đứng cạnh lò than bưu điện."
+        }
+      ],
+      "isPersonalMail": true
+    },
+    {
+      "id": "d1_post_foreman_greeting",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Cai Mỏ Hùng",
+        "recipientName": "Kỹ sư Trần Minh",
+        "addressText": "Trạm Thủy Lợi, Đường Bình Minh, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Thiệp chúc mừng giấy láng; dấu bưu điện ở góc phải bị nhòe mực nước mưa, mắt thường không đọc rõ giờ và tên trạm."
+      },
+      "body": {
+        "text": "Chú Minh mới nhận việc giữ sức khỏe. Sáng nay lúc 07:30 tôi đi bộ men bờ Đông lên kiểm tra Cửa xả số 3, thấy khô ráo an toàn rồi quay về Bưu Điện gửi thiệp lúc 08:15; chiều ghé làm chén trà nóng nhé!"
+      },
+      "microClues": [
+        {
+          "id": "mc_d1_greeting_stamp",
+          "surface": "exterior",
+          "targetLabel": "Dấu mộc nhòe mực mưa",
+          "revealedText": "08:15 — Trạm Bưu Điện Liên Huyện (15/11/1998)"
+        }
+      ]
+    },
+    {
+      "id": "d1_post_street_1",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Bà Tư Tạp Hóa",
+        "recipientName": "Chú Ba Thợ Mỏ",
+        "addressText": "Số 12 Phố Đập Cũ, Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tem phổ thông 1998, mực đóng dấu còn mới."
+      },
+      "body": {
+        "text": "Phố Đập Cũ vừa đổi tên thành Đường Bình Minh tuần trước rồi chú Ba nhé! Nghe đâu thằng Sáu thợ hàn bị ông Cai Hùng trừ lương vì say xỉn nên rêu rao chuyện nước rỉ dưới chân đập.",
+        "updatesMapNote": "Phố Đập Cũ (cũ) -> Đường Bình Minh (1998)"
+      }
+    },
+    {
+      "id": "d1_flyer_directory",
+      "day": 1,
+      "itemType": "flyer",
+      "era": "present",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Ủy Ban Thị Trấn",
+        "recipientName": "Cư dân Khu Mỏ Cũ",
+        "addressText": "Toàn khu vực Khu Mỏ Cũ",
+        "postmarkYear": 1998,
+        "stampNote": "Tờ rơi thông báo hành chính."
+      },
+      "body": {
+        "text": "THÔNG BÁO: Trạm Thủy Lợi đặt tại đầu Tây Đường Bình Minh (sát Cầu Hạ Lưu), do Kỹ sư trưởng Trần Minh phụ trách.",
+        "updatesMapNote": "Kỹ sư Trần Minh trực tại Trạm Thủy Lợi (Đường Bình Minh)",
+        "hiddenClueId": "clue_present_engineer_post"
+      }
+    },
+    {
+      "id": "d1_post_mine_rumor",
+      "day": 1,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "xom_cang",
+      "exterior": {
+        "senderName": "Anh Sáu Thợ Hàn",
+        "recipientName": "Vợ ở Xóm Cảng",
+        "addressText": "Bến Cá, Xóm Cảng",
+        "postmarkYear": 1998,
+        "stampNote": "Bưu thiếp nhàu góc, viết vội bằng bút bi xanh."
+      },
+      "body": {
+        "text": "Nước rỉ ở chân Cửa xả số 3 đục ngầu phù sa, nhưng ông Cai Hùng cấm tiệt thợ thuyền lại gần."
+      }
     },
     {
       "id": "d1_env_past_cement_1992",
@@ -219,35 +255,6 @@
           "revealedText": "Vệt cồn y tế 1998 thấm nhẹ trên mép giấy kraft — công văn khẩn từ Trạm Xá/Sở Y Tế."
         }
       ]
-    },
-    {
-      "id": "d1_family_letter_1",
-      "day": 1,
-      "itemType": "postcard",
-      "era": "present",
-      "townId": "khu_mo",
-      "isFamilyMail": true,
-      "exterior": {
-        "senderName": "Chị Mai & Bé An (Quê nhà — Huyện Bên)",
-        "recipientName": "Chồng — Nhân viên Trực Ca Đêm",
-        "addressText": "Trạm Bưu Điện Liên Huyện, Khu Mỏ Cũ",
-        "postmarkYear": 1998,
-        "stampNote": "Phong bì giấy học sinh gấp tay, bên trong kẹp mảnh giấy vẽ nguệch ngoạc hình cái bưu điện có ống khói của bé An."
-      },
-      "body": {
-        "text": "Anh ơi, gió mùa về sớm quá, bé An ho kéo dài mấy hôm nay mà chiếc áo bông năm ngoái đã chật tay rồi. Em ở nhà xoay xở tạm, anh ráng giữ ấm khi trực đêm nhé. Cuối đợt ca (sáng 18/11) nếu tiện chuyến xe bưu chính thì gửi về cho mẹ con em 40.000đ để kịp mua áo bông mới, cắt thuốc ho và đóng tiền học kỳ cho con.",
-        "attachmentImage": "Model_Props 2D/be_an_drawing_1998.webp",
-        "attachmentCaption": "Tranh sáp màu của bé An vẽ trên vở ô ly gửi kèm theo thư."
-      },
-      "microClues": [
-        {
-          "id": "mc_d1_family_drawing",
-          "surface": "body",
-          "targetLabel": "Góc mảnh giấy vẽ của bé An",
-          "revealedText": "Nét bút sáp nguệch ngoạc: \"Bố ơi gửi áo ấm cho con nha\" — vẽ hình bố đứng cạnh lò than bưu điện."
-        }
-      ],
-      "isPersonalMail": true
     },
     {
       "id": "d2_post_three_clue_street",
@@ -412,7 +419,7 @@
       "day": 2,
       "itemType": "envelope",
       "era": "past",
-      "townId": "khu_mo",
+      "townId": "tuyen_tinh",
       "exterior": {
         "senderName": "Thư ký Công trường",
         "recipientName": "Thanh tra Tỉnh",
@@ -533,7 +540,7 @@
       "day": 3,
       "itemType": "envelope",
       "era": "present",
-      "townId": "xom_cang",
+      "townId": "tuyen_tinh",
       "appearIf": {
         "allFlagsTrue": [
           "dam_warned"
@@ -542,7 +549,7 @@
       "exterior": {
         "senderName": "Y sĩ Lan",
         "recipientName": "Sở Y Tế Tỉnh",
-        "addressText": "Trạm Xá Xóm Cảng",
+        "addressText": "Sở Y Tế Tỉnh (Gửi từ Trạm Xá Xóm Cảng)",
         "postmarkYear": 1998,
         "stampNote": "Phong bì viết tay nguệch ngoạc vội vã, trên giấy có vệt cồn y tế làm nhòe mực bi, dán tem khẩn.",
         "xrayObject": {
@@ -683,7 +690,7 @@
       "day": 3,
       "itemType": "envelope",
       "era": "present",
-      "townId": "xom_cang",
+      "townId": "tuyen_tinh",
       "appearIf": {
         "allFlagsTrue": [
           "dam_warned",
@@ -729,14 +736,15 @@
       },
       "body": {
         "text": "Gió bão bên ngoài đang giật rất mạnh, mái tôn kêu ầm ầm. Hết ca trực đêm nay hãy kiểm tra lại toàn bộ Bảng Điều Tra (Pinboard) trước khi bước vào rạng sáng 18/11."
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "d3_doc_road_flood_notice",
       "day": 3,
       "itemType": "postcard",
       "era": "present",
-      "townId": "xom_cang",
+      "townId": "khu_mo",
       "exterior": {
         "senderName": "Hạt Giao Thông Huyện",
         "recipientName": "Trạm Bưu Điện Liên Huyện",
@@ -747,14 +755,15 @@
       "body": {
         "text": "THÔNG BÁO PHÂN LUỒNG GIAO THÔNG ĐÊM BÃO: Nước sông hạ lưu dâng nhanh gây ngập sâu quá trục bánh xe trên toàn bộ nhánh đường đất 4 km qua vùng trũng ven sông xuống Bến Cá. Kể từ 19:00 hôm nay, nghiêm cấm mọi phương tiện đi vào tuyến này. Các chuyến xe bưu chính hoặc cứu trợ xuống Xóm Cảng bắt buộc xuất phát từ Ngã Ba Tỉnh Lỵ, vòng theo tuyến đường đồi cao 6 km phía Đông qua khu vực Trạm Xá.",
         "updatesMapNote": "Đêm 3: Nhánh đường đất 4 km đã ngập sâu — tuyến duy nhất xuống Xóm Cảng là đường đồi cao 6 km từ Ngã Ba Tỉnh Lỵ."
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "d3_post_batu_storm_rumor",
       "day": 3,
       "itemType": "postcard",
       "era": "present",
-      "townId": "khu_mo",
+      "townId": "tuyen_tinh",
       "exterior": {
         "senderName": "Bà Tư Tạp Hóa",
         "recipientName": "Chị Lan (Con gái trên tỉnh)",
@@ -789,7 +798,7 @@
       "day": 3,
       "itemType": "postcard",
       "era": "present",
-      "townId": "khu_mo",
+      "townId": "tuyen_tinh",
       "appearIf": {
         "allFlagsFalse": [
           "foreman_exposed"

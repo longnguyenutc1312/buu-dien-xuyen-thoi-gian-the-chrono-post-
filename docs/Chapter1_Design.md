@@ -37,8 +37,9 @@
 
 ### Ngày 1 — 15/11/1998: *Nhập ca, Dấu mộc & Ngoại quan 3 niên đại*
 
-* Đọc thư gia đình (chị Mai & bé An — cất vào Túi Cá Nhân), các thư mở (Bà Tư, Ủy Ban, thiệp Cai Hùng với dấu mộc `08:15` soi bằng Kính lúp, Anh Sáu Thợ Hàn).
-* Dùng **2 lượt hơi nước** chọn bóc 2 trong 3 phong bì kín: Hồ sơ 2004, Phiếu xuất kho 1992 (pơ-luya ố vàng, tem 400đ, bụi xi măng + Kính lúp soi bút chì tẩy mờ), Công văn Sở Y Tế (Quỹ Dự Phòng Thiên Tai Tỉnh).
+* **Cú móc 60 giây đầu (`freeOpen: true`):** Đặt **Hồ sơ sự cố 2004** (`d1_env_dam_report_2004`, mép phong bì rách sẵn do ẩm nước lũ nên mở đọc miễn phí không tốn hơi nước) ngay vị trí đầu tiên trên bàn, tiếp nối bằng thư bé An (`d1_family_letter_1`) và 4 thư mở đã cô đọng còn 2–3 câu trọng tâm (thiệp Cai Hùng với dấu mộc `08:15` soi bằng Kính lúp, Bà Tư, Ủy Ban, Anh Sáu Thợ Hàn).
+* **Phân tầng mở tính năng (*Progressive Disclosure*):** Đầu Đêm 1 ẩn **Bản Đồ**, **Bảng Điều Tra** và **Nhãn Chuyển Hướng**. **Bản Đồ** tự mở khóa ngay khi soi ra dấu mộc `08:15` (`mc_d1_greeting_stamp`) trên thiệp Cai Hùng; **Nhãn Chuyển Hướng** mở từ Đêm 2; **Bảng Điều Tra** mở khi có cặp manh mối Quá khứ – Tương lai (hoặc từ Đêm 3).
+* Dùng **2 lượt hơi nước** chọn bóc 2 phong bì kín còn lại: Phiếu xuất kho 1992 (pơ-luya ố vàng, tem 400đ, bụi xi măng + Kính lúp soi bút chì tẩy mờ) và Công văn Sở Y Tế (Quỹ Dự Phòng Thiên Tai Tỉnh).
 * Đối chiếu Bản đồ & Bút chì đỏ: **Bẫy 1** (bờ Đông vách núi chặn kín, đường đèo `7 km` bác bỏ lời khai đi bộ 45 phút) và **Bẫy 2** (khoanh `Kho Bãi Số 4` sát Cầu Hạ Lưu trong `[Khu Phố Cũ 1992]`).
 
 ### Ngày 2 — 16/11/1998: *Định giá Lòng tốt (Pricing Kindness) & Hướng tẩu thoát*

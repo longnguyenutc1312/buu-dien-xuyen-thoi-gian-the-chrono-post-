@@ -50,6 +50,12 @@
         "name": "Xóm Rừng",
         "binColor": "#15803d",
         "description": "Khu lâm trường cũ gồm 30 hộ công nhân và lớp nội trú 18 cháu nhỏ, phụ thuộc tuyến tiếp tế bám đuôi tàu 04."
+      },
+      {
+        "id": "tuyen_tinh",
+        "name": "Tuyến Ngoại Ga / Trung Ương",
+        "binColor": "#475569",
+        "description": "Chuyển tiếp thư gửi Thị trấn Đá Trắng, Ga Cuối, Thanh tra Trung ương hoặc ngoài Đèo Mây & Xóm Rừng."
       }
     ],
     "flags": {
@@ -151,7 +157,7 @@
       "day": 1,
       "itemType": "postcard",
       "era": "past",
-      "townId": "deo_may",
+      "townId": "tuyen_tinh",
       "microClues": [
         {
           "id": "mc_c2_d1_bag_time",
@@ -180,7 +186,7 @@
       "day": 1,
       "itemType": "flyer",
       "era": "present",
-      "townId": "xom_rung",
+      "townId": "deo_may",
       "exterior": {
         "senderName": "Trạm Quản Lý Lâm Trường Cũ — Xóm Rừng",
         "recipientName": "Ga Xép Đèo Mây & Đội Vận Tải Hàng Hóa",
@@ -273,7 +279,7 @@
       "day": 1,
       "itemType": "envelope",
       "era": "future",
-      "townId": "deo_may",
+      "townId": "tuyen_tinh",
       "microClues": [
         {
           "id": "mc_c2_d1_barcode_2003",
@@ -379,7 +385,8 @@
         "hiddenClueId": "c2_clue_alibi_faked_1989",
         "attachmentImage": "Model_Props 2D/c2_d2_alibi_418_1989.jpg",
         "updatesMapNote": "1989: Bệnh án ghi Khải rời Ga Xép lúc 23:30 bằng đường công vụ / xe goòng máy về Bệnh Xá Thị Trấn — cần đối chiếu đường công vụ trên bản đồ."
-      }
+      },
+      "isPersonalMail": true
     },
     {
       "id": "c2_d2_locker_report_hung",
@@ -459,7 +466,7 @@
       "day": 2,
       "itemType": "postcard",
       "era": "present",
-      "townId": "xom_rung",
+      "townId": "tuyen_tinh",
       "exterior": {
         "senderName": "Cô giáo Thảo — Khu Nội Trú Xóm Rừng",
         "recipientName": "Chị Liên (Thị trấn Đá Trắng)",
@@ -556,7 +563,7 @@
       "day": 2,
       "itemType": "envelope",
       "era": "past",
-      "townId": "deo_may",
+      "townId": "tuyen_tinh",
       "microClues": [
         {
           "id": "mc_c2_d2_inspector_seal",

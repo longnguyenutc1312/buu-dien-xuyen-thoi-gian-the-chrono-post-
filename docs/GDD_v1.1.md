@@ -34,8 +34,12 @@ Mỗi ngày trực ca gồm **3 pha**:
    - **Quy tắc Bộ 3 (Anti-Brute-Force):** Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật (bao gồm cả các manh mối thay thế hợp lệ trong `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds`), sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`. Nếu ghép đúng 2/3 mốc (`partialMatch`), hệ thống gợi ý mốc còn lệch để tránh trúc trắc khi giải mã cuối.
    - Khi một `State Flag` thay đổi dòng thời gian, các manh mối cũ bị vô hiệu hóa sẽ tự động **gạch đỏ / cập nhật ghi chú**.
 
-- **Rõ ràng hóa Quy ước Phân loại (`#routing-guide-note` & `#mail-era-routing-hint`):**
-  - Thư Quá khứ / Tương lai không có địa chỉ 1998 hiển thị gợi ý trực tiếp trên mặt thư, kết hợp bảng quy ước ở Hộc Thị Trấn (hiển thị mô tả thị trấn thay cho ID kỹ thuật thô).
+- **Tinh giản UX, Phân tầng Mở Tính Năng & Hướng dẫn Ngữ cảnh (cập nhật 12/2026):**
+  - **Vào thẳng Đêm 1:** Bấm *Bắt đầu Ca trực →* trên màn hình bìa sẽ vào ngay mặt bàn với lá thư đầu tiên đặt sẵn; phần hoàn cảnh, lưu ý hư cấu và bảng phím tắt gọn trong nút `?` trên HUD.
+  - **Trục Trái–Giữa–Phải gọn chữ:** `1. Khay Thư` (1 dòng trạng thái + Sổ Tay thu gọn `<details>`) → Mặt bàn kiểm tra (gỡ nút bấm trùng lặp với 3 thẻ công cụ, giữ tối đa 2 nút hành động ngữ cảnh & dấu mực đỏ `#mail-reroute-stamp`) → `3. Hộc Thị Trấn` & `Ngăn Kéo Riêng`. Sổ Chi Tiêu (`#ledger-modal`) dùng 2 thẻ radio song song (*Đốt than -20.000đ* / *Không đốt than 0đ*).
+  - **Progressive Disclosure:** Đêm 1 ẩn Bản Đồ (mở ngay khi soi ra dấu mộc bất thường `08:15` / `01:20`), ẩn Nhãn Chuyển Hướng (mở từ Đêm 2) và ẩn Bảng Điều Tra (mở khi có cặp manh mối Quá khứ – Tương lai hoặc sang Đêm 3).
+  - **One-Time Contextual Highlight (`chronoPost.tutorialSeen.v1`):** Tự phát sáng Đèn X-Ray → Mở đọc/Hơ nước → Hộc Thị Trấn khi lần đầu gặp thư lạ, và phát sáng nút Dán nhãn đúng 1 lần khi mở khóa Nhãn Chuyển Hướng từ Đêm 2.
+  - **Kính lúp & X-Ray chuẩn xác trên thư dài:** `#magnifier-lens` dùng `position: fixed` theo `clientX/Y`, dò `microClues` bằng `document.elementsFromPoint`, cộng `scrollTop`/`scrollLeft` vào lớp X-Ray và cập nhật ngay khi cuộn thư.
 
 ---
 

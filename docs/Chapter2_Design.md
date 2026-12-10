@@ -67,3 +67,5 @@
 ## 5. Lộ trình tiếp theo (Đêm 3 – Đêm 4)
 1. **Đêm 3 (`21/11/1998`):** Phản hồi nhánh theo `train04_warned` / `khai_exposed`, tung Sóng phản hồi Tương lai `2003` từ Xóm Rừng và quyết định ẩn mở ghi độc lập cứu tàu tiếp tế số 06 (`xom_rung_supplied`).
 2. **Đêm 4 (`22/11/1998`):** Hồ sơ Tổng kết 4 mảnh, 4 kết cục Chương 2 và teaser Chương 3.
+
+> **Cập nhật hệ thống UX (2026-12-10):** Chương 2 kế thừa đồng bộ toàn bộ nâng cấp UX mới — vào thẳng ca trực, phân tầng mở tính năng (`c2_mc_d1_stamp_0120` soi ra `01:20` mở khóa Bản Đồ ngay Đêm 1; Nhãn Chuyển Hướng mở ở Đêm 2; Pinboard mở khi có cặp Quá khứ – Tương lai), hướng dẫn 1 lần theo ngữ cảnh, kính lúp `position: fixed` chuẩn xác trên thư dài và Sổ Chi Tiêu 2 thẻ chọn than.

@@ -1,8 +1,8 @@
 # Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tóm Tắt Tiến Độ Dự Án
 
 > **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
-> **Cập nhật lần cuối:** 2026-12-09  
-> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Kiến trúc Multi-Chapter + Chương 2 Đêm 1 & Đêm 2 (*Ga Xép Đèo Mây*, 23 bưu phẩm, 3 Bẫy Bản đồ, 12 manh mối Pinboard) + Nâng cấp UX Phân loại & Pinboard + Dev Director (`F2`)**. Đang chuyển sang hoàn thiện **Đêm 3–4 của Chương 2** (**Giai đoạn 5**).
+> **Cập nhật lần cuối:** 2026-12-10  
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Kiến trúc Multi-Chapter + Chương 2 Đêm 1 & Đêm 2 (*Ga Xép Đèo Mây*, 23 bưu phẩm, 3 Bẫy Bản đồ, 12 manh mối Pinboard) + Tái cấu trúc UX, Nhịp Mở Tính Năng, Cú Móc Đêm 1 & Vá Lỗi Kính Lúp trên Thư Dài + Dev Director (`F2`)**. Đang chuyển sang hoàn thiện **Đêm 3–4 của Chương 2** (**Giai đoạn 5**).
 
 ---
 
@@ -90,6 +90,13 @@
   - Đổi nút chính ở màn hình Hoàn cảnh thành **Xem hướng dẫn nhanh →** và viết lại hướng dẫn thành 4 việc cốt lõi (gồm Bản đồ & Bảng Điều Tra). Đã đồng bộ sang `dist/`.
 - **Deploy:** Đã cập nhật docs ở `00a3a5b` trên `origin/main` (trước đó đã đồng bộ `dist/` tại `5c1b185` và `gh-pages` tại `a95fe4f`); cần đồng bộ lại `dist/` cho thay đổi `vertical_slice_khu_mo.json` trước lần deploy kế tiếp.
 
+### 2026-12-10 — Tái cấu trúc UX, Nhịp Mở Tính Năng, Cú Móc Đêm 1 & Sửa Lỗi Kính Lúp
+- **Cú móc 60 giây đầu Đêm 1 (`schemas/letter.schema.json`, `data/vertical_slice_khu_mo.json`):** Thêm thuộc tính `freeOpen` vào schema; đưa `d1_env_dam_report_2004` (`freeOpen: true` — mép phong bì rách sẵn mở miễn phí) lên vị trí đầu tiên của Đêm 1, theo sau là thư bé An (`d1_family_letter_1`) và 4 thư mở đã cô đọng còn 2–3 câu trọng tâm.
+- **Phân tầng mở tính năng (*Progressive Disclosure* — `app.js`, `js/ui-ledger.js`, `js/ui-keyboard.js`):** Bổ sung `isMapUnlocked()`, `isRerouteUnlocked()`, `isPinboardUnlocked()` — đầu Đêm 1 ẩn Bản Đồ (mở khi soi dấu mộc `08:15` / `01:20` hoặc sang Đêm 2), ẩn Nhãn Chuyển Hướng (mở từ Đêm 2), ẩn Pinboard (mở khi có cặp manh mối Quá khứ – Tương lai ở Đêm 2 hoặc sang Đêm 3); đồng bộ khóa phím tắt `M`/`P`.
+- **Hướng dẫn một lần theo ngữ cảnh (`js/ui-onboarding.js`):** Lưu trạng thái `chronoPost.tutorialSeen.v1` (`{ timeMail, reroute }`), phát sáng Đèn X-Ray → Mở đọc/Ấm nước → Hộc Thị Trấn khi gặp thư lạ đầu tiên (làm mờ nhẹ vùng không liên quan qua `.workspace.has-coach-focus`), và phát sáng nút Dán nhãn đúng 1 lần khi mở khóa Nhãn Chuyển Hướng từ Đêm 2.
+- **Tinh giản giao diện & vào thẳng Ca 1 (`index.html`, `styles.css`):** Nút **Bắt đầu Ca trực →** vào thẳng Đêm 1 với lá thư 2004 đặt sẵn trên bàn; gom hoàn cảnh/lưu ý/phím tắt vào nút `?`; sắp xếp trục `1. Khay Thư` (`#tray-status-line` + `<details id="notebook-details">`) → Mặt bàn (gỡ 3 nút trùng lặp `#btn-inspect-lamp`, `#btn-inspect-mag`, `#btn-steam-hold`, thêm `#magnifier-state-pill` & dấu mực đỏ `#mail-reroute-stamp`) → `3. Hộc Thị Trấn` & `Ngăn Kéo Riêng`; Sổ Chi Tiêu (`#ledger-modal`) dùng 2 thẻ radio song song chọn đốt than.
+- **Sửa lỗi Kính Lúp & X-Ray trên thư dài (`index.html`, `app.js`, `styles.css`):** Chuyển `#magnifier-lens` sang `position: fixed` bám trực tiếp `clientX/Y`, dò `microClues` bằng `document.elementsFromPoint`, cộng `scrollLeft`/`scrollTop` cho `--xray-x`/`--xray-y`, tắt xoay `-0.6deg` khi mở thân thư/bật kính lúp, và gắn listener `scroll` trên `#active-mail-card`. Đã đồng bộ 8 file sửa đổi sang `dist/`.
+
 ---
 
 ## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`
@@ -114,9 +121,9 @@
 ---
 
 ## 4. Kết quả Kiểm thử gần nhất
-- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js` (bao gồm `js/ui-dev.js`, `js/ui-pinboard.js`, `js/ui-ledger.js`), `validate_data.js`, `test_engine.js`: **Pass (exit code 0)**.
-- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **PASS** cả `data/vertical_slice_khu_mo.json` và `data/chapter2_deo_may.json` (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`, exit code 0).
-- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!`** (exit code 0 — bao gồm test Đêm 1–2 Chương 2, 3 Bẫy Bản đồ Chương 2, Pinboard `alt*ClueIds` & `partialMatch`, và Save Snapshot Đêm 2).
+- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js` (bao gồm `js/ui-dev.js`, `js/ui-pinboard.js`, `js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-keyboard.js`), `validate_data.js`, `test_engine.js`: **Pass (exit code 0)** (2026-12-10).
+- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **PASS** cả `data/vertical_slice_khu_mo.json` và `data/chapter2_deo_may.json` (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`, exit code 0) (2026-12-10).
+- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!`** (exit code 0 — bao gồm test Đêm 1–2 Chương 2, 3 Bẫy Bản đồ Chương 2, Pinboard `alt*ClueIds` & `partialMatch`, và Save Snapshot Đêm 2) (2026-12-10).
 
 ---
 
@@ -126,7 +133,7 @@
 ```powershell
 python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
 ```
-Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Tiếp nhận Ca trực →** (hoặc **Bỏ qua hướng dẫn**).
+Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Bắt đầu Ca trực →** (hoặc **Tiếp tục Đêm N →** nếu đã có save).
 
 ### Việc tiếp theo (Giai đoạn 5 & 6)
 1. **Giai đoạn 5:** Hoàn thiện **Đêm 3–4 của Chương 2** (*Ga Xép Đèo Mây*), sau đó thiết kế & viết JSON kịch bản cho các chương tiếp theo, cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.

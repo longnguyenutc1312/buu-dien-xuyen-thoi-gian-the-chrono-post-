@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209" />
-  <link rel="stylesheet" href="css/tactile-vfx.css?v=20261209" />
+  <link rel="stylesheet" href="styles.css?v=20261210" />
+  <link rel="stylesheet" href="css/tactile-vfx.css?v=20261210" />
 </head>
 <body>
   <!-- SVG Sprite 10 bóng mờ X-ray -->
@@ -139,7 +139,7 @@
       </div>
     </div>
     <div class="hud-actions">
-      <button id="btn-open-guide" type="button" class="btn"><svg class="btn-svg-icon" aria-hidden="true"><use href="#icon-guide"/></svg> Hướng dẫn</button>
+      <button id="btn-open-guide" type="button" class="btn btn-mini" title="Hướng dẫn &amp; Phím tắt" aria-label="Hướng dẫn và phím tắt">?</button>
       <button id="btn-toggle-ambience" class="btn">Âm thanh: Tắt</button>
       <button id="btn-open-map" type="button" class="btn"><svg class="btn-svg-icon" aria-hidden="true"><use href="#icon-map"/></svg> Bản Đồ (<span id="map-deduction-count">0</span>/4)</button>
       <button id="btn-open-pinboard" type="button" class="btn"><svg class="btn-svg-icon" aria-hidden="true"><use href="#icon-pinboard"/></svg> Bảng Điều Tra (<span id="solved-count">0</span>)</button>
@@ -151,13 +151,13 @@
     <!-- Cột trái: Bao tải & Sổ tay -->
     <section class="panel panel-left">
       <div class="box tray-box">
-        <h2>1. Khay Thư Ca Trực <span class="tray-count-pill">(<strong id="sack-count">0</strong>)</span></h2>
-        <p class="tray-mission-banner">🎯 <strong>Nhiệm vụ ca trực:</strong> Phân loại &amp; giao thư đúng hộc thị trấn. Khi phát hiện <strong>thư xuyên thời gian</strong> báo trước thảm họa, hãy soi manh mối và <strong>dán nhãn chuyển hướng</strong> để cứu người — nhưng phải giữ đủ tiền đốt than và gửi về cho bé An.</p>
+        <h2>1. Khay Thư <span class="tray-count-pill">(<strong id="sack-count">0</strong>)</span></h2>
+        <p id="tray-status-line" class="tray-status-line">Ca 1 · Còn lại: 0 thư · Hơi nước: 2/2</p>
         <ul id="mail-tray-list" class="tray-list"></ul>
       </div>
 
-      <div class="box notebook-box">
-        <h2>Sổ Tay Địa Lý & Manh Mối</h2>
+      <details id="notebook-details" class="box notebook-box">
+        <summary class="notebook-summary">Sổ Tay &amp; Manh Mối (<span id="notebook-clue-count">0</span>)</summary>
         <div class="notebook-pages">
           <div class="notes-block">
             <div class="notes-head-row">
@@ -175,7 +175,7 @@
             </ul>
           </div>
         </div>
-      </div>
+      </details>
 
       <div id="debug-panel" class="box debug-box hidden">
         <h2>Dev Director · Nhảy cóc &amp; Kết cục (F2)</h2>
@@ -204,7 +204,7 @@
             <span class="tool-icon" aria-hidden="true">
               <svg class="tool-svg-icon" viewBox="0 0 512 512"><use href="#icon-magnifier"/></svg>
             </span>
-            <div class="tool-title">KÍNH LÚP <span class="tool-tag">VI CHI TIẾT</span> <img class="keycap-icon" src="assets/keys/key-k-outlined.png" alt="Phím K" /></div>
+            <div class="tool-title">KÍNH LÚP <span class="tool-tag">VI CHI TIẾT</span> <span id="magnifier-state-pill" class="tool-state-pill">TẮT</span> <img class="keycap-icon" src="assets/keys/key-k-outlined.png" alt="Phím K" /></div>
           </div>
           <div id="magnifier-output" class="tool-desc" aria-live="polite"></div>
         </div>
@@ -231,9 +231,7 @@
         </div>
         <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
         <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
-          <div id="magnifier-lens" class="magnifier-lens hidden" aria-hidden="true">
-            <span class="magnifier-lens-tag">2.5×</span>
-          </div>
+          <div id="mail-reroute-stamp" class="mail-reroute-stamp hidden" aria-hidden="true">ĐÃ CHUYỂN HƯỚNG</div>
           <div class="mail-postage-decor" aria-hidden="true">
             <svg viewBox="0 0 110 64" width="110" height="64">
               <!-- Dấu bưu điện tròn mờ -->
@@ -259,7 +257,6 @@
           <div class="mail-header">
             <span id="mail-type-badge" class="badge">PHONG BÌ</span>
             <span id="mail-era-badge" class="badge">TƯƠNG LAI</span>
-            <span id="mail-reroute-badge" class="badge badge-warn hidden">ĐÃ DÁN NHÃN CHUYỂN HƯỚNG</span>
           </div>
           <div class="mail-meta">
             <div><strong>Từ:</strong> <span id="mail-sender"></span></div>
@@ -267,8 +264,6 @@
             <div><strong>Địa chỉ:</strong> <span id="mail-address"></span></div>
             <div><strong>Dấu năm:</strong> <span id="mail-year"></span></div>
           </div>
-
-          <div id="mail-era-routing-hint" class="mail-era-routing-hint hidden"></div>
 
           <div id="xray-preview" class="xray-preview hidden">
             <div id="xray-svg-wrap" class="xray-svg-wrap"></div>
@@ -288,10 +283,7 @@
 
           <div class="mail-actions">
             <button id="btn-flip-postcard" class="btn hidden">Lật mặt sau (Miễn phí)</button>
-            <button id="btn-keep-personal" class="btn btn-primary hidden">Đã đọc — Cất vào Túi Cá Nhân</button>
-            <button id="btn-inspect-lamp" class="btn">Soi Đèn Bàn</button>
-            <button id="btn-inspect-mag" class="btn">Kính Lúp: Tắt</button>
-            <button id="btn-steam-hold" class="btn btn-warn">Giữ để Hơ Nước</button>
+            <button id="btn-keep-personal" class="btn btn-primary hidden">Cất Túi Cá Nhân</button>
           </div>
 
           <div id="reroute-panel" class="reroute-panel hidden">
@@ -308,16 +300,13 @@
     <!-- Cột phải: Hộc phân loại & Ngăn kéo riêng -->
     <section class="panel panel-right">
       <div class="box pigeonhole-box">
-        <h2>2. Hộc Thị Trấn</h2>
-        <p id="routing-guide-note" class="routing-guide-note">
-          <strong>Quy ước ca đêm:</strong> Thư 1998 giao đúng thị trấn. Thư Quá khứ / Tương lai không có địa chỉ hiện tại → xếp vào hộc thị trấn liên quan vụ việc, dán Nhãn Chuyển Hướng để can thiệp, hoặc cất Ngăn Kéo Riêng (tối đa 2) để giữ lại.
-        </p>
+        <h2>3. Hộc Phân Tuyến</h2>
         <div id="town-bins" class="bins-list"></div>
       </div>
 
       <div class="box drawer-box">
-        <h2>3. Ngăn Kéo Riêng (Tối đa 2)</h2>
-        <p class="muted">Giữ thư qua đêm. Quá 2 thư bị phạt -30.000đ.</p>
+        <h2>Ngăn Kéo Riêng (Tối đa 2)</h2>
+        <p class="muted">Giữ qua đêm · Quá 2 bị phạt -30.000đ.</p>
         <div id="zone-drawer" class="drop-zone" tabindex="0" role="button" aria-label="Cất thư vào Ngăn Kéo Riêng qua đêm (phím D)">Thả vào đây để giữ qua đêm</div>
         <button id="btn-store-drawer" class="btn" disabled>Cất vào Ngăn kéo</button>
         <ul id="drawer-list" class="drawer-list"></ul>
@@ -332,10 +321,18 @@
       <h2>Sổ Chi Tiêu Ca Đêm — Ngày <span id="ledger-day">1</span></h2>
       <div id="ledger-shift-report" class="ledger-shift-report"></div>
       <div id="ledger-coal-choice-box" class="ledger-coal-choice">
-        <label class="coal-toggle-label">
-          <input type="checkbox" id="chk-coal-tonight" checked />
-          <span><strong>Đốt lò than giữ ấm ca này (-20.000đ)</strong> — Bỏ chọn để tắt lò than (0đ), tiết kiệm tiền gửi về quê nhưng ca sau tay run &amp; phòng lạnh cóng.</span>
-        </label>
+        <div class="coal-choice-grid" role="radiogroup" aria-label="Chọn đốt lò than sưởi ấm">
+          <label class="coal-choice-card is-warm">
+            <input type="radio" name="coal-choice" id="radio-coal-on" value="on" checked />
+            <strong>🔥 Đốt than (-20.000đ)</strong>
+            <span>Giữ ấm đêm sau</span>
+          </label>
+          <label class="coal-choice-card is-cold">
+            <input type="radio" name="coal-choice" id="radio-coal-off" value="off" />
+            <strong>❄️ Không đốt than (0đ)</strong>
+            <span>Đêm sau lạnh, tay run</span>
+          </label>
+        </div>
       </div>
       <div id="ledger-lines" class="ledger-lines"></div>
       <div class="ledger-total">Ngân quỹ hiện tại: <strong id="ledger-balance">0đ</strong> · Quỹ bé An: <strong id="ledger-family">0đ / 40.000đ</strong></div>
@@ -434,12 +431,8 @@
       </div>
       <div class="intro-splash-actions">
         <button id="btn-splash-continue" type="button" class="btn btn-primary btn-splash-main hidden">Tiếp tục ca trước →</button>
-        <button id="btn-splash-next" type="button" class="btn btn-primary btn-splash-main">Tiếp nhận Ca trực →</button>
-        <button id="btn-splash-skip" type="button" class="btn btn-splash-skip">Bỏ qua hướng dẫn</button>
+        <button id="btn-splash-next" type="button" class="btn btn-primary btn-splash-main">Bắt đầu Ca trực →</button>
       </div>
-      <p class="intro-splash-disclaimer">
-        Mọi nhân vật, địa danh, sự kiện và nội dung thư từ trong trò chơi đều là sản phẩm hư cấu. Mọi sự trùng hợp (nếu có) với thực tế đều chỉ là ngẫu nhiên.
-      </p>
       <div class="intro-splash-credit">
         Tác giả: <a href="https://www.threads.net/@tlong_1312" target="_blank" rel="noopener noreferrer">@tlong_1312</a>
       </div>
@@ -484,6 +477,11 @@
     </div>
   </div>
 
+  <!-- Magnifier Lens (Fixed viewport overlay) -->
+  <div id="magnifier-lens" class="magnifier-lens hidden" aria-hidden="true">
+    <span class="magnifier-lens-tag">2.5×</span>
+  </div>
+
   <!-- Action Feedback Toast -->
   <div id="action-toast" class="action-toast hidden" role="status" aria-live="polite"></div>
 
@@ -491,22 +489,22 @@
   <div id="coach-callout" class="coach-callout hidden" role="status" aria-live="polite">
     <div class="coach-callout-arrow" aria-hidden="true"></div>
     <div class="coach-callout-head">
-      <span id="coach-step-badge" class="coach-step-badge">BƯỚC 1/3</span>
+      <span id="coach-step-badge" class="coach-step-badge">GỢI Ý</span>
       <button id="btn-dismiss-coach" type="button" class="coach-close-btn" title="Tắt gợi ý trực quan">×</button>
     </div>
     <div id="coach-callout-title" class="coach-callout-title"></div>
     <p id="coach-callout-text" class="coach-callout-text"></p>
   </div>
 
-  <script src="engine.js?v=20261209"></script>
-  <script src="js/audio-synth.js?v=20261209"></script>
-  <script src="js/ui-ledger.js?v=20261209"></script>
-  <script src="js/ui-onboarding.js?v=20261209"></script>
-  <script src="js/ui-pinboard.js?v=20261209"></script>
-  <script src="js/ui-map.js?v=20261209"></script>
-  <script src="js/ui-keyboard.js?v=20261209"></script>
-  <script src="js/ui-dev.js?v=20261209"></script>
-  <script src="app.js?v=20261209"></script>
+  <script src="engine.js?v=20261210"></script>
+  <script src="js/audio-synth.js?v=20261210"></script>
+  <script src="js/ui-ledger.js?v=20261210"></script>
+  <script src="js/ui-onboarding.js?v=20261210"></script>
+  <script src="js/ui-pinboard.js?v=20261210"></script>
+  <script src="js/ui-map.js?v=20261210"></script>
+  <script src="js/ui-keyboard.js?v=20261210"></script>
+  <script src="js/ui-dev.js?v=20261210"></script>
+  <script src="app.js?v=20261210"></script>
   <script>
     (function () {
       const debugPanel = document.getElementById("debug-panel");
@@ -528,21 +526,14 @@
       const stepSplash = document.getElementById("intro-step-splash");
       const dossierCard = document.getElementById("intro-dossier-card");
       const btnSplashNext = document.getElementById("btn-splash-next");
-      const btnSplashSkip = document.getElementById("btn-splash-skip");
       const stepStory = document.getElementById("intro-step-story");
       const stepGuide = document.getElementById("intro-step-guide");
       const btnNext = document.getElementById("btn-intro-next");
       const btnBack = document.getElementById("btn-intro-back");
 
-      if (btnSplashNext && stepSplash && dossierCard) {
+      if (btnSplashNext) {
         btnSplashNext.addEventListener("click", () => {
-          stepSplash.classList.add("hidden");
-          dossierCard.classList.remove("hidden");
-        });
-      }
-      if (btnSplashSkip) {
-        btnSplashSkip.addEventListener("click", () => {
-          window.__skipOnboardingCoach = true;
+          window.__skipOnboardingCoach = false;
           const startBtn = document.getElementById("btn-start-shift");
           if (startBtn) startBtn.click();
         });

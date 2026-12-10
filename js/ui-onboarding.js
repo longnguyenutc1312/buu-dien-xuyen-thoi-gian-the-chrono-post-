@@ -1,94 +1,135 @@
-// First-Time Player Visual Coach / Onboarding Highlight
+// One-Time Contextual Onboarding Highlight (Time Mail & Rerouting)
+const CONTEXTUAL_TUTORIAL_KEY = "chronoPost.tutorialSeen.v1";
+
+function loadContextualTutorialSeen() {
+  try {
+    const raw = localStorage.getItem(CONTEXTUAL_TUTORIAL_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        timeMail: Boolean(parsed.timeMail),
+        reroute: Boolean(parsed.reroute)
+      };
+    }
+  } catch (e) {
+    // ignore storage errors
+  }
+  return { timeMail: false, reroute: false };
+}
+
+function saveContextualTutorialSeen(seen) {
+  try {
+    localStorage.setItem(CONTEXTUAL_TUTORIAL_KEY, JSON.stringify(seen));
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
+function markContextualTutorialSeen(key) {
+  const seen = loadContextualTutorialSeen();
+  if (seen[key]) return;
+  seen[key] = true;
+  saveContextualTutorialSeen(seen);
+  updateOnboardingHighlight();
+}
+
 function startOnboarding() {
-  if (state.day !== 1) return;
-  state.onboarding = { active: true, inspectedFirstMail: false };
+  state.onboarding = {
+    active: true,
+    inspectedFirstMail: false,
+    xrayedMailId: null,
+    currentKey: null
+  };
   updateOnboardingHighlight();
 }
 
 function dismissOnboarding() {
-  if (!state.onboarding.active) return;
+  if (state.onboarding && state.onboarding.currentKey) {
+    markContextualTutorialSeen(state.onboarding.currentKey);
+    return;
+  }
+  if (!state.onboarding || !state.onboarding.active) return;
   state.onboarding.active = false;
   updateOnboardingHighlight();
 }
 
 function markOnboardingInspected() {
-  if (!state.onboarding.active || state.onboarding.inspectedFirstMail) return;
+  if (!state.onboarding) return;
   state.onboarding.inspectedFirstMail = true;
   updateOnboardingHighlight();
 }
 
-function getOnboardingTargetSpec() {
-  if (!state.activeMail) {
-    const firstItem = document.querySelector("#mail-tray-list li:first-child");
-    return firstItem
-      ? {
-          el: firstItem,
-          step: "BƯỚC 1/2",
-          title: "Chọn lá thư đầu tiên",
-          text: "Bấm vào bưu phẩm đầu tiên trong khay để đặt lên bàn kiểm tra.",
-          prefer: "right"
-        }
-      : null;
+function getContextualTargetSpec() {
+  if (window.__skipOnboardingCoach) return null;
+  const m = state.activeMail;
+  if (!m) return null;
+
+  const seen = loadContextualTutorialSeen();
+
+  // Ngữ cảnh 1: Lần đầu gặp thư xuyên thời gian (Quá khứ hoặc Tương lai)
+  if ((m.era === "past" || m.era === "future") && !seen.timeMail) {
+    const hasXray = Boolean(m.exterior && m.exterior.xrayObject);
+    const hasXrayedThisMail = Boolean(state.onboarding && state.onboarding.xrayedMailId === m.id);
+    const year = m.exterior ? m.exterior.postmarkYear : "";
+
+    if (hasXray && !m._opened && !hasXrayedThisMail) {
+      return {
+        key: "timeMail",
+        el: document.getElementById("zone-lamp"),
+        step: "THƯ LẠ",
+        title: `Thư lạ (${year})`,
+        text: `Thư lạ (${year}) — Bấm hoặc rê đèn để soi bên trong.`,
+        prefer: "bottom"
+      };
+    }
+
+    if (m.itemType === "envelope" && !m._opened) {
+      if (m.freeOpen) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("btn-flip-postcard"),
+          step: "MỞ ĐỌC",
+          title: "Mép bì đã rách sẵn",
+          text: "Bấm để mở đọc miễn phí (không tốn hơi nước).",
+          prefer: "bottom"
+        };
+      }
+      return {
+        key: "timeMail",
+        el: document.getElementById("zone-kettle"),
+        step: "BÓC THƯ",
+        title: "Hơ hơi nước bóc thư",
+        text: "Giữ để hơ hơi nước bóc thư (tốn 1 lượt).",
+        prefer: "bottom"
+      };
+    }
+
+    if (m._opened) {
+      return {
+        key: "timeMail",
+        el: document.getElementById("town-bins"),
+        step: "XỬ LÝ THƯ",
+        title: "Phân loại thư xuyên thời gian",
+        text: "Xếp vào Hộc Thị Trấn liên quan (hoặc cất Ngăn Kéo Riêng).",
+        prefer: "left"
+      };
+    }
   }
 
-  if (!state.onboarding.inspectedFirstMail) {
-    const flipBtn = document.getElementById("btn-flip-postcard");
-    if (flipBtn && !flipBtn.classList.contains("hidden")) {
-      return {
-        el: flipBtn,
-        step: "BƯỚC 1/2",
-        title: "Đọc mặt sau (Miễn phí)",
-        text: "Bưu thiếp không dán kín — bấm Lật mặt sau để đọc nội dung.",
-        prefer: "bottom"
-      };
-    }
-    if (state.activeMail.exterior && state.activeMail.exterior.xrayObject) {
-      return {
-        el: document.getElementById("btn-inspect-lamp"),
-        step: "BƯỚC 1/2",
-        title: "Soi Đèn Bàn X-Ray",
-        text: "Bấm Soi Đèn Bàn để nhìn thấu vật thể bên trong phong bì.",
-        prefer: "bottom"
-      };
-    }
-    if (Array.isArray(state.activeMail.microClues) && state.activeMail.microClues.length > 0) {
-      return {
-        el: document.getElementById("btn-inspect-mag"),
-        step: "BƯỚC 1/2",
-        title: "Bật Kính Lúp Vi Chi Tiết",
-        text: "Bật Kính Lúp rồi rê chuột lên phong bì để soi dấu vết ẩn.",
-        prefer: "bottom"
-      };
-    }
+  // Ngữ cảnh 2: Lần đầu mở khóa Nhãn Chuyển Hướng từ Đêm 2 trở đi
+  const rerouteUnlocked = typeof isRerouteUnlocked === "function" ? isRerouteUnlocked() : state.day >= 2;
+  if (rerouteUnlocked && !seen.reroute && Array.isArray(m.rerouteOptions) && m.rerouteOptions.length > 0 && !m._rerouted) {
     return {
-      el: document.getElementById("zone-lamp"),
-      step: "BƯỚC 1/2",
-      title: "Kiểm tra bưu phẩm",
-      text: "Thử bật Đèn Bàn hoặc Kính Lúp trước khi phân loại.",
-      prefer: "bottom"
+      key: "reroute",
+      el: document.getElementById("btn-apply-reroute"),
+      step: "CAN THIỆP",
+      title: "Dán Nhãn Chuyển Hướng (-15.000đ)",
+      text: "Chọn người nhận ở hiện tại rồi bấm Dán nhãn để đổi dòng thời gian.",
+      prefer: "top"
     };
   }
 
-  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) {
-    const personalBtn = document.getElementById("btn-keep-personal");
-    if (personalBtn && !personalBtn.classList.contains("hidden")) {
-      return {
-        el: personalBtn,
-        step: "BƯỚC 2/2",
-        title: "Cất vào Túi Cá Nhân",
-        text: "Thư gia đình không cần giao — bấm để cất vào Túi Cá Nhân.",
-        prefer: "bottom"
-      };
-    }
-  }
-
-  return {
-    el: document.getElementById("town-bins"),
-    step: "BƯỚC 2/2",
-    title: "Giao vào Hộc Thị Trấn",
-    text: "Kéo lá thư từ mặt bàn (hoặc bấm trực tiếp) vào đúng Hộc Thị Trấn bên phải.",
-    prefer: "left"
-  };
+  return null;
 }
 
 function updateOnboardingHighlight() {
@@ -96,20 +137,27 @@ function updateOnboardingHighlight() {
     node.classList.remove("coach-highlight");
   });
 
+  const workspace = document.querySelector(".workspace");
   const callout = document.getElementById("coach-callout");
   if (!callout) return;
 
-  const modalOpen = !document.getElementById("start-shift-modal")?.classList.contains("hidden");
-  if (!state.onboarding.active || state.day !== 1 || modalOpen) {
+  const anyModalOpen = Boolean(document.querySelector(".modal:not(.hidden)"));
+  if (anyModalOpen || (state.onboarding && state.onboarding.active === false)) {
     callout.classList.add("hidden");
+    if (workspace) workspace.classList.remove("has-coach-focus");
     return;
   }
 
-  const spec = getOnboardingTargetSpec();
-  if (!spec || !spec.el) {
+  const spec = getContextualTargetSpec();
+  if (!spec || !spec.el || spec.el.classList.contains("hidden")) {
+    if (state.onboarding) state.onboarding.currentKey = null;
     callout.classList.add("hidden");
+    if (workspace) workspace.classList.remove("has-coach-focus");
     return;
   }
+
+  if (state.onboarding) state.onboarding.currentKey = spec.key;
+  if (workspace) workspace.classList.add("has-coach-focus");
 
   spec.el.classList.add("coach-highlight");
   if (window.innerWidth <= 960) {
@@ -166,4 +214,3 @@ function updateOnboardingHighlight() {
   callout.style.left = `${Math.round(left)}px`;
   callout.style.top = `${Math.round(top)}px`;
 }
-
