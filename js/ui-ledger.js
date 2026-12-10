@@ -16,7 +16,7 @@ const SHIFT_NEWS_BY_LETTER = {
   d3_doc_road_flood_notice: "Hạt Giao Thông đóng tuyến đường đất 4 km, chỉ giữ lưu thông trên tuyến đồi cao 6 km.",
   c2_d1_dispatch_xom_rung: "Ga Xép Đèo Mây tiếp nhận công văn dự phòng dầu sưởi & gạo cho 30 hộ công nhân và 18 cháu nội trú Xóm Rừng.",
   c2_d2_locker_report_hung: "Biên bản khám tủ đồ Trần Hùng đã chuyển về Ga Xép Đèo Mây để làm căn cứ tạm giữ hành chính.",
-  c2_d2_letter_co_thao: "Thư cô giáo Thảo đã xuống túi sớm đi Xóm Rừng giữa đợt rét 6°C.",
+  c2_d2_letter_co_thao: "Thư cô giáo Thảo từ Xóm Rừng đã lên túi tuyến ngoại ga đi Thị trấn Đá Trắng giữa đợt rét 6°C.",
   c2_d2_env_hung_private: "Thư riêng kèm đơn thuốc tim của mẹ Trần Hùng đã đi đúng tuyến ga."
 };
 
@@ -95,11 +95,17 @@ function getProjectedLedger(coalLitTonight) {
   });
 }
 
+function isCoalLitSelected() {
+  const radioOn = document.getElementById("radio-coal-on");
+  if (radioOn) return radioOn.checked;
+  const chkCoal = document.getElementById("chk-coal-tonight");
+  return chkCoal ? chkCoal.checked : true;
+}
+
 function updateLedgerPreview() {
   const eco = state.data.campaign.economy;
   const familyGoal = eco.familyGoal || 40;
-  const chkCoal = document.getElementById("chk-coal-tonight");
-  const coalLit = chkCoal ? chkCoal.checked : true;
+  const coalLit = isCoalLitSelected();
   const ledger = getProjectedLedger(coalLit);
   const projectedBalance = state.money + ledger.net;
   const projectedFamily = Math.min(familyGoal, Math.max(0, projectedBalance));
@@ -147,8 +153,7 @@ function updateLedgerPreview() {
 function commitDayLedger() {
   const eco = state.data.campaign.economy;
   const familyGoal = eco.familyGoal || 40;
-  const chkCoal = document.getElementById("chk-coal-tonight");
-  const coalLit = chkCoal ? chkCoal.checked : true;
+  const coalLit = isCoalLitSelected();
   const ledger = getProjectedLedger(coalLit);
 
   state.money += ledger.net;
@@ -164,8 +169,14 @@ function commitDayLedger() {
 
 function endDay() {
   document.getElementById("ledger-day").textContent = state.day;
+  const radioOn = document.getElementById("radio-coal-on");
+  if (radioOn) radioOn.checked = true;
   const chkCoal = document.getElementById("chk-coal-tonight");
   if (chkCoal) chkCoal.checked = true;
+  const btnLedgerPin = document.getElementById("btn-ledger-pinboard");
+  if (btnLedgerPin && typeof isPinboardUnlocked === "function") {
+    btnLedgerPin.classList.toggle("hidden", !isPinboardUnlocked());
+  }
   renderShiftReport();
   updateLedgerPreview();
   document.getElementById("ledger-modal").classList.remove("hidden");
