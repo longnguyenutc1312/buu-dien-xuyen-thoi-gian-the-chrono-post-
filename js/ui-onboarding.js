@@ -66,6 +66,118 @@ function getContextualTargetSpec() {
 
   const seen = loadContextualTutorialSeen();
 
+  // Đường ray dẫn dắt 4 lá đầu Đêm 1
+  if (typeof isDay1GuidedActive === "function" && isDay1GuidedActive()) {
+    const step = state.day1GuidedStep;
+    const isPersonal = Boolean(m.isPersonalMail || m.isFamilyMail);
+
+    if (step === 0) {
+      if (isPersonal && m._opened) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("btn-keep-personal"),
+          step: "LÁ 1/4",
+          title: "Cất vào Túi Cá Nhân",
+          text: "Vé tàu kỷ niệm không giao ra ngoài — bấm Cất Túi Cá Nhân để tiếp tục.",
+          prefer: "top"
+        };
+      }
+      if (!m._opened) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("btn-flip-postcard"),
+          step: "LÁ 1/4",
+          title: "Mở đọc miễn phí",
+          text: "Bấm để đọc nội dung lá đầu tiên (0 tốn hơi nước).",
+          prefer: "bottom"
+        };
+      }
+      return {
+        key: "timeMail",
+        el: document.getElementById("town-bins"),
+        step: "LÁ 1/4",
+        title: "Giao vào Hộc Phân Tuyến",
+        text: "Kéo hoặc bấm Giao vào hộc thị trấn ghi trên bì để hoàn thành lá đầu.",
+        prefer: "left"
+      };
+    }
+
+    if (step === 1) {
+      if (!m._opened) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("btn-flip-postcard"),
+          step: "LÁ 2/4",
+          title: "Đọc thư gia đình",
+          text: "Lật mặt sau để xem nhắn nhủ của chị Mai & mục tiêu 40.000đ cho bé An.",
+          prefer: "bottom"
+        };
+      }
+      return {
+        key: "timeMail",
+        el: document.getElementById("btn-keep-personal"),
+        step: "LÁ 2/4",
+        title: "Cất Túi Cá Nhân (0đ)",
+        text: "Thư gia đình không giao vào hộc và không chiếm 2 ô Ngăn Kéo Riêng.",
+        prefer: "top"
+      };
+    }
+
+    if (step === 2) {
+      const hasStampRevealed = Boolean(
+        state.revealedMicroClues &&
+          (state.revealedMicroClues["mc_d1_greeting_stamp"] ||
+            state.revealedMicroClues["mc_c2_d1_bag_time"] ||
+            state.revealedMicroClues["c2_mc_d1_stamp_0120"])
+      );
+      if (!hasStampRevealed) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("zone-magnifier"),
+          step: "LÁ 3/4",
+          title: "Soi dấu mộc bằng Kính Lúp [K]",
+          text: "Bật Kính Lúp rồi rê vào khung [Soi Kính Lúp] trên thư để đọc giờ đóng dấu thật.",
+          prefer: "bottom"
+        };
+      }
+      if (typeof isMapUnlocked === "function" && isMapUnlocked() && state.mapDeductions.length === 0) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("btn-open-map"),
+          step: "BẢN ĐỒ",
+          title: "Đã mở khóa Bản Đồ!",
+          text: "Mở Bản Đồ để đối chiếu lời khai với địa hình, hoặc giao thiệp vào hộc để đi tiếp.",
+          prefer: "bottom"
+        };
+      }
+    }
+
+    if (step === 3) {
+      const hasXray = Boolean(m.exterior && m.exterior.xrayObject);
+      const hasXrayedThisMail = Boolean(state.onboarding && state.onboarding.xrayedMailId === m.id);
+      if (hasXray && !m._opened && !hasXrayedThisMail) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("zone-lamp"),
+          step: "LÁ 4/4",
+          title: "Soi Đèn X-Ray miễn phí [L]",
+          text: "Kiểm tra bóng mờ bên trong phong bì trước khi quyết định dùng Hơi nước.",
+          prefer: "bottom"
+        };
+      }
+      if (m.itemType === "envelope" && !m._opened) {
+        return {
+          key: "timeMail",
+          el: document.getElementById("zone-kettle"),
+          step: "LÁ 4/4",
+          title: "Hơ hơi nước bóc thư [H]",
+          text: "Giữ chuột hoặc phím H để bóc phong bì kín (-1 lượt hơi nước).",
+          prefer: "bottom"
+        };
+      }
+    }
+  }
+
   // Ngữ cảnh 1: Lần đầu gặp thư xuyên thời gian (Quá khứ hoặc Tương lai)
   if ((m.era === "past" || m.era === "future") && !seen.timeMail) {
     const hasXray = Boolean(m.exterior && m.exterior.xrayObject);
@@ -118,7 +230,7 @@ function getContextualTargetSpec() {
 
   // Ngữ cảnh 2: Lần đầu mở khóa Nhãn Chuyển Hướng từ Đêm 2 trở đi
   const rerouteUnlocked = typeof isRerouteUnlocked === "function" ? isRerouteUnlocked() : state.day >= 2;
-  if (rerouteUnlocked && !seen.reroute && Array.isArray(m.rerouteOptions) && m.rerouteOptions.length > 0 && !m._rerouted) {
+  if (rerouteUnlocked && !seen.reroute && m._opened && Array.isArray(m.rerouteOptions) && m.rerouteOptions.length > 0 && !m._rerouted) {
     return {
       key: "reroute",
       el: document.getElementById("btn-apply-reroute"),

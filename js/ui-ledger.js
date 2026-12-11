@@ -17,7 +17,14 @@ const SHIFT_NEWS_BY_LETTER = {
   c2_d1_dispatch_xom_rung: "Ga Xép Đèo Mây tiếp nhận công văn dự phòng dầu sưởi & gạo cho 30 hộ công nhân và 18 cháu nội trú Xóm Rừng.",
   c2_d2_locker_report_hung: "Biên bản khám tủ đồ Trần Hùng đã chuyển về Ga Xép Đèo Mây để làm căn cứ tạm giữ hành chính.",
   c2_d2_letter_co_thao: "Thư cô giáo Thảo từ Xóm Rừng đã lên túi tuyến ngoại ga đi Thị trấn Đá Trắng giữa đợt rét 6°C.",
-  c2_d2_env_hung_private: "Thư riêng kèm đơn thuốc tim của mẹ Trần Hùng đã đi đúng tuyến ga."
+  c2_d2_env_hung_private: "Thư riêng kèm đơn thuốc tim của mẹ Trần Hùng đã đi đúng tuyến ga.",
+  c2_d3_railway_weather_alert: "Cảnh báo băng giá & nứt trượt Vách Ta-luy Tây đã chuyển về Ga Xép Đèo Mây.",
+  c2_d3_station_log_fixed: "Nhật ký trực đêm 20:30 tại Ga Xép Đèo Mây (đá lăn chân ta-luy & ánh đèn pin) đã được lưu chuyển.",
+  c2_d3_thankyou_lan_anh_1998: "Công văn Ga Đá Trắng xác nhận Tàu 04 đã dừng khẩn cấp và đội Kỹ sư Lan Anh rút an toàn khỏi Ta-luy Tây.",
+  c2_d3_sos_xom_rung_1998: "Thư cầu cứu dầu sưởi khẩn của Cô giáo Thảo đã tới đầu mối Xóm Rừng.",
+  c2_d3_red_alert_deomay_1998: "BÁO ĐỘNG ĐỎ: Tàu 04 lao vào sương mù Đèo Mây, điện báo Ga Xép đứt đoạn trước 01:40.",
+  c2_d3_inspector_arrest_khai: "Thanh tra Đường sắt Trung ương hoàn tất bắt giữ Hoàng Văn Khải lúc 21:15 ngay tại chòi trực 1989.",
+  c2_d3_guard_log_escape: "Nhật ký Trạm Gác Đèo Mây ghi nhận Hoàng Văn Khải ôm lệnh khóa ghi trốn về tỉnh lúc 21:20."
 };
 
 function getShiftReportNews(log) {
@@ -105,6 +112,12 @@ function isCoalLitSelected() {
 function updateLedgerPreview() {
   const eco = state.data.campaign.economy;
   const familyGoal = eco.familyGoal || 40;
+  const shiftPay = eco.dailyShiftPay != null ? eco.dailyShiftPay : 35;
+  const coalCost = eco.dailyHeatingCost != null ? eco.dailyHeatingCost : 20;
+  const econSummaryEl = document.getElementById("ledger-economy-summary");
+  if (econSummaryEl) {
+    econSummaryEl.textContent = `Lương +${formatVnd(shiftPay)}/đêm · Than sưởi -${formatVnd(coalCost)}/đêm · Chuyển hướng -15.000đ/lần · Mục tiêu Đêm ${getTotalDays()}: ${formatVnd(familyGoal)}`;
+  }
   const coalLit = isCoalLitSelected();
   const ledger = getProjectedLedger(coalLit);
   const projectedBalance = state.money + ledger.net;
@@ -142,7 +155,7 @@ function updateLedgerPreview() {
       ${ending.financeNote ? `<div class="ending-finance">${ending.financeNote}</div>` : ""}
     `;
     endingBox.classList.remove("hidden");
-    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Chương 2 (Đêm 1–2)" : "Chơi lại Chương 1";
+    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Chương 2 (Đêm 1–3)" : "Chơi lại Chương 1";
   } else {
     endingBox.classList.add("hidden");
     endingBox.innerHTML = "";

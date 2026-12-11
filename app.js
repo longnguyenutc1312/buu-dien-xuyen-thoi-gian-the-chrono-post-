@@ -129,14 +129,21 @@ const state = {
   clues: [],
   solvedClusters: [],
   pinSelection: { past: null, present: null, future: null },
+  activeClusterId: null,
+  pinSlotStatus: { past: null, present: null, future: null },
   mapDeductions: [],
   mapSelection: null,
   mapDrawings: [],
+  mapToolMode: "connect",
   totalSortedCount: 0,
   totalReroutePenalty: 0,
   dayStats: { sortedCount: 0, reroutePenalty: 0, processedLogs: [] },
   magnifierActive: false,
+  lampLitActive: false,
   revealedMicroClues: {},
+  openedLetterIds: [],
+  day1GuidedStep: 0,
+  pendingSoftConfirm: null,
   coalLitTonight: true,
   coldTonight: false,
   coalNightsLit: 0,
@@ -198,8 +205,17 @@ function applySavedProgress(snap) {
   }
   state.flags = { ...defaults, ...snap.flags };
   state.pinSelection = { past: null, present: null, future: null };
+  state.activeClusterId = null;
+  state.pinSlotStatus = { past: null, present: null, future: null };
   state.mapSelection = null;
+  state.mapToolMode = "connect";
   state.magnifierActive = false;
+  state.lampLitActive = false;
+  state.pendingSoftConfirm = null;
+  if (!Array.isArray(state.openedLetterIds)) state.openedLetterIds = [];
+  if (snap.day >= 2 || typeof snap.day1GuidedStep !== "number") {
+    state.day1GuidedStep = 4;
+  }
   state.onboarding = { active: false, inspectedFirstMail: false };
   startDay(snap.day);
 }
@@ -285,14 +301,21 @@ async function loadChapter(chapterId) {
   state.clues = [];
   state.solvedClusters = [];
   state.pinSelection = { past: null, present: null, future: null };
+  state.activeClusterId = null;
+  state.pinSlotStatus = { past: null, present: null, future: null };
   state.mapDeductions = [];
   state.mapSelection = null;
   state.mapDrawings = [];
+  state.mapToolMode = "connect";
   state.totalSortedCount = 0;
   state.totalReroutePenalty = 0;
   state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
   state.magnifierActive = false;
+  state.lampLitActive = false;
   state.revealedMicroClues = {};
+  state.openedLetterIds = [];
+  state.day1GuidedStep = 0;
+  state.pendingSoftConfirm = null;
   state.coalLitTonight = true;
   state.coldTonight = false;
   state.coalNightsLit = 0;
@@ -445,8 +468,119 @@ function updateMusicMood() {
   audioSynth.setMood("calm");
 }
 
+const DAY1_GUIDED_SEQUENCE = {
+  chapter_1: [
+    "d1_env_dam_report_2004",
+    "d1_family_letter_1",
+    "d1_post_foreman_greeting",
+    "d1_env_past_cement_1992"
+  ],
+  chapter_2: [
+    "c2_d1_ticket_intro",
+    "c2_d1_family_mai",
+    "c2_d1_postcard_passenger_1989",
+    "c2_d1_env_manifest_1989"
+  ]
+};
+
+function getDay1GuidedSequence() {
+  return DAY1_GUIDED_SEQUENCE[state.chapterId] || DAY1_GUIDED_SEQUENCE.chapter_1;
+}
+
+function isDay1GuidedActive() {
+  if (!state || state.day !== 1 || window.__skipDay1Guided) return false;
+  const seq = getDay1GuidedSequence();
+  if (state.day1GuidedStep >= seq.length) return false;
+  return seq.some((id, idx) => idx >= state.day1GuidedStep && state.sack.some((m) => m.id === id));
+}
+
+function getCurrentGuidedMailId() {
+  if (!isDay1GuidedActive()) return null;
+  const seq = getDay1GuidedSequence();
+  for (let i = state.day1GuidedStep; i < seq.length; i++) {
+    if (state.sack.some((m) => m.id === seq[i])) {
+      state.day1GuidedStep = i;
+      return seq[i];
+    }
+  }
+  state.day1GuidedStep = seq.length;
+  return null;
+}
+
+function isTrayItemGuidedLocked(mail) {
+  if (!mail || !isDay1GuidedActive()) return false;
+  const curId = getCurrentGuidedMailId();
+  return Boolean(curId && mail.id !== curId);
+}
+
+function skipDay1GuidedFlow() {
+  window.__skipDay1Guided = true;
+  state.day1GuidedStep = 4;
+  renderAll();
+  showActionToast("Đã mở tự do toàn bộ Khay Thư Đêm 1.");
+}
+
+function advanceDay1GuidedIfMatch(mailId) {
+  if (!isDay1GuidedActive()) return null;
+  const seq = getDay1GuidedSequence();
+  const curId = getCurrentGuidedMailId();
+  if (!curId || curId !== mailId) return null;
+  state.day1GuidedStep += 1;
+  while (state.day1GuidedStep < seq.length && !state.sack.some((m) => m.id === seq[state.day1GuidedStep])) {
+    state.day1GuidedStep += 1;
+  }
+  if (state.day1GuidedStep >= seq.length) {
+    showActionToast("🎉 Đã hoàn tất 4 lá mở đầu — toàn bộ Khay Thư Đêm 1 đã mở tự do!", 3400);
+    return null;
+  }
+  return seq[state.day1GuidedStep];
+}
+
+function getGuidedBannerText(mail) {
+  if (!mail || !isDay1GuidedActive()) return "";
+  const curId = getCurrentGuidedMailId();
+  if (mail.id !== curId) return "";
+  const idx = state.day1GuidedStep;
+  if (idx === 0) {
+    return state.chapterId === "chapter_2"
+      ? "Lá dẫn dắt 1/4: Vé tàu năm 1989 là giấy tờ kỷ niệm/nội bộ — đọc xong hãy bấm Cất Túi Cá Nhân."
+      : "Lá dẫn dắt 1/4: Phong bì từ năm 2004 bị rách mép nên mở đọc miễn phí (0 hơi nước). Đọc xong hãy giao vào Hộc Phân Tuyến.";
+  }
+  if (idx === 1) {
+    return "Lá dẫn dắt 2/4: Thư gia đình giới thiệu mục tiêu 40.000đ cho bé An. Thư riêng luôn cất vào Túi Cá Nhân (không giao vào hộc, không chiếm Ngăn Kéo).";
+  }
+  if (idx === 2) {
+    return "Lá dẫn dắt 3/4: Bật Kính Lúp [K] rồi rê vào dấu mộc nhòe trên thư để kiểm tra giờ đóng dấu — phát hiện bất thường sẽ mở khóa Bản Đồ!";
+  }
+  if (idx === 3) {
+    return "Lá dẫn dắt 4/4: Với phong bì kín, hãy soi Đèn X-Ray [L] hoặc Kính Lúp [K] (miễn phí) trước khi giữ Ấm Nước [H] (-1 hơi nước).";
+  }
+  return "";
+}
+
+function flashNotebook() {
+  const nb = document.getElementById("notebook-details");
+  if (!nb) return;
+  nb.classList.remove("notebook-flash");
+  void nb.offsetWidth;
+  nb.classList.add("notebook-flash");
+  setTimeout(() => nb.classList.remove("notebook-flash"), 1300);
+}
+
+function showMailClueSaved(text) {
+  const badge = document.getElementById("mail-clue-saved-badge");
+  if (badge && text) {
+    badge.textContent = `✓ Đã lưu vào Sổ Tay: ${text}`;
+    badge.classList.remove("hidden");
+  }
+  flashNotebook();
+}
+
 function startDay(dayNum) {
   state.day = dayNum;
+  if (dayNum >= 2) {
+    state.day1GuidedStep = 4;
+  }
   state.steamLeft = state.data.campaign.economy.dailySteamLimit;
   state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
   state.sack = ChronoEngine.buildDaySack(state.data, dayNum, state.flags);
@@ -475,8 +609,16 @@ function scrollDeskIntoViewOnMobile() {
 function selectMailFromTray(index) {
   const picked = state.sack[index];
   if (!picked) return;
+  if (isTrayItemGuidedLocked(picked)) {
+    showActionToast("Hãy xử lý xong lá thư dẫn dắt hiện tại trước khi mở lá khác.");
+    return;
+  }
   returnActiveDrawerItemIfNeeded();
   state.activeMail = picked;
+  if (picked.freeOpen && !picked._opened) {
+    openActiveMail(false);
+    return;
+  }
   if (audioSynth) audioSynth.playPaper(picked.era);
   resetToolOutputs();
   renderAll();
@@ -492,11 +634,16 @@ function removeActiveMailFromTray() {
 }
 
 function resetToolOutputs() {
+  state.lampLitActive = false;
   document.getElementById("lamp-output").textContent = "";
+  const lampStatus = document.getElementById("lamp-status-line");
+  if (lampStatus) lampStatus.textContent = "Đang tắt · Miễn phí";
   document.getElementById("magnifier-output").textContent = state.magnifierActive
     ? "Rê kính lúp lên phong bì để soi vi chi tiết..."
     : "";
   document.getElementById("kettle-output").textContent = "";
+  const badgeSaved = document.getElementById("mail-clue-saved-badge");
+  if (badgeSaved) badgeSaved.classList.add("hidden");
   document.getElementById("steam-progress").style.width = "0%";
   document.getElementById("desk-stage").classList.remove("lamp-lit");
   document.getElementById("zone-lamp").classList.remove("tool-active");
@@ -518,6 +665,7 @@ function isMapUnlocked() {
     state.day >= 2 ||
     state.mapDeductions.length > 0 ||
     Boolean(state.revealedMicroClues && state.revealedMicroClues["mc_d1_greeting_stamp"]) ||
+    Boolean(state.revealedMicroClues && state.revealedMicroClues["mc_c2_d1_bag_time"]) ||
     Boolean(state.revealedMicroClues && state.revealedMicroClues["c2_mc_d1_stamp_0120"])
   );
 }
@@ -571,7 +719,7 @@ function syncMagnifierUI() {
     btn.classList.toggle("is-active", state.magnifierActive);
   }
   if (pill) {
-    pill.textContent = state.magnifierActive ? "BẬT" : "TẮT";
+    pill.textContent = state.magnifierActive ? "Đang bật" : "Đang tắt";
     pill.classList.toggle("is-active", state.magnifierActive);
   }
   if (zone) zone.classList.toggle("tool-active", state.magnifierActive);
@@ -604,16 +752,28 @@ function revealMicroClue(clueId) {
   const mc = state.activeMail.microClues.find((x) => x.id === clueId);
   if (!mc) return;
   const wasMapUnlocked = isMapUnlocked();
+  let newlyRevealed = false;
   if (!state.revealedMicroClues[clueId]) {
     state.revealedMicroClues[clueId] = true;
+    newlyRevealed = true;
     const spot = document.querySelector(`[data-magnify-target="${clueId}"]`);
     if (spot) spot.classList.add("is-revealed");
     if (audioSynth) audioSynth.playStinger("clue_found");
   }
   document.getElementById("magnifier-output").textContent = `VI CHI TIẾT: ${mc.revealedText}`;
+  if (newlyRevealed) {
+    showMailClueSaved(mc.targetLabel || "Vi chi tiết Kính Lúp");
+  }
   if (!wasMapUnlocked && isMapUnlocked()) {
-    showActionToast("🗺️ Phát hiện dấu mộc bất thường! Đã mở khóa Bản Đồ Địa Hình.", 3200);
+    showActionToast("🗺️ Phát hiện dấu mộc bất thường! Đã mở khóa Bản Đồ Địa Hình — bấm nút Bản Đồ trên thanh trên cùng để đối chiếu.", 4500);
     renderAll();
+    const btnMap = document.getElementById("btn-open-map");
+    if (btnMap) {
+      btnMap.classList.add("hud-unlock-pulse");
+      setTimeout(() => btnMap.classList.remove("hud-unlock-pulse"), 2500);
+    }
+  } else if (newlyRevealed) {
+    updateOnboardingHighlight();
   }
 }
 
@@ -624,19 +784,25 @@ function inspectLamp() {
   const preview = document.getElementById("xray-preview");
   const xrayLayer = document.getElementById("envelope-xray-layer");
   const xrayUse = document.getElementById("envelope-xray-use");
+  const lampStatus = document.getElementById("lamp-status-line");
 
   if (xray) {
+    state.lampLitActive = true;
     desk.classList.add("lamp-lit");
     document.getElementById("zone-lamp").classList.add("tool-active");
+    if (lampStatus) lampStatus.textContent = "Đang soi · Có bóng lạ";
     preview.classList.remove("hidden");
     xrayUse.setAttribute("href", `#${xray.shapeId}`);
     xrayLayer.classList.add("visible");
     document.getElementById("xray-svg-wrap").innerHTML = `<svg viewBox="0 0 120 80" class="xray-svg"><use href="#${xray.shapeId}"></use></svg>`;
     document.getElementById("xray-hint-text").textContent = xray.hintText;
     document.getElementById("lamp-output").textContent = `X-RAY: ${xray.hintText}`;
+    showMailClueSaved(`Bóng X-Ray (${xray.hintText.slice(0, 42)}...)`);
   } else {
+    state.lampLitActive = false;
     desk.classList.remove("lamp-lit");
     document.getElementById("zone-lamp").classList.remove("tool-active");
+    if (lampStatus) lampStatus.textContent = "Đang tắt · Không có vật lạ";
     preview.classList.add("hidden");
     xrayLayer.classList.remove("visible");
     document.getElementById("lamp-output").textContent =
@@ -732,32 +898,48 @@ function openActiveMail(consumeSteam) {
     if (audioSynth) audioSynth.playEnvelopeOpen();
   }
   state.activeMail._opened = true;
+  if (!Array.isArray(state.openedLetterIds)) state.openedLetterIds = [];
+  if (!state.openedLetterIds.includes(state.activeMail.id)) {
+    state.openedLetterIds.push(state.activeMail.id);
+  }
   document.getElementById("active-mail-card").classList.remove("steam-holding");
   document.getElementById("zone-kettle").classList.remove("tool-active");
   document.getElementById("active-mail-card").style.setProperty("--steam-progress", "0");
   document.getElementById("active-mail-card").style.setProperty("--curl-deg", "0deg");
 
   const body = state.activeMail.body;
+  let savedFeedbackText = "";
   if (body.updatesMapNote && !state.mapNotes.includes(body.updatesMapNote)) {
     state.mapNotes.push(body.updatesMapNote);
-    showActionToast("📝 Đã ghi chú địa danh mới vào Sổ tay!");
+    savedFeedbackText = body.updatesMapNote;
+    showActionToast("📝 Đã ghi chú địa danh mới vào Sổ Tay!");
   }
   if (body.hiddenClueId && !state.clues.includes(body.hiddenClueId)) {
     state.clues.push(body.hiddenClueId);
+    const allClues = (state.data && state.data.pinboard && Array.isArray(state.data.pinboard.clues))
+      ? state.data.pinboard.clues
+      : [];
+    const clueObj = allClues.find((c) => c.id === body.hiddenClueId);
+    savedFeedbackText = clueObj ? clueObj.title : body.hiddenClueId;
     const clusters = (state.data && state.data.pinboard && Array.isArray(state.data.pinboard.clusters))
       ? state.data.pinboard.clusters
       : [];
-    const matchedCluster = clusters.find(
-      (c) => c.pastClueId === body.hiddenClueId || c.presentClueId === body.hiddenClueId || c.futureClueId === body.hiddenClueId
-    );
+    const matchedCluster = clusters.find((c) => {
+      const ids = [
+        c.pastClueId, c.presentClueId, c.futureClueId,
+        ...(c.altPastClueIds || []), ...(c.altPresentClueIds || []), ...(c.altFutureClueIds || [])
+      ];
+      return ids.includes(body.hiddenClueId);
+    });
+    const clusterName = matchedCluster ? (matchedCluster.topicTitle || matchedCluster.title || "") : "";
     if (state.day === 1 && state.clues.length === 1) {
       showActionToast(
-        matchedCluster
-          ? `🔓 Đã nối với hồ sơ "${matchedCluster.title}" — mở Bảng Điều Tra để xem!`
-          : "🔓 Đã mở khóa Bảng Điều Tra & thu thập manh mối đầu tiên!"
+        clusterName
+          ? `🔎 Đã lưu manh mối vào Sổ Tay (thuộc hồ sơ "${clusterName}")!`
+          : "🔎 Đã lưu manh mối đầu tiên vào Sổ Tay!"
       );
-    } else if (matchedCluster) {
-      showActionToast(`🔎 Đã nối manh mối với hồ sơ "${matchedCluster.title}"`);
+    } else if (clusterName) {
+      showActionToast(`🔎 Đã nối manh mối với hồ sơ "${clusterName}"`);
     } else {
       showActionToast("🔍 Đã thu thập thêm manh mối mới!");
     }
@@ -767,6 +949,9 @@ function openActiveMail(consumeSteam) {
   }
   state.onboarding.inspectedFirstMail = true;
   renderAll();
+  if (savedFeedbackText) {
+    showMailClueSaved(savedFeedbackText);
+  }
 }
 
 function triggerStampAndShake(labelText, isReroute) {
@@ -794,10 +979,105 @@ function applyReroute() {
   renderAll();
 }
 
-function sortActiveMailToTown(townId) {
+function updateRerouteCostPreview() {
+  const el = document.getElementById("reroute-cost-preview");
+  const selectEl = document.getElementById("reroute-select");
+  if (!el || !selectEl || !state.activeMail || !Array.isArray(state.activeMail.rerouteOptions)) return;
+  const opt = state.activeMail.rerouteOptions[Number(selectEl.value)];
+  if (!opt) {
+    el.textContent = "";
+    return;
+  }
+  const projectedAfter = state.money - state.dayStats.reroutePenalty - opt.salaryPenalty;
+  el.textContent = `Phí nghiệp vụ: -${formatVnd(opt.salaryPenalty)} · Tiền công còn lại dự kiến: ${formatVnd(projectedAfter)}`;
+  el.classList.toggle("is-warning", projectedAfter < 0);
+}
+
+function getSoftGuardrailReason(mail) {
+  if (!mail) return null;
+  if (isRerouteUnlocked() && Array.isArray(mail.rerouteOptions) && mail.rerouteOptions.length > 0 && !mail._rerouted) {
+    return {
+      title: "Chưa dán Nhãn Chuyển Hướng",
+      message: "Bưu phẩm này có tùy chọn chuyển hướng can thiệp dòng thời gian. Giao thẳng vào hộc sẽ giữ nguyên diễn biến gốc. Bạn vẫn muốn giao?"
+    };
+  }
+  if (
+    mail.itemType === "envelope" &&
+    !mail._opened &&
+    !mail.freeOpen &&
+    (mail.era === "past" || mail.era === "future") &&
+    state.steamLeft > 0
+  ) {
+    return {
+      title: "Phong bì lạc niên đại chưa mở",
+      message: `Phong bì từ năm ${mail.exterior.postmarkYear} chưa được hơ hơi nước mở đọc (bạn vẫn còn ${state.steamLeft} lượt hơi nước). Giao thẳng sẽ bỏ qua nội dung bên trong. Bạn vẫn muốn giao?`
+    };
+  }
+  const visibleMicros = Array.isArray(mail.microClues)
+    ? mail.microClues.filter((mc) => mc.surface === "exterior" || (mail._opened && mc.surface === "body"))
+    : [];
+  const unrevealed = visibleMicros.filter((mc) => !state.revealedMicroClues[mc.id]);
+  if (unrevealed.length > 0) {
+    return {
+      title: "Còn chi tiết chưa soi Kính Lúp",
+      message: "Bưu phẩm này vẫn còn vùng nghi vấn chưa soi bằng Kính Lúp [K] (có thể chứa giờ đóng dấu hoặc chứng cứ quan trọng). Bạn vẫn muốn giao thẳng?"
+    };
+  }
+  return null;
+}
+
+function openSoftConfirmModal(title, message, onProceed) {
+  const modal = document.getElementById("soft-confirm-modal");
+  if (!modal) {
+    onProceed();
+    return;
+  }
+  state.pendingSoftConfirm = onProceed;
+  const titleEl = document.getElementById("soft-confirm-title");
+  const msgEl = document.getElementById("soft-confirm-message");
+  if (titleEl) titleEl.textContent = title;
+  if (msgEl) msgEl.textContent = message;
+  modal.classList.remove("hidden");
+}
+
+function closeSoftConfirmModal() {
+  state.pendingSoftConfirm = null;
+  const modal = document.getElementById("soft-confirm-modal");
+  if (modal) modal.classList.add("hidden");
+}
+
+function finishProcessedMailTransition(processedId) {
+  const nextGuidedId = advanceDay1GuidedIfMatch(processedId);
+  removeActiveMailFromTray();
+  state.activeMail = null;
+  resetToolOutputs();
+  if (nextGuidedId) {
+    const nextIdx = state.sack.findIndex((m) => m.id === nextGuidedId);
+    if (nextIdx !== -1) {
+      selectMailFromTray(nextIdx);
+      return;
+    }
+  }
+  renderAll();
+}
+
+function sortActiveMailToTown(townId, forceProceed = false) {
   if (!state.activeMail) return;
-  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) return;
+  if (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) {
+    showActionToast("Thư cá nhân/gia đình hãy bấm Cất Túi Cá Nhân ở mặt bàn!");
+    return;
+  }
   const mail = state.activeMail;
+  if (!forceProceed && !mail._guardrailConfirmed) {
+    const reason = getSoftGuardrailReason(mail);
+    if (reason) {
+      openSoftConfirmModal(reason.title, reason.message, () => {
+        mail._guardrailConfirmed = true;
+        sortActiveMailToTown(townId, true);
+      });
+      return;
+    }
+  }
 
   if (mail._rerouted) {
     state.dayStats.reroutePenalty += mail._rerouted.salaryPenalty;
@@ -835,10 +1115,7 @@ function sortActiveMailToTown(townId) {
     }
   }
   setTimeout(() => {
-    removeActiveMailFromTray();
-    state.activeMail = null;
-    resetToolOutputs();
-    renderAll();
+    finishProcessedMailTransition(mail.id);
   }, 150);
 }
 
@@ -859,10 +1136,7 @@ function keepPersonalMail() {
     markContextualTutorialSeen("timeMail");
   }
   setTimeout(() => {
-    removeActiveMailFromTray();
-    state.activeMail = null;
-    resetToolOutputs();
-    renderAll();
+    finishProcessedMailTransition(mail.id);
   }, 150);
 }
 
@@ -874,11 +1148,8 @@ function storeInDrawer() {
     markContextualTutorialSeen("timeMail");
   }
   if (audioSynth) audioSynth.playDrawerSlide();
-  removeActiveMailFromTray();
   state.drawer.push(mail);
-  state.activeMail = null;
-  resetToolOutputs();
-  renderAll();
+  finishProcessedMailTransition(mail.id);
 }
 
 function pullFromDrawer(index) {
@@ -905,14 +1176,21 @@ function resetCampaign() {
   state.clues = [];
   state.solvedClusters = [];
   state.pinSelection = { past: null, present: null, future: null };
+  state.activeClusterId = null;
+  state.pinSlotStatus = { past: null, present: null, future: null };
   state.mapDeductions = [];
   state.mapSelection = null;
   state.mapDrawings = [];
+  state.mapToolMode = "connect";
   state.totalSortedCount = 0;
   state.totalReroutePenalty = 0;
   state.dayStats = { sortedCount: 0, reroutePenalty: 0, processedLogs: [] };
   state.magnifierActive = false;
+  state.lampLitActive = false;
   state.revealedMicroClues = {};
+  state.openedLetterIds = [];
+  state.day1GuidedStep = 0;
+  state.pendingSoftConfirm = null;
   state.coalLitTonight = true;
   state.coldTonight = false;
   state.coalNightsLit = 0;
@@ -958,7 +1236,7 @@ function renderAll() {
     const currentSaved = Math.min(familyGoal, Math.max(0, state.money));
     hudFamily.textContent = `${formatVnd(currentSaved)} / ${formatVnd(familyGoal)}`;
   }
-  document.getElementById("hud-heat").textContent = state.coldTonight ? "Tắt" : "Ấm";
+  document.getElementById("hud-heat").textContent = state.coldTonight ? "Rét · Tay run" : "Ấm";
   const hudHeatStat = document.getElementById("hud-heat-stat");
   if (hudHeatStat) {
     hudHeatStat.title = state.coldTonight
@@ -972,8 +1250,16 @@ function renderAll() {
     sensoryEl.textContent = getSensoryMotif(state.day, state.money, state.coldTonight);
     sensoryEl.classList.toggle("is-freezing", state.coldTonight || state.money < 0);
   }
-  document.getElementById("hud-steam").textContent = `${state.steamLeft} / ${eco.dailySteamLimit}`;
-  document.getElementById("hud-drawer").textContent = `${state.drawer.length} / ${eco.maxPrivateDrawerItems}`;
+  document.getElementById("hud-steam").textContent = `${state.steamLeft}/${eco.dailySteamLimit}`;
+  document.getElementById("hud-drawer").textContent = `${state.drawer.length}/${eco.maxPrivateDrawerItems}`;
+  const kettleStatusLine = document.getElementById("kettle-status-line");
+  if (kettleStatusLine) {
+    kettleStatusLine.textContent = state.steamLeft > 0 ? `Còn ${state.steamLeft}/${eco.dailySteamLimit} lượt` : "Hết hơi nước";
+  }
+  const lampStatusLine = document.getElementById("lamp-status-line");
+  if (lampStatusLine && !state.lampLitActive) {
+    lampStatusLine.textContent = "Đang tắt · Miễn phí";
+  }
   document.getElementById("sack-count").textContent = state.sack.length;
   const trayStatusLine = document.getElementById("tray-status-line");
   if (trayStatusLine) {
@@ -992,15 +1278,20 @@ function renderAll() {
     ? state.sack
         .map((m, idx) => {
           const isAct = state.activeMail && state.activeMail.id === m.id;
+          const isLocked = isTrayItemGuidedLocked(m);
           const isPersonal = Boolean(m.isPersonalMail || m.isFamilyMail);
+          const isAnomalyUnopened = !isPersonal && (m.era === "past" || m.era === "future") && !m._opened;
           const townObj = state.data.campaign.towns.find((t) => t.id === m.townId);
           const routeLabel = isPersonal ? "Túi Cá Nhân" : (townObj ? townObj.name : m.townId);
+          const routeBadgeHtml = isAnomalyUnopened
+            ? `<span class="badge badge-anomaly">Thư lạc niên đại · Cần kiểm tra</span>`
+            : `<span class="badge badge-route">Tuyến: ${routeLabel}</span>`;
           return `
-            <li class="tray-item ${isAct ? "active" : ""}" onclick="selectMailFromTray(${idx})">
+            <li class="tray-item ${isAct ? "active" : ""} ${isLocked ? "is-guided-locked" : ""}" onclick="selectMailFromTray(${idx})">
               <div class="tray-item-top">
                 <span class="badge">Niên đại: ${m.exterior.postmarkYear}</span>
-                <span class="badge badge-route">Tuyến: ${routeLabel}</span>
-                <span class="muted">${m._opened ? "Đã mở" : "Chưa mở"}</span>
+                ${routeBadgeHtml}
+                <span class="muted">${isLocked ? "Đợi lá trước" : (m._opened ? "Đã mở" : "Chưa mở")}</span>
               </div>
               <div><strong>${m.exterior.recipientName}</strong></div>
               <div class="muted">${m.exterior.addressText}</div>
@@ -1026,6 +1317,17 @@ function renderAll() {
     document.getElementById("mail-era-badge").textContent = getEraLabel(m.era);
     const rerouteStamp = document.getElementById("mail-reroute-stamp");
     if (rerouteStamp) rerouteStamp.classList.toggle("hidden", !m._rerouted);
+    const guidedBanner = document.getElementById("mail-guided-banner");
+    if (guidedBanner) {
+      const guidedMsg = getGuidedBannerText(m);
+      if (guidedMsg) {
+        guidedBanner.innerHTML = `<span>${guidedMsg}</span> <button type="button" class="btn btn-mini" onclick="skipDay1GuidedFlow()">Bỏ qua dẫn dắt</button>`;
+        guidedBanner.classList.remove("hidden");
+      } else {
+        guidedBanner.classList.add("hidden");
+        guidedBanner.innerHTML = "";
+      }
+    }
     document.getElementById("mail-sender").textContent = m.exterior.senderName;
     document.getElementById("mail-recipient").textContent = m._rerouted ? m._rerouted.targetLabel : m.exterior.recipientName;
     document.getElementById("mail-address").textContent = m.exterior.addressText;
@@ -1095,19 +1397,25 @@ function renderAll() {
     }
 
     const reroutePanel = document.getElementById("reroute-panel");
-    if (isRerouteUnlocked() && m.rerouteOptions && m.rerouteOptions.length > 0 && !m._rerouted) {
+    if (isRerouteUnlocked() && m._opened && m.rerouteOptions && m.rerouteOptions.length > 0 && !m._rerouted) {
       reroutePanel.classList.remove("hidden");
       document.getElementById("reroute-select").innerHTML = m.rerouteOptions
         .map((o, i) => `<option value="${i}">${o.targetLabel} (Phạt -${formatVnd(o.salaryPenalty)})</option>`)
         .join("");
+      updateRerouteCostPreview();
     } else {
       reroutePanel.classList.add("hidden");
     }
   }
 
   // Render town bins
-  const disableTownBins = !state.activeMail || Boolean(state.activeMail.isPersonalMail || state.activeMail.isFamilyMail);
-  document.getElementById("town-bins").innerHTML = state.data.campaign.towns
+  const isPersonalActive = Boolean(state.activeMail && (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail));
+  const disableTownBins = !state.activeMail || isPersonalActive;
+  const binsContainer = document.getElementById("town-bins");
+  binsContainer.classList.toggle("is-personal-locked", isPersonalActive);
+  const personalNote = document.getElementById("personal-bins-note");
+  if (personalNote) personalNote.classList.toggle("hidden", !isPersonalActive);
+  binsContainer.innerHTML = state.data.campaign.towns
     .map(
       (t) => `
       <div class="town-bin" data-town-id="${t.id}">
@@ -1215,11 +1523,16 @@ function renderObjectiveBar() {
   }
 
   if (m.itemType !== "envelope" && !m._opened) {
-    bar.textContent = `📌 Việc cần làm: Bấm "Lật mặt sau" để đọc, rồi giao vào đúng Hộc Thị Trấn (còn ${remaining} thư).`;
+    bar.textContent = `📌 Việc cần làm: Bấm "Lật mặt sau" để đọc, rồi giao vào đúng Hộc Phân Tuyến (còn ${remaining} thư).`;
     return;
   }
 
-  bar.textContent = `📌 Việc cần làm: Kiểm tra địa chỉ / Đèn & Kính lúp, rồi kéo hoặc bấm giao vào Hộc Thị Trấn (còn ${remaining} thư).`;
+  if (m.itemType === "envelope" && !m._opened) {
+    bar.textContent = `📌 Trình tự: 1. Soi Đèn X-Ray [L] / Kính Lúp [K] (miễn phí) → 2. Giữ Ấm Nước [H] (-1 hơi nước) → 3. Giao Hộc hoặc giữ Ngăn Kéo (còn ${remaining} thư).`;
+    return;
+  }
+
+  bar.textContent = `📌 Việc cần làm: Kiểm tra địa chỉ & đối chiếu, rồi kéo hoặc bấm Giao vào Hộc Phân Tuyến (còn ${remaining} thư).`;
 }
 
 function setupDropZones() {
@@ -1415,7 +1728,19 @@ function bindEvents() {
   document.getElementById("btn-flip-postcard").addEventListener("click", flipPostcard);
   const btnKeepPersonal = document.getElementById("btn-keep-personal");
   if (btnKeepPersonal) btnKeepPersonal.addEventListener("click", keepPersonalMail);
+  const rerouteSelect = document.getElementById("reroute-select");
+  if (rerouteSelect) rerouteSelect.addEventListener("change", updateRerouteCostPreview);
   document.getElementById("btn-apply-reroute").addEventListener("click", applyReroute);
+  const btnSoftCancel = document.getElementById("btn-soft-confirm-cancel");
+  if (btnSoftCancel) btnSoftCancel.addEventListener("click", closeSoftConfirmModal);
+  const btnSoftProceed = document.getElementById("btn-soft-confirm-proceed");
+  if (btnSoftProceed) {
+    btnSoftProceed.addEventListener("click", () => {
+      const fn = state.pendingSoftConfirm;
+      closeSoftConfirmModal();
+      if (typeof fn === "function") fn();
+    });
+  }
   document.getElementById("btn-store-drawer").addEventListener("click", storeInDrawer);
   const zoneDrawer = document.getElementById("zone-drawer");
   if (zoneDrawer) zoneDrawer.addEventListener("click", storeInDrawer);
@@ -1431,8 +1756,6 @@ function bindEvents() {
   if (btnNotebookMap) btnNotebookMap.addEventListener("click", openMapModal);
   const btnCloseMap = document.getElementById("btn-close-map");
   if (btnCloseMap) btnCloseMap.addEventListener("click", closeMapModal);
-  const btnMapCircle = document.getElementById("btn-map-circle");
-  if (btnMapCircle) btnMapCircle.addEventListener("click", circleSelectedMapHotspot);
   const btnMapClear = document.getElementById("btn-map-clear");
   if (btnMapClear) btnMapClear.addEventListener("click", clearMapDrawings);
   document.querySelectorAll('input[name="coal-choice"]').forEach((radio) => {
