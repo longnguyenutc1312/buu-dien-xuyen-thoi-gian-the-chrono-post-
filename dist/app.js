@@ -1435,11 +1435,11 @@ function renderAll() {
     .map(
       (t) => `
       <div class="town-bin" data-town-id="${t.id}">
-        <div class="town-bin-info">
+        <div class="town-bin-header">
           <strong>${t.name}</strong>
-          <div class="town-bin-desc">${t.description || ""}</div>
+          <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${disableTownBins ? "disabled" : ""}>Giao vào hộc</button>
         </div>
-        <button class="btn" onclick="sortActiveMailToTown('${t.id}')" ${disableTownBins ? "disabled" : ""}>Giao vào hộc</button>
+        <div class="town-bin-desc">${t.description || ""}</div>
       </div>`
     )
     .join("");
