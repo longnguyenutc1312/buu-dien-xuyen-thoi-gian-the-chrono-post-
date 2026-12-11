@@ -1117,9 +1117,16 @@ body::after {
 }
 
 .mail-actions {
+  position: sticky;
+  bottom: -16px;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  margin-top: auto;
+  padding: 10px 0 12px;
+  background: inherit;
+  border-top: 1px dashed rgba(168, 146, 116, 0.45);
 }
 
 .reroute-panel {

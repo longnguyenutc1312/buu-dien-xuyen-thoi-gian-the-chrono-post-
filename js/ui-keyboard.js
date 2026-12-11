@@ -157,8 +157,8 @@ function initKeyboardControls() {
     } else if (key === "d") {
       e.preventDefault();
       storeInDrawer();
-    } else if (key === "t") {
-      if (state.activeMail && state.activeMail.isPersonalMail) {
+    } else if (key === "t" || key === "x") {
+      if (state.activeMail && (state.activeMail.isPersonalMail || state.activeMail.isFamilyMail) && state.activeMail._opened) {
         e.preventDefault();
         keepPersonalMail();
       }
