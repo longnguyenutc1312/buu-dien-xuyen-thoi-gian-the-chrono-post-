@@ -174,14 +174,50 @@ assert.strictEqual(ChronoEngine.parseSaveSnapshot({ ...snap, day: 9 }), null, "O
 assert.strictEqual(ChronoEngine.parseSaveSnapshot(null), null, "Null must return null");
 assert.strictEqual(parsedSnap.chapterId, "chapter_1", "Legacy snapshot without chapterId defaults to chapter_1");
 
-// 12. Chapter 2 (Ga Xep Deo May) Day 1 & Day 2 tests
+// 12. Chapter 2 (Ga Xep Deo May) Day 1, Day 2 & Day 3 tests
 const ch2Data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/chapter2_deo_may.json"), "utf8"));
+assert.strictEqual(ch2Data.campaign.totalDays, 3, "Chapter 2 campaign.totalDays must be 3");
 const ch2Flags = { train04_warned: false, khai_exposed: false, xom_rung_supplied: false };
 const ch2Day1 = ChronoEngine.buildDaySack(ch2Data, 1, ch2Flags);
 assert.strictEqual(ch2Day1.length, 11, "Chapter 2 Day 1 must load 11 items (7 open/side + 3 sealed + ticket intro)");
 
 const ch2Day2 = ChronoEngine.buildDaySack(ch2Data, 2, ch2Flags);
 assert.strictEqual(ch2Day2.length, 11, "Chapter 2 Day 2 must load 11 items (7 open/side + 3 sealed + family mail)");
+
+const ch2Day3Both = ChronoEngine.buildDaySack(ch2Data, 3, { ...ch2Flags, train04_warned: true, khai_exposed: true });
+assert.strictEqual(ch2Day3Both.length, 9, "Chapter 2 Day 3 (both flags true) must load 9 items");
+assert(
+  ["c2_d3_thankyou_lan_anh_1998", "c2_d3_ripple_xom_rung_2003", "c2_d3_sos_xom_rung_1998", "c2_d3_inspector_arrest_khai", "c2_d3_env_independent_switch_order"].every(
+    (id) => ch2Day3Both.some((l) => l.id === id)
+  ),
+  "Chapter 2 Day 3 (both flags true) must include branch A1, B1, and hidden switch order"
+);
+assert.strictEqual(
+  ch2Day3Both.filter((l) => l.itemType === "envelope").length,
+  2,
+  "Chapter 2 Day 3 (both flags true) must have exactly 2 envelopes (2 steam limit)"
+);
+assert(
+  !ch2Day3Both.some((l) => l.id === "c2_d3_red_alert_deomay_1998" || l.id === "c2_d3_guard_log_escape"),
+  "Chapter 2 Day 3 (both flags true) must exclude red alert and escape log"
+);
+
+const ch2Day3None = ChronoEngine.buildDaySack(ch2Data, 3, ch2Flags);
+assert.strictEqual(ch2Day3None.length, 6, "Chapter 2 Day 3 (both flags false) must load 6 items");
+assert(
+  ch2Day3None.some((l) => l.id === "c2_d3_red_alert_deomay_1998") &&
+    ch2Day3None.some((l) => l.id === "c2_d3_guard_log_escape") &&
+    !ch2Day3None.some((l) => l.id === "c2_d3_env_independent_switch_order"),
+  "Chapter 2 Day 3 (both flags false) must include red alert & escape log and exclude hidden switch order"
+);
+
+const ch2Day3WarnOnly = ChronoEngine.buildDaySack(ch2Data, 3, { ...ch2Flags, train04_warned: true });
+assert.strictEqual(ch2Day3WarnOnly.length, 8, "Chapter 2 Day 3 (train04_warned only) must load 8 items");
+assert(!ch2Day3WarnOnly.some((l) => l.id === "c2_d3_env_independent_switch_order"), "Hidden switch order requires khai_exposed");
+
+const ch2Day3KhaiOnly = ChronoEngine.buildDaySack(ch2Data, 3, { ...ch2Flags, khai_exposed: true });
+assert.strictEqual(ch2Day3KhaiOnly.length, 6, "Chapter 2 Day 3 (khai_exposed only) must load 6 items");
+assert(!ch2Day3KhaiOnly.some((l) => l.id === "c2_d3_env_independent_switch_order"), "Hidden switch order requires train04_warned");
 
 const ch2MapDed = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "connect", ["ga_da_trang", "ga_deo_may"]);
 assert(ch2MapDed.matched && ch2MapDed.deduction.id === "c2_ded_clock_12min", "Chapter 2 map deduction 12-min trap must match");
@@ -191,6 +227,9 @@ assert(ch2MapDed2.matched && ch2MapDed2.deduction.id === "c2_ded_alibi_road", "C
 
 const ch2MapDed3 = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "circle", ["nhanh_tranh_cu"]);
 assert(ch2MapDed3.matched && ch2MapDed3.deduction.id === "c2_ded_taluy_car7", "Chapter 2 Day 2 map deduction Vach Ta-luy Tay must match");
+
+const ch2MapDed4 = ChronoEngine.evaluateMapDeduction(ch2Data.map.deductions, "connect", ["tram_gac_deo_may", "xom_rung"]);
+assert(ch2MapDed4.matched && ch2MapDed4.deduction.id === "c2_ded_xom_rung_branch", "Chapter 2 Day 3 map deduction Xom Rung branch must match");
 
 const ch2PartialPin = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, ["c2_clue_car7_1989", "c2_clue_crash_2003"]);
 assert.strictEqual(ch2PartialPin.matched, false, "Chapter 2 Pinboard must NOT match with only 2 clues");
@@ -229,7 +268,12 @@ assert.strictEqual(ch2HintsDay1[1].unlocked, false, "C2 Day 1 Trap 2 must be loc
 assert.strictEqual(ch2HintsDay1[2].unlocked, false, "C2 Day 1 Trap 3 must be locked");
 
 const ch2HintsDay2 = ChronoEngine.getMapDeductionHints(ch2Data.map.deductions, 2);
-assert(ch2HintsDay2.every((h) => h.unlocked && typeof h.hint === "string"), "C2 Day 2 must unlock all 3 map hints");
+assert.strictEqual(ch2HintsDay2.length, 4, "C2 must return 4 map deduction hints");
+assert(ch2HintsDay2.slice(0, 3).every((h) => h.unlocked && typeof h.hint === "string"), "C2 Day 2 must unlock first 3 map hints");
+assert.strictEqual(ch2HintsDay2[3].unlocked, false, "C2 Day 2 Trap 4 (hintDay 3) must be locked");
+
+const ch2HintsDay3 = ChronoEngine.getMapDeductionHints(ch2Data.map.deductions, 3);
+assert(ch2HintsDay3.every((h) => h.unlocked && typeof h.hint === "string"), "C2 Day 3 must unlock all 4 map hints");
 
 const noHintTest = ChronoEngine.getMapDeductionHints([{ id: "no_hint", action: "circle" }], 5);
 assert.strictEqual(noHintTest[0].unlocked, false, "Deduction without hint must remain locked");
@@ -242,17 +286,89 @@ const ch2Cluster2Seal = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.cl
 ]);
 assert(ch2Cluster2Seal.matched && ch2Cluster2Seal.cluster.id === "c2_cluster_car7", "Chapter 2 Cluster 2 (Car 7) must also solve via seal_1998");
 
-const ch2Ending = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true, khai_exposed: true }, 20, {
-  coldNights: 1,
-  familyFundSaved: 20,
+const ch2Cluster3 = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
+  "c2_clue_inspector_1989",
+  "c2_clue_xom_rung_supply",
+  "c2_clue_xom_rung_2003_d3"
+]);
+assert(ch2Cluster3.matched && ch2Cluster3.cluster.id === "c2_cluster_xom_rung", "Chapter 2 Cluster 3 (Xom Rung) must solve on Day 3");
+
+const ch2Cluster3Alt = ChronoEngine.evaluatePinboardCluster(ch2Data.pinboard.clusters, [
+  "c2_clue_inspector_1989",
+  "c2_clue_xom_rung_thao_1998",
+  "c2_clue_xom_rung_2003_d3"
+]);
+assert(ch2Cluster3Alt.matched && ch2Cluster3Alt.cluster.id === "c2_cluster_xom_rung", "Chapter 2 Cluster 3 must also solve via Co Thao letter clue");
+
+const ch2CrashClue = ch2Data.pinboard.clues.find((c) => c.id === "c2_clue_crash_2003");
+const ch2XomRungClue = ch2Data.pinboard.clues.find((c) => c.id === "c2_clue_xom_rung_2003_d3");
+assert(
+  ChronoEngine.getClueDisplayState(ch2CrashClue, { ...ch2Flags, train04_warned: true }).isInvalidated === true,
+  "c2_clue_crash_2003 must be invalidated when train04_warned is true"
+);
+assert(
+  ChronoEngine.getClueDisplayState(ch2XomRungClue, { ...ch2Flags, xom_rung_supplied: true }).isInvalidated === true,
+  "c2_clue_xom_rung_2003_d3 must be invalidated when xom_rung_supplied is true"
+);
+
+const ch2EndingWarn = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true, khai_exposed: true }, 25, {
+  coldNights: 2,
+  familyFundSaved: 25,
   familyGoal: 40,
   nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
 });
-assert.strictEqual(ch2Ending.id, "c2_day2_slice_complete", "Chapter 2 Day 2 ending must resolve cleanly");
-assert(ch2Ending.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 2 ending must warn about Butterfly Guilt when train04_warned is true");
+assert.strictEqual(ch2EndingWarn.id, "c2_day3_slice_complete", "Chapter 2 Day 3 ending must resolve cleanly");
+assert.strictEqual(ch2EndingWarn.tone, "warn", "Chapter 2 Day 3 ending must be warn when train04_warned && !xom_rung_supplied");
+assert(ch2EndingWarn.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 3 ending must warn about Butterfly Guilt when train04_warned && !xom_rung_supplied");
 
-const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 2 });
-const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 2);
-assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2" && ch2Parsed.day === 2, "Chapter 2 Day 2 snapshot must preserve chapterId and day");
+const ch2EndingGood = ChronoEngine.resolveChapterEnding(
+  "chapter_2",
+  { train04_warned: true, khai_exposed: true, xom_rung_supplied: true },
+  40,
+  {
+    coldNights: 2,
+    familyFundSaved: 40,
+    familyGoal: 40,
+    nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
+  }
+);
+assert.strictEqual(ch2EndingGood.id, "c2_day3_slice_complete", "Chapter 2 Day 3 good ending must resolve cleanly");
+assert.strictEqual(ch2EndingGood.tone, "good", "Chapter 2 Day 3 ending must be good when all 3 flags true");
+assert(!ch2EndingGood.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 3 good ending must not warn about Butterfly Guilt");
+
+const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 3, day1GuidedStep: 4, openedLetterIds: ["c2_d1_ticket_intro"] });
+const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 3);
+assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2" && ch2Parsed.day === 3, "Chapter 2 Day 3 snapshot must preserve chapterId and day");
+assert.strictEqual(ch2Parsed.day1GuidedStep, 4, "Snapshot must preserve day1GuidedStep");
+assert.deepStrictEqual(ch2Parsed.openedLetterIds, ["c2_d1_ticket_intro"], "Snapshot must preserve openedLetterIds");
+assert(ChronoEngine.SAVE_FIELDS.includes("day1GuidedStep") && ChronoEngine.SAVE_FIELDS.includes("openedLetterIds"), "SAVE_FIELDS must include day1GuidedStep & openedLetterIds");
+
+// 14. Day 1 Guided 4-Mail Order & Map Evidence Refs (UX Redesign 2026-12-11)
+assert.deepStrictEqual(
+  d1.slice(0, 4).map((l) => l.id),
+  ["d1_env_dam_report_2004", "d1_family_letter_1", "d1_post_foreman_greeting", "d1_env_past_cement_1992"],
+  "Chapter 1 Day 1 first 4 letters must follow the guided onboarding sequence"
+);
+assert.deepStrictEqual(
+  ch2Day1.slice(0, 4).map((l) => l.id),
+  ["c2_d1_ticket_intro", "c2_d1_family_mai", "c2_d1_postcard_passenger_1989", "c2_d1_env_manifest_1989"],
+  "Chapter 2 Day 1 first 4 letters must follow the guided onboarding sequence"
+);
+assert(data.map.deductions.every((d) => Array.isArray(d.evidenceRefs) && d.evidenceRefs.length > 0), "All Chapter 1 map deductions must include evidenceRefs");
+assert(ch2Data.map.deductions.every((d) => Array.isArray(d.evidenceRefs) && d.evidenceRefs.length > 0), "All Chapter 2 map deductions must include evidenceRefs");
+
+const targetPartial = ChronoEngine.evaluatePinboardCluster(
+  data.pinboard.clusters,
+  ["clue_past_cement_cut", "clue_present_bribe", "clue_future_harbor_loss"],
+  "cluster_dam_conspiracy"
+);
+assert(
+  targetPartial.partialMatch &&
+    targetPartial.partialMatch.cluster.id === "cluster_dam_conspiracy" &&
+    targetPartial.partialMatch.mismatchedEra === "future" &&
+    Array.isArray(targetPartial.partialMatch.matchedEras) &&
+    targetPartial.partialMatch.matchedEras.length === 2,
+  "evaluatePinboardCluster with targetClusterId must return partialMatch with matchedEras"
+);
 
 console.log("ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!");

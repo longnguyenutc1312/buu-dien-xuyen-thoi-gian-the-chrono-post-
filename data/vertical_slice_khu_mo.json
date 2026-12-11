@@ -137,6 +137,42 @@
       ]
     },
     {
+      "id": "d1_env_past_cement_1992",
+      "day": 1,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "khu_mo",
+      "exterior": {
+        "senderName": "Xí nghiệp Vật tư",
+        "recipientName": "Ban Quản lý Công trình",
+        "addressText": "Công trường Đập số 3, Khu Mỏ Cũ",
+        "postmarkYear": 1992,
+        "stampNote": "Giấy pơ-luya ố vàng, dấu bưu điện mực tím đã nhòe, tem 400đ, mép phong bì bám bụi vôi xi măng.",
+        "xrayObject": {
+          "shapeId": "receipt_stamp",
+          "hintText": "Bóng mờ của một phiếu xuất kho đóng dấu tròn."
+        }
+      },
+      "body": {
+        "text": "PHIẾU XUẤT KHO SỐ 402/VT (1992): Tổng xuất 1.000 tấn xi măng PC40. Nơi nhận thực tế: 700 tấn giao tại Bến Đập Cửa xả 3; 300 tấn còn lại có dòng ghi chú viết tay: 'Gửi tạm kho bãi số 4 – cuối Phố Đập Cũ (đã ký nhận: H.)'.",
+        "hiddenClueId": "clue_past_cement_cut"
+      },
+      "microClues": [
+        {
+          "id": "mc_d1_cement_dust",
+          "surface": "exterior",
+          "targetLabel": "Mép phong bì bám bụi",
+          "revealedText": "Hạt bụi vôi xi măng PC40 khô cứng (hồ sơ công trình 1992) — nhận diện thư Quá Khứ không tốn hơi nước."
+        },
+        {
+          "id": "mc_d1_cement_pencil",
+          "surface": "body",
+          "targetLabel": "Vết bút chì tẩy dở cạnh chữ ký H.",
+          "revealedText": "Nét hằn bút chì chưa tẩy hết của thủ kho: \"Ông Hùng dặn không ghi vào sổ cái.\""
+        }
+      ]
+    },
+    {
       "id": "d1_post_street_1",
       "day": 1,
       "itemType": "postcard",
@@ -189,42 +225,6 @@
       "body": {
         "text": "Nước rỉ ở chân Cửa xả số 3 đục ngầu phù sa, nhưng ông Cai Hùng cấm tiệt thợ thuyền lại gần."
       }
-    },
-    {
-      "id": "d1_env_past_cement_1992",
-      "day": 1,
-      "itemType": "envelope",
-      "era": "past",
-      "townId": "khu_mo",
-      "exterior": {
-        "senderName": "Xí nghiệp Vật tư",
-        "recipientName": "Ban Quản lý Công trình",
-        "addressText": "Công trường Đập số 3, Khu Mỏ Cũ",
-        "postmarkYear": 1992,
-        "stampNote": "Giấy pơ-luya ố vàng, dấu bưu điện mực tím đã nhòe, tem 400đ, mép phong bì bám bụi vôi xi măng.",
-        "xrayObject": {
-          "shapeId": "receipt_stamp",
-          "hintText": "Bóng mờ của một phiếu xuất kho đóng dấu tròn."
-        }
-      },
-      "body": {
-        "text": "PHIẾU XUẤT KHO SỐ 402/VT (1992): Tổng xuất 1.000 tấn xi măng PC40. Nơi nhận thực tế: 700 tấn giao tại Bến Đập Cửa xả 3; 300 tấn còn lại có dòng ghi chú viết tay: 'Gửi tạm kho bãi số 4 – cuối Phố Đập Cũ (đã ký nhận: H.)'.",
-        "hiddenClueId": "clue_past_cement_cut"
-      },
-      "microClues": [
-        {
-          "id": "mc_d1_cement_dust",
-          "surface": "exterior",
-          "targetLabel": "Mép phong bì bám bụi",
-          "revealedText": "Hạt bụi vôi xi măng PC40 khô cứng (hồ sơ công trình 1992) — nhận diện thư Quá Khứ không tốn hơi nước."
-        },
-        {
-          "id": "mc_d1_cement_pencil",
-          "surface": "body",
-          "targetLabel": "Vết bút chì tẩy dở cạnh chữ ký H.",
-          "revealedText": "Nét hằn bút chì chưa tẩy hết của thủ kho: \"Ông Hùng dặn không ghi vào sổ cái.\""
-        }
-      ]
     },
     {
       "id": "d1_env_harbor_clinic",
@@ -1259,7 +1259,19 @@
         "summary": "Bờ Đông Cửa xả số 3 bị vách núi chặn kín. Đường đất vòng qua Cầu Hạ Lưu tới Trạm Bưu Điện dài 5 km + 2 km = 7 km — Cai Hùng không thể đi bộ trong 45 phút!",
         "mapNote": "Bút chì đỏ: Bờ Đông Cửa xả số 3 không có đường; Cai Hùng nói dối về giờ đi bộ lúc 07:30.",
         "hintDay": 1,
-        "hint": "Cai Hùng khai 07:30 đi bộ kiểm tra Cửa xả số 3 rồi gửi thiệp lúc 08:15. Quãng đường đó có đi bộ kịp không?"
+        "hint": "Cai Hùng khai 07:30 đi bộ kiểm tra Cửa xả số 3 rồi gửi thiệp lúc 08:15. Quãng đường đó có đi bộ kịp không?",
+        "evidenceRefs": [
+          {
+            "letterId": "d1_post_foreman_greeting",
+            "label": "Thiệp Cai Hùng",
+            "text": "Khai 07:30 tự đi bộ men bờ Đông lên kiểm tra Cửa xả số 3 rồi về gửi thiệp."
+          },
+          {
+            "microClueId": "mc_d1_greeting_stamp",
+            "label": "Dấu mộc Kính Lúp",
+            "text": "Đóng dấu 08:15 tại Trạm Bưu Điện Liên Huyện — chỉ cách 45 phút."
+          }
+        ]
       },
       {
         "id": "trap_2_warehouse_1992",
@@ -1269,7 +1281,19 @@
         "summary": "Kho Bãi Số 4 (nơi giấu 300 tấn xi măng PC40) nằm trong ranh giới [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu, không phải rìa Đông Đường Bình Minh.",
         "mapNote": "Bút chì đỏ: Kho Bãi Số 4 nằm trong [Khu Phố Cũ 1992] sát chân Cầu Hạ Lưu.",
         "hintDay": 1,
-        "hint": "Phiếu xuất kho 1992 ghi \"kho bãi số 4 – cuối Phố Đập Cũ\". Ngày nay nơi đó nằm ở đâu?"
+        "hint": "Phiếu xuất kho 1992 ghi \"kho bãi số 4 – cuối Phố Đập Cũ\". Ngày nay nơi đó nằm ở đâu?",
+        "evidenceRefs": [
+          {
+            "clueId": "clue_past_cement_cut",
+            "label": "Phiếu xuất kho 1992",
+            "text": "300 tấn xi măng PC40 gửi tạm vào Kho bãi số 4 – cuối Phố Đập Cũ."
+          },
+          {
+            "mapNoteMatch": "Đường Bình Minh",
+            "label": "Cập nhật địa danh",
+            "text": "Phố Đập Cũ nay là Đường Bình Minh; cuối phố cũ giáp Cầu Hạ Lưu."
+          }
+        ]
       },
       {
         "id": "trap_3_escape_highway",
@@ -1279,7 +1303,24 @@
         "summary": "Chỉ có Đường Bình Minh → Ngã Ba Tỉnh Lỵ (dấu vuông) là Đường nhựa 2 vạch đủ khổ cho xe tải thùng kín 3,5 tấn; nhánh xuống Bến Cá là đường đất/đê hẹp.",
         "mapNote": "Bút chì đỏ: Chốt chặn hướng Ngã Ba Tỉnh Lỵ (Đường nhựa) — loại trừ hướng Bến Cá.",
         "hintDay": 2,
-        "hint": "Xe tải thùng kín 21:30 và chuyến ghe 22:00 — đâu mới là hướng thoát thật?"
+        "hint": "Xe tải thùng kín 21:30 và chuyến ghe 22:00 — đâu mới là hướng thoát thật?",
+        "evidenceRefs": [
+          {
+            "letterId": "d2_post_foreman_moving_slip",
+            "label": "Biên nhận Nhà xe Thanh Bình",
+            "text": "Xe tải thùng kín 3,5 tấn bốc đồ lúc 21:30 đêm 17/11, tắt đèn pha đi tỉnh."
+          },
+          {
+            "microClueId": "mc_d2_moving_stamp",
+            "label": "Dấu vuông Kính Lúp",
+            "text": "Trạm Chuyển Tiếp Ngã Ba Tỉnh Lỵ — 17:40 (trục đường nhựa nét đôi)."
+          },
+          {
+            "mapNoteMatch": "Bến Cá",
+            "label": "Tin mồi nhử Bến Cá",
+            "text": "Bưu thiếp đặt ghe máy 22:00 ở Bến Cá — đường xuống Bến Cá là đường đất/đê hẹp."
+          }
+        ]
       },
       {
         "id": "trap_4_high_road_meds",
@@ -1292,7 +1333,14 @@
         "summary": "Nhánh 4 km qua đồng trũng bị ngập lụt. Xe bưu chính chở thuốc về Trạm Xá – Xóm Cảng bắt buộc vòng tuyến đồi cao 6 km từ Ngã Ba Tỉnh Lỵ.",
         "mapNote": "Bút chì đỏ: Tuyến giao thuốc an toàn qua đồi cao phía Đông (6 km) tới Trạm Xá Xóm Cảng.",
         "hintDay": 3,
-        "hint": "Đường 4 km đã ngập. Xe chở thuốc phải đi tuyến nào tới Trạm Xá?"
+        "hint": "Đường 4 km đã ngập. Xe chở thuốc phải đi tuyến nào tới Trạm Xá?",
+        "evidenceRefs": [
+          {
+            "mapNoteMatch": "đồi cao 6 km",
+            "label": "Thông báo Hạt Giao Thông",
+            "text": "Đường đất 4 km đã ngập sâu; tuyến duy nhất còn thông là đường đồi cao 6 km từ Ngã Ba Tỉnh Lỵ qua Trạm Xá Xóm Cảng."
+          }
+        ]
       }
     ]
   }

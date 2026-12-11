@@ -1,8 +1,8 @@
 # Bưu Điện Xuyên Thời Gian (The Chrono Post) — Tóm Tắt Tiến Độ Dự Án
 
 > **Thư mục dự án:** `D:\Bưu Điện Xuyên Thời Gian` (trước đây là `d:\Game`)  
-> **Cập nhật lần cuối:** 2026-12-10  
-> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Kiến trúc Multi-Chapter + Chương 2 Đêm 1 & Đêm 2 (*Ga Xép Đèo Mây*, 23 bưu phẩm, 3 Bẫy Bản đồ, 12 manh mối Pinboard) + Tái cấu trúc UX, Nhịp Mở Tính Năng, Cú Móc Đêm 1 & Vá Lỗi Kính Lúp trên Thư Dài + Dev Director (`F2`)**. Đang chuyển sang hoàn thiện **Đêm 3–4 của Chương 2** (**Giai đoạn 5**).
+> **Cập nhật lần cuối:** 2026-12-11  
+> **Trạng thái hiện tại:** Đã hoàn thành **Giai đoạn 1, 2, 3, 4 + Kiến trúc Multi-Chapter + Chương 2 Đêm 1–3 (*Ga Xép Đèo Mây*) + Đợt Tái thiết kế Trải nghiệm Nhập cuộc & Hệ thống Cơ chế (2026-12-11: HUD có nhãn, Đường ray 4 lá Đêm 1, 4 đầu ra tách bạch & Cảnh báo mềm, Bản Đồ 2 chế độ kèm trích dẫn, Pinboard chọn Hồ sơ trước)**. Đang chuyển sang hoàn thiện **Đêm 4 của Chương 2** (**Giai đoạn 5**).
 
 ---
 
@@ -14,7 +14,7 @@
 | **2. Greybox Prototype (Core Loop)** | Đã xong | Vòng lặp 1 ngày, kéo-thả/bấm nút dụng cụ, kinh tế sinh tồn, Ngăn kéo riêng (max 2). |
 | **3. State Engine & Pinboard (Vertical Slice)** | Đã xong | Bộ máy nhân quả xuyên ngày, Pinboard Hồ Sơ Vụ Án, kịch bản Chương 1 (4 ngày, 25 lá thư, 4 kết cục). |
 | **4. Đánh bóng Xúc giác, Diegetic UI & Âm thanh** | Đã xong | Giao diện bàn làm việc 1998, ảnh bìa Intro + hướng dẫn 2 bước, 10 SVG X-ray soi theo chuột/cảm ứng, nhạc nền Noir + âm thanh môi trường (xe cộ, còi, chim đêm), responsive Desktop/Mobile, bản đóng gói `dist/`. |
-| **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Đang thực hiện | Đã hoàn thành kiến trúc Multi-Chapter, **Đêm 1 & Đêm 2 Chương 2** (`data/chapter2_deo_may.json`, 11 bưu phẩm/đêm gồm tin thư đời sống, 3 Bẫy Bản đồ) & `docs/Chapter2_Design.md`; còn lại viết Đêm 3–4 Chương 2 và các chương tiếp theo. |
+| **5. Mở rộng Nội dung & Cân bằng Kinh tế** | Đang thực hiện | Đã hoàn thành kiến trúc Multi-Chapter, **Đêm 1–3 Chương 2** (`data/chapter2_deo_may.json`, 33 bưu phẩm qua 3 đêm, 4/4 Bẫy Bản đồ, 3/3 Cụm Pinboard + `invalidatedByFlag`) & `docs/Chapter2_Design.md`; còn lại viết Đêm 4 Chương 2 và các chương tiếp theo. |
 | **6. Blind Playtest & Đóng gói Web** | Đang thực hiện | Đã xong Auto-save `localStorage` (`chronoPost.save.v1`), `validate_data.js`, dọn lịch sử Git và deploy `dist/` lên GitHub Pages (`gh-pages`) & Cloudflare Pages; còn lại Blind Playtest & xuất bản Itch.io. |
 
 ---
@@ -97,6 +97,12 @@
 - **Tinh giản giao diện & vào thẳng Ca 1 (`index.html`, `styles.css`):** Nút **Bắt đầu Ca trực →** vào thẳng Đêm 1 với lá thư 2004 đặt sẵn trên bàn; gom hoàn cảnh/lưu ý/phím tắt vào nút `?`; sắp xếp trục `1. Khay Thư` (`#tray-status-line` + `<details id="notebook-details">`) → Mặt bàn (gỡ 3 nút trùng lặp `#btn-inspect-lamp`, `#btn-inspect-mag`, `#btn-steam-hold`, thêm `#magnifier-state-pill` & dấu mực đỏ `#mail-reroute-stamp`) → `3. Hộc Thị Trấn` & `Ngăn Kéo Riêng`; Sổ Chi Tiêu (`#ledger-modal`) dùng 2 thẻ radio song song chọn đốt than.
 - **Sửa lỗi Kính Lúp & X-Ray trên thư dài (`index.html`, `app.js`, `styles.css`):** Chuyển `#magnifier-lens` sang `position: fixed` bám trực tiếp `clientX/Y`, dò `microClues` bằng `document.elementsFromPoint`, cộng `scrollLeft`/`scrollTop` cho `--xray-x`/`--xray-y`, tắt xoay `-0.6deg` khi mở thân thư/bật kính lúp, và gắn listener `scroll` trên `#active-mail-card`. Đã đồng bộ 8 file sửa đổi sang `dist/`.
 
+### 2026-12-11 — Tái thiết kế Trải nghiệm Nhập cuộc & Hệ thống Cơ chế (3 Đợt)
+- **Đợt 1 — Hiển thị cốt lõi (`index.html`, `styles.css`, `js/ui-ledger.js`):** Gắn nhãn chữ & tooltip đầy đủ cho cả 5 thẻ HUD (`Tiền công`, `Quỹ bé An`, `Lò than`, `Hơi nước`, `Ngăn kéo`), hiển thị đầy đủ cả trên mobile (`≤ 720px`); thêm tiêu đề `2. Mặt Bàn Kiểm Tra`; rút gọn 3 thẻ công cụ còn 2 dòng; làm rõ mô tả Ngăn Kéo Riêng; thêm tóm tắt kinh tế 1 dòng vào `#ledger-modal` và đồng bộ bảng `?`.
+- **Đợt 2 — Đường ray 4 lá Đêm 1, 4 đầu ra & Cảnh báo mềm (`app.js`, `engine.js`, `js/ui-onboarding.js`, `js/ui-keyboard.js`, `js/ui-dev.js`, `data/*.json`):** Sắp xếp 4 lá mở đầu Đêm 1 cho cả Chương 1 & Chương 2 theo trình tự dẫn dắt tuần tự (có nút `Bỏ qua dẫn dắt`, tự mở sẵn lá `freeOpen`); thay nhãn `Tuyến:` trên thư lạc niên đại chưa mở thành `Thư lạc niên đại · Cần kiểm tra`; chỉ hiện Nhãn Chuyển Hướng sau khi mở đọc thư kèm preview `-15.000đ`; khóa Hộc Phân Tuyến với `isPersonalMail`; thêm hộp thoại xác nhận mềm `#soft-confirm-modal`; thêm thẻ `#mail-clue-saved-badge` + nhấp nháy Sổ Tay khi lưu manh mối; sửa `isMapUnlocked()` nhận `mc_c2_d1_bag_time` và sửa `renderAll()` trong `js/ui-dev.js`.
+- **Đợt 3 — Bản Đồ 2 chế độ kèm trích dẫn & Pinboard chọn Hồ sơ trước (`schemas/map.schema.json`, `validate_data.js`, `js/ui-map.js`, `js/ui-pinboard.js`, `engine.js`):** Bổ sung `evidenceRefs` cho toàn bộ 4 bẫy Chương 1 & 3 bẫy Chương 2 hiển thị ngay dưới từng nghi vấn; tách 2 nút chế độ đối xứng *Nối lộ trình · 2 điểm* / *Khoanh điểm mù · 1 điểm*; đổi Pinboard sang luồng chọn Hồ sơ Vụ án trước, giữ nguyên 2 ô đúng viền xanh khi `partialMatch` và gom manh mối `✓ Đã dùng` xuống cuối. Đã đồng bộ 12 file sửa đổi sang `dist/`.
+- **Hoàn thiện Chương 2 — Đêm 3 (*Sóng phản hồi Tương lai & Lệnh mở ghi phút chót*):** Nâng `data/chapter2_deo_may.json` lên `totalDays: 3` (33 bưu phẩm: 4 lá cố định/gia đình + các nhánh `train04_warned` / `khai_exposed` + quyết định ẩn `c2_d3_env_independent_switch_order` bật `xom_rung_supplied`), bổ sung **Bẫy Bản đồ 4/4** (`c2_ded_xom_rung_branch`), bật `invalidatedByFlag` gạch đỏ các mảnh `2003` khi đổi dòng thời gian, tối ưu & chèn 4 ảnh vật chứng Đêm 3 (`c2_d3_frost_booth_4c.jpg`, `c2_d3_ripple_2003_oil.jpg`, `c2_d3_arrest_clock_key.jpg`, `c2_d3_switch_order_key.jpg`), cập nhật `engine.js`, `js/ui-ledger.js`, `js/ui-dev.js`, `index.html`, `test_engine.js` và đồng bộ toàn bộ `dist/`.
+
 ---
 
 ## 3. Cấu trúc File hiện có trong `D:\Bưu Điện Xuyên Thời Gian`
@@ -121,9 +127,10 @@
 ---
 
 ## 4. Kết quả Kiểm thử gần nhất
-- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js` (bao gồm `js/ui-dev.js`, `js/ui-pinboard.js`, `js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-keyboard.js`), `validate_data.js`, `test_engine.js`: **Pass (exit code 0)** (2026-12-10).
-- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **PASS** cả `data/vertical_slice_khu_mo.json` và `data/chapter2_deo_may.json` (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`, exit code 0) (2026-12-10).
-- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!`** (exit code 0 — bao gồm test Đêm 1–2 Chương 2, 3 Bẫy Bản đồ Chương 2, Pinboard `alt*ClueIds` & `partialMatch`, và Save Snapshot Đêm 2) (2026-12-10).
+- `node --check` cho `engine.js`, `app.js`, `js/audio-synth.js`, `js/ui-*.js` (bao gồm `js/ui-dev.js`, `js/ui-pinboard.js`, `js/ui-ledger.js`, `js/ui-onboarding.js`, `js/ui-keyboard.js`), `validate_data.js`, `test_engine.js`: **Pass (exit code 0)** (2026-12-11).
+- `node "D:\Bưu Điện Xuyên Thời Gian\validate_data.js"`: **PASS** cả `data/vertical_slice_khu_mo.json` và `data/chapter2_deo_may.json` (`ALL SCHEMA & INTEGRITY CHECKS PASSED!`, exit code 0) (2026-12-11).
+- `node "D:\Bưu Điện Xuyên Thời Gian\test_engine.js"`: **`ALL CHAPTER 1 & CHAPTER 2 ENGINE TESTS PASSED!`** (exit code 0 — bao gồm test đường ray 4 lá Đêm 1 Chương 1–2, `evidenceRefs` bản đồ, Pinboard `targetClusterId` + `partialMatch.matchedEras`, và Save Snapshot `day1GuidedStep`/`openedLetterIds`) (2026-12-11).
+- **Kiểm tra trình duyệt live (`http://localhost:8080`, 2026-12-11):** Màn hình bìa và Đêm 1 tải thành công (HTTP 200, 0 lỗi console), hiển thị đầy đủ 5 nhãn HUD, tiêu đề `2. Mặt Bàn Kiểm Tra`, banner `Lá dẫn dắt 1/4` và khóa tuần tự 7 lá còn lại trong `1. Khay Thư`. Ghi nhận điểm cần tinh chỉnh nhẹ trên `1280×800`: hộp gợi ý nổi `LÁ 1/4` che phần thẻ `ẤM NƯỚC` và nút `Bỏ qua dẫn dắt` chạm nhẹ khung tem bưu chính.
 
 ---
 
@@ -136,5 +143,5 @@ python -m http.server 8080 --directory "D:\Bưu Điện Xuyên Thời Gian"
 Sau đó mở trình duyệt tại `http://localhost:8080` và bấm **Bắt đầu Ca trực →** (hoặc **Tiếp tục Đêm N →** nếu đã có save).
 
 ### Việc tiếp theo (Giai đoạn 5 & 6)
-1. **Giai đoạn 5:** Hoàn thiện **Đêm 3–4 của Chương 2** (*Ga Xép Đèo Mây*), sau đó thiết kế & viết JSON kịch bản cho các chương tiếp theo, cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.
+1. **Giai đoạn 5:** Hoàn thiện **Đêm 4 của Chương 2** (*Ga Xép Đèo Mây* — Hồ sơ Tổng kết 4 mảnh & 4 Kết cục), sau đó thiết kế & viết JSON kịch bản cho các chương tiếp theo, cân bằng lại thông số kinh tế (`startingMoney`, `dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `salaryPenalty`), và chạy `node validate_data.js` sau mỗi lần sửa JSON.
 2. **Giai đoạn 6:** Đồng bộ `dist/` sau các chỉnh sửa mới, thực hiện **Blind Playtest** trên bản live (`https://tram-1998.pages.dev` / GitHub Pages) và đóng gói phát hành lên Itch.io.

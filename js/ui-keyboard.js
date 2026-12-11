@@ -42,6 +42,11 @@ function initKeyboardControls() {
     const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
 
     if (e.key === "Escape") {
+      if (isModalOpen("soft-confirm-modal")) {
+        e.preventDefault();
+        if (typeof closeSoftConfirmModal === "function") closeSoftConfirmModal();
+        return;
+      }
       if (isModalOpen("pinboard-modal")) {
         e.preventDefault();
         closePinboard();
@@ -122,6 +127,7 @@ function initKeyboardControls() {
 
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       if (!state.sack.length) return;
+      if (typeof isDay1GuidedActive === "function" && isDay1GuidedActive()) return;
       e.preventDefault();
       const curIdx = state.activeMail ? state.sack.findIndex((m) => m.id === state.activeMail.id) : -1;
       let nextIdx = 0;

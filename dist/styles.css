@@ -1985,15 +1985,24 @@ body::after {
 
   .hud-stats {
     gap: 6px;
+    grid-template-columns: 1fr;
+  }
+
+  .hud-finance,
+  .hud-resources,
+  .hud-time {
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 4px 6px;
   }
 
   .stat {
-    font-size: 11.5px;
-    padding: 4px 7px;
+    font-size: 11px;
+    padding: 3px 6px;
   }
 
   .stat-secondary {
-    display: none;
+    display: inline-flex;
   }
 
   .workspace {
@@ -3196,4 +3205,328 @@ button:focus-visible,
 
 .locked-card-tag {
   color: #fbbf24;
+}
+
+/* =========================================================
+   UX REDESIGN 2026-12-11 — HUD LABELS, GUIDED FLOW, MAP & PINBOARD
+   ========================================================= */
+.stat-label {
+  color: #c8b28d;
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.desk-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.desk-panel-heading {
+  margin: 0;
+  font-family: var(--font-stamp);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #f3dfb6;
+  text-transform: uppercase;
+}
+
+.tool-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tool-substatus {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #cbbba6;
+  line-height: 1.25;
+}
+
+.badge-anomaly {
+  background: rgba(180, 83, 9, 0.22);
+  color: #9a3412;
+  border-color: rgba(180, 83, 9, 0.5);
+}
+
+.tray-item.is-guided-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+}
+
+.tray-item.is-guided-locked:hover {
+  transform: none;
+  box-shadow: 2px 2px 0 #cbb897, 3px 4px 7px rgba(0, 0, 0, 0.55);
+}
+
+.mail-guided-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(212, 162, 56, 0.16);
+  border: 1px solid rgba(180, 120, 20, 0.55);
+  border-left: 4px solid #b45309;
+  border-radius: 3px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #451a03;
+  line-height: 1.38;
+}
+
+.mail-clue-saved-badge {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: rgba(22, 101, 52, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  border-left: 4px solid #15803d;
+  border-radius: 3px;
+  color: #14532d;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+@keyframes notebookPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); border-color: var(--brass-dark); }
+  45% { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.45); border-color: #4ade80; }
+}
+
+.notebook-flash {
+  animation: notebookPulse 1.2s ease-out;
+}
+
+.hud-unlock-pulse {
+  animation: notebookPulse 1.2s ease-out 2;
+}
+
+.reroute-cost-preview {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #7c2d12;
+  background: rgba(254, 243, 199, 0.6);
+  border: 1px dashed rgba(180, 83, 9, 0.45);
+  border-radius: 3px;
+  padding: 4px 8px;
+}
+
+.reroute-cost-preview.is-warning {
+  color: #991b1b;
+  background: rgba(254, 226, 226, 0.78);
+  border-color: #dc2626;
+  font-weight: 700;
+}
+
+.bins-list.is-personal-locked {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.personal-bins-note {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background: rgba(212, 162, 56, 0.16);
+  border: 1px solid rgba(212, 162, 56, 0.45);
+  color: #f3dfb6;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.soft-confirm-card {
+  width: 460px;
+  max-width: 92vw;
+}
+
+.soft-confirm-message {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 6px 0 12px;
+}
+
+.ledger-economy-summary {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #3f2b1d;
+  background: #f6ebd5;
+  border: 1px solid #b59d79;
+  border-left: 4px solid var(--brass);
+  border-radius: 3px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+}
+
+/* Map Mode Symmetry & Embedded Evidence Refs */
+.map-mode-group {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.map-mode-btn {
+  font-size: 12px;
+  padding: 5px 10px;
+  background: #e9dcc2;
+  color: #3f2b1d;
+  border-color: #9c7e54;
+}
+
+.map-mode-btn.is-active {
+  background: #8b261d;
+  color: #fef3c7;
+  border-color: #5c1812;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.map-action-pill {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #b45309;
+  background: #fef3c7;
+  color: #92400e;
+  cursor: pointer;
+}
+
+.map-action-pill:hover {
+  background: #fde68a;
+}
+
+.map-evidence-list {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(146, 64, 14, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.map-evidence-item {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #3f2b1d;
+  background: rgba(255, 255, 255, 0.65);
+  border-left: 3px solid #d97706;
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+
+.map-evidence-item strong {
+  display: inline;
+  margin: 0;
+  color: #78350f;
+}
+
+.map-evidence-empty {
+  margin-top: 5px;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Pinboard Case-First & PartialMatch Slot Feedback */
+.pinboard-active-case-banner {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #f4cf75;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(212, 162, 56, 0.3);
+}
+
+.pin-slot {
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pin-slot.is-correct {
+  border-color: #22c55e;
+  background: rgba(22, 101, 52, 0.35);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+}
+
+.pin-slot.is-wrong {
+  border-color: #ef4444;
+  background: rgba(153, 27, 27, 0.32);
+}
+
+.solved-card.is-selectable {
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.solved-card.is-selectable:hover {
+  border-color: var(--brass-bright);
+  transform: translateY(-1px);
+}
+
+.solved-card.is-active-case {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--brass-bright);
+  box-shadow: 0 0 0 2px rgba(212, 162, 56, 0.45);
+}
+
+.case-mini-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.case-mini-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px dashed rgba(212, 162, 56, 0.45);
+  color: #f3dfb6;
+  background: rgba(26, 16, 11, 0.45);
+}
+
+.pinboard-used-details {
+  margin-top: 10px;
+  border: 1px dashed rgba(181, 157, 121, 0.4);
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: rgba(26, 16, 11, 0.35);
+}
+
+.pinboard-used-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #c5b197;
+  user-select: none;
+}
+
+.pinboard-used-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.clue-card.is-retired {
+  opacity: 0.72;
+}
+
+@media (max-width: 720px) {
+  .map-mode-btn {
+    min-height: 40px;
+  }
+  .mail-guided-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

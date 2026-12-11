@@ -40,14 +40,21 @@
     };
   }
 
-  function evaluatePinboardCluster(clusters, selectedIds) {
+  function evaluatePinboardCluster(clusters, selectedIds, targetClusterId = null) {
     if (!Array.isArray(selectedIds) || selectedIds.length !== 3) {
       return { matched: false, cluster: null, partialMatch: null };
     }
     const set = new Set(selectedIds);
     if (set.size !== 3) return { matched: false, cluster: null, partialMatch: null };
 
-    for (const c of clusters) {
+    const orderedClusters = targetClusterId
+      ? [
+          ...clusters.filter((c) => c.id === targetClusterId),
+          ...clusters.filter((c) => c.id !== targetClusterId)
+        ]
+      : clusters;
+
+    for (const c of orderedClusters) {
       const pastSet = new Set([c.pastClueId, ...(c.altPastClueIds || [])]);
       const presentSet = new Set([c.presentClueId, ...(c.altPresentClueIds || [])]);
       const futureSet = new Set([c.futureClueId, ...(c.altFutureClueIds || [])]);
@@ -60,7 +67,7 @@
     }
 
     let partialMatch = null;
-    for (const c of clusters) {
+    for (const c of orderedClusters) {
       const pastSet = new Set([c.pastClueId, ...(c.altPastClueIds || [])]);
       const presentSet = new Set([c.presentClueId, ...(c.altPresentClueIds || [])]);
       const futureSet = new Set([c.futureClueId, ...(c.altFutureClueIds || [])]);
@@ -70,7 +77,8 @@
       const count = (hasPast ? 1 : 0) + (hasPresent ? 1 : 0) + (hasFuture ? 1 : 0);
       if (count === 2) {
         const mismatchedEra = !hasPast ? "past" : !hasPresent ? "present" : "future";
-        partialMatch = { cluster: c, matchedCount: 2, mismatchedEra };
+        const matchedEras = [hasPast ? "past" : null, hasPresent ? "present" : null, hasFuture ? "future" : null].filter(Boolean);
+        partialMatch = { cluster: c, matchedCount: 2, mismatchedEra, matchedEras };
         break;
       }
     }
@@ -174,10 +182,16 @@
         activeActions.push("Đã phát lệnh dừng Chuyến tàu đêm số 04 & sơ tán Vách Ta-luy Tây.");
       }
       if (flags.khai_exposed) {
-        activeActions.push("Đã chuyển hồ sơ Thanh tra 1989 tới Thanh tra Đường sắt Trung ương để khám kho Ga Đá Trắng.");
+        activeActions.push("Thanh tra Trung ương đã thu sổ Toa 07, chìa khóa ghi và bắt Hoàng Văn Khải ngay tại chòi trực Ga Xép Đèo Mây lúc 21:15.");
+      }
+      if (flags.xom_rung_supplied) {
+        activeActions.push("Đã chuyển thẳng Lệnh mở khóa ghi độc lập tới Trạm Gác Đèo Mây (⊕), dẫn đoàn tàu tiếp tế số 06 vào Xóm Rừng.");
       }
       if (flags.train04_warned && !flags.xom_rung_supplied) {
-        notes.push("CẢNH BÁO BUTTERFLY GUILT: Tuyến đơn Đèo Mây bị phong tỏa có nguy cơ cắt đứt đoàn tàu tiếp tế số 06 lên Xóm Rừng.");
+        notes.push("CẢNH BÁO BUTTERFLY GUILT: Tuyến đơn Đèo Mây bị phong tỏa nhưng chốt ghi Trạm Gác Đèo Mây vẫn khóa — đoàn tàu tiếp tế số 06 kẹt ngoài đèo, đe dọa 18 cháu nhỏ Xóm Rừng.");
+      }
+      if (flags.train04_warned && flags.khai_exposed && flags.xom_rung_supplied) {
+        notes.push("Cả ba mũi can thiệp đã khóa chốt trước mốc 01:40 — Chuyến tàu 04, đội khoan Lan Anh và 18 cháu nhỏ Xóm Rừng đều có đường sống.");
       }
       if (typeof money === "number" && money < 0) {
         notes.push("Trạm bưu điện âm quỹ — hơi lạnh đèo cao ngấm qua từng kẽ ngón tay.");
@@ -187,19 +201,27 @@
       }
       if (typeof options.familyFundSaved === "number") {
         const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40);
-        notes.push(`Quỹ gửi về quê (Đêm 1–2): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
+        notes.push(`Quỹ gửi về quê (Đêm 1–3): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
+      }
+      let tone = "info";
+      if (flags.train04_warned && flags.khai_exposed && flags.xom_rung_supplied) {
+        tone = "good";
+      } else if (flags.train04_warned && !flags.xom_rung_supplied) {
+        tone = "warn";
+      } else if (!flags.train04_warned && !flags.khai_exposed) {
+        tone = "bad";
       }
       const actionSummary = activeActions.length
         ? `${activeActions.join(" ")} `
-        : "Chưa kích hoạt can thiệp chuyển hướng nào trong Đêm 2. ";
+        : "Chưa kích hoạt can thiệp chuyển hướng nào qua ba đêm trực. ";
       return {
-        id: "c2_day2_slice_complete",
-        tone: flags.train04_warned && flags.khai_exposed ? "good" : "info",
-        title: "HẾT CA ĐÊM 2 — CHƯƠNG 2 (VERTICAL SLICE)",
+        id: "c2_day3_slice_complete",
+        tone,
+        title: "HẾT CA ĐÊM 3 — 01:35 RẠNG SÁNG 22/11 (CHƯƠNG 2)",
         summary:
           actionSummary +
           (options.nextChapterTeaser ||
-            "04:00 sáng 21/11/1998. Ngoài cửa chính, khe thả thư kêu xoẹt — một góc phong bì trắng dày mã vạch 2003 loang vệt dầu hỏa cạn vừa trượt vào nền gạch."),
+            "01:35 rạng sáng 22/11/1998. Chỉ còn 5 phút trước thời khắc 01:40. Ngoài màn sương muối trắng xóa phía Đèo Mây, những hồi còi tàu hỏa vang liên hồi suốt ba đêm qua đột ngột im bặt."),
         financeNote: notes.join(" ")
       };
     }
@@ -270,7 +292,9 @@
     "coldTonight",
     "coalNightsLit",
     "coldNightsCount",
-    "familyFundSaved"
+    "familyFundSaved",
+    "day1GuidedStep",
+    "openedLetterIds"
   ];
 
   function createSaveSnapshot(state) {

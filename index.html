@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210" />
-  <link rel="stylesheet" href="css/tactile-vfx.css?v=20261210" />
+  <link rel="stylesheet" href="styles.css?v=20261211" />
+  <link rel="stylesheet" href="css/tactile-vfx.css?v=20261211" />
 </head>
 <body>
   <!-- SVG Sprite 10 bóng mờ X-ray -->
@@ -124,15 +124,15 @@
     </div>
     <div class="hud-stats">
       <div class="hud-group hud-finance">
-        <div class="stat" title="Ngân quỹ hiện tại"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-money"/></svg> <strong id="hud-money">0đ</strong></div>
-        <div class="stat stat-secondary" title="Quỹ gửi về quê cho bé An (mục tiêu 40.000đ)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-family"/></svg> <strong id="hud-family">0đ / 40.000đ</strong></div>
-        <div class="stat stat-secondary" id="hud-heat-stat" title="Lò than sưởi ấm (20.000đ/đêm)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-fire"/></svg> <strong id="hud-heat">Ấm</strong></div>
+        <div class="stat" title="Tiền công tích lũy hiện tại (+35.000đ/đêm)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-money"/></svg> <span class="stat-label">Tiền công:</span> <strong id="hud-money">0đ</strong></div>
+        <div class="stat stat-secondary" title="Quỹ gửi về quê cho bé An (mục tiêu Đêm cuối: 40.000đ)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-family"/></svg> <span class="stat-label">Quỹ bé An:</span> <strong id="hud-family">0đ / 40.000đ</strong></div>
+        <div class="stat stat-secondary" id="hud-heat-stat" title="Lò than sưởi ấm (-20.000đ/đêm; tắt sẽ bị rét &amp; tay run đêm sau)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-fire"/></svg> <span class="stat-label">Lò than:</span> <strong id="hud-heat">Ấm</strong></div>
       </div>
       <div class="hud-group hud-resources">
-        <div class="stat stat-steam" title="Hơi nước ấm còn lại trong đêm (2 lượt/đêm)">
-          <svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-steam"/></svg> <strong id="hud-steam">2 / 2</strong>
+        <div class="stat stat-steam" title="Lượt hơ hơi nước mở phong bì kín (tối đa 2 lượt/đêm)">
+          <svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-steam"/></svg> <span class="stat-label">Hơi nước:</span> <strong id="hud-steam">2/2</strong>
         </div>
-        <div class="stat stat-secondary" title="Ngăn kéo riêng giữ thư qua đêm (tối đa 2 thư)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-drawer"/></svg> <strong id="hud-drawer">0 / 2</strong></div>
+        <div class="stat stat-secondary" title="Số thư giữ tạm qua đêm trong Ngăn Kéo Riêng (tối đa 2, vượt phạt -30.000đ)"><svg class="hud-svg-icon" aria-hidden="true"><use href="#icon-drawer"/></svg> <span class="stat-label">Ngăn kéo:</span> <strong id="hud-drawer">0/2</strong></div>
       </div>
       <div class="hud-group hud-time">
         <div class="stat"><span id="hud-day-num">Ca 1</span> · <strong id="hud-char-date">15/11/1998</strong></div>
@@ -188,14 +188,20 @@
 
     <!-- Cột giữa: Mặt bàn làm việc -->
     <section class="panel panel-center">
+      <div class="desk-panel-header">
+        <h2 class="desk-panel-heading">2. Mặt Bàn Kiểm Tra</h2>
+      </div>
       <div id="objective-bar" class="objective-bar" aria-live="polite"></div>
       <div class="tools-row">
-        <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0" role="button" title="Kéo phong bì vào đây hoặc bấm nút để soi bóng mờ (Phím L)" aria-label="Bật hoặc tắt Đèn bàn X-Ray (phím L)">
+        <div id="zone-lamp" class="tool-zone tool-lamp" tabindex="0" role="button" title="Bật/tắt Đèn X-Ray soi bóng mờ bên trong phong bì (Phím L)" aria-label="Bật hoặc tắt Đèn bàn X-Ray (phím L)">
           <div class="tool-badge-row">
             <span class="tool-icon" aria-hidden="true">
               <svg class="tool-svg-icon" viewBox="0 0 512 512"><use href="#icon-lamp"/></svg>
             </span>
-            <div class="tool-title">ĐÈN BÀN <span class="tool-tag">X-RAY</span> <img class="keycap-icon" src="assets/keys/key-l-outlined.png" alt="Phím L" /></div>
+            <div class="tool-title-wrap">
+              <div class="tool-title">ĐÈN X-RAY <img class="keycap-icon" src="assets/keys/key-l-outlined.png" alt="Phím L" /></div>
+              <div id="lamp-status-line" class="tool-substatus">Đang tắt · Miễn phí</div>
+            </div>
           </div>
           <div id="lamp-output" class="tool-desc" aria-live="polite"></div>
         </div>
@@ -204,7 +210,10 @@
             <span class="tool-icon" aria-hidden="true">
               <svg class="tool-svg-icon" viewBox="0 0 512 512"><use href="#icon-magnifier"/></svg>
             </span>
-            <div class="tool-title">KÍNH LÚP <span class="tool-tag">VI CHI TIẾT</span> <span id="magnifier-state-pill" class="tool-state-pill">TẮT</span> <img class="keycap-icon" src="assets/keys/key-k-outlined.png" alt="Phím K" /></div>
+            <div class="tool-title-wrap">
+              <div class="tool-title">KÍNH LÚP <img class="keycap-icon" src="assets/keys/key-k-outlined.png" alt="Phím K" /></div>
+              <div id="magnifier-status-line" class="tool-substatus"><span id="magnifier-state-pill" class="tool-state-pill">Đang tắt</span> · Soi vi chi tiết</div>
+            </div>
           </div>
           <div id="magnifier-output" class="tool-desc" aria-live="polite"></div>
         </div>
@@ -213,7 +222,10 @@
             <span class="tool-icon" aria-hidden="true">
               <svg class="tool-svg-icon" viewBox="0 0 512 512"><use href="#icon-kettle"/></svg>
             </span>
-            <div class="tool-title">ẤM NƯỚC <span class="tool-tag">HƠ NƯỚC</span> <span class="keycap-hold">Giữ <img class="keycap-icon" src="assets/keys/key-h-outlined.png" alt="Phím H" /></span></div>
+            <div class="tool-title-wrap">
+              <div class="tool-title">ẤM NƯỚC <span class="keycap-hold">Giữ <img class="keycap-icon" src="assets/keys/key-h-outlined.png" alt="Phím H" /></span></div>
+              <div id="kettle-status-line" class="tool-substatus">Còn 2/2 lượt</div>
+            </div>
           </div>
           <div class="steam-bar-wrap"><div id="steam-progress" class="steam-bar"></div></div>
           <div id="kettle-output" class="tool-desc" aria-live="polite"></div>
@@ -229,8 +241,9 @@
           <div class="desk-pencil"></div>
           <div class="desk-inkwell"></div>
         </div>
-        <div id="empty-desk-msg" class="muted">Mặt bàn trống. Hãy chọn bất kỳ thư nào từ Khay Thư hoặc Ngăn kéo riêng để xem.</div>
+        <div id="empty-desk-msg" class="muted">Mặt bàn trống. Chọn 1 bưu phẩm từ <strong>1. Khay Thư</strong> để kiểm tra (Soi X-Ray [L] / Kính Lúp [K] miễn phí → Hơ Ấm Nước [H] → Giao vào Hộc hoặc giữ Ngăn Kéo).</div>
         <div id="active-mail-card" class="mail-card era-present hidden" draggable="true">
+          <div id="mail-guided-banner" class="mail-guided-banner hidden" aria-live="polite"></div>
           <div id="mail-reroute-stamp" class="mail-reroute-stamp hidden" aria-hidden="true">ĐÃ CHUYỂN HƯỚNG</div>
           <div class="mail-postage-decor" aria-hidden="true">
             <svg viewBox="0 0 110 64" width="110" height="64">
@@ -280,6 +293,7 @@
           </div>
 
           <div id="micro-clues-box" class="micro-clues-box hidden"></div>
+          <div id="mail-clue-saved-badge" class="mail-clue-saved-badge hidden" aria-live="polite"></div>
 
           <div class="mail-actions">
             <button id="btn-flip-postcard" class="btn hidden">Lật mặt sau (Miễn phí)</button>
@@ -292,6 +306,7 @@
               <select id="reroute-select"></select>
               <button id="btn-apply-reroute" class="btn btn-danger">Dán nhãn</button>
             </div>
+            <div id="reroute-cost-preview" class="reroute-cost-preview" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -301,12 +316,13 @@
     <section class="panel panel-right">
       <div class="box pigeonhole-box">
         <h2>3. Hộc Phân Tuyến</h2>
+        <p id="personal-bins-note" class="personal-bins-note hidden">Thư cá nhân/gia đình không giao vào hộc — hãy bấm <strong>Cất Túi Cá Nhân</strong> ở mặt bàn.</p>
         <div id="town-bins" class="bins-list"></div>
       </div>
 
       <div class="box drawer-box">
         <h2>Ngăn Kéo Riêng (Tối đa 2)</h2>
-        <p class="muted">Giữ qua đêm · Quá 2 bị phạt -30.000đ.</p>
+        <p class="muted">Chỉ để giữ tạm sang đêm sau (Tối đa 2), không tính là đã giao thư. Quá 2 bị phạt -30.000đ.</p>
         <div id="zone-drawer" class="drop-zone" tabindex="0" role="button" aria-label="Cất thư vào Ngăn Kéo Riêng qua đêm (phím D)">Thả vào đây để giữ qua đêm</div>
         <button id="btn-store-drawer" class="btn" disabled>Cất vào Ngăn kéo</button>
         <ul id="drawer-list" class="drawer-list"></ul>
@@ -319,6 +335,7 @@
   <div id="ledger-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Sổ Cái Tổng Kết Ca Đêm">
     <div class="modal-card">
       <h2>Sổ Chi Tiêu Ca Đêm — Ngày <span id="ledger-day">1</span></h2>
+      <div id="ledger-economy-summary" class="ledger-economy-summary"></div>
       <div id="ledger-shift-report" class="ledger-shift-report"></div>
       <div id="ledger-coal-choice-box" class="ledger-coal-choice">
         <div class="coal-choice-grid" role="radiogroup" aria-label="Chọn đốt lò than sưởi ấm">
@@ -350,27 +367,28 @@
       <div class="pinboard-header">
         <div>
           <h2>Bảng Điều Tra — Hồ Sơ Vụ Án</h2>
-          <p class="muted">Chọn 1 Quá khứ, 1 Hiện tại và 1 Tương lai liên quan để khóa suy luận.</p>
+          <p class="muted">Bước 1: Chọn Hồ sơ Vụ án bên trái (hoặc bên trên) · Bước 2: Lắp đủ 3 mốc Quá khứ – Hiện tại – Tương lai rồi bấm Khóa Suy Luận.</p>
         </div>
         <button id="btn-close-pinboard" class="btn">Đóng</button>
       </div>
 
       <div class="pinboard-slots">
-        <div class="pin-slot"><strong>QUÁ KHỨ:</strong> <span id="slot-past">Chưa chọn</span></div>
-        <div class="pin-slot"><strong>HIỆN TẠI:</strong> <span id="slot-present">Chưa chọn</span></div>
-        <div class="pin-slot"><strong>TƯƠNG LAI:</strong> <span id="slot-future">Chưa chọn</span></div>
+        <div id="pinboard-active-case-banner" class="pinboard-active-case-banner">Đang điều tra: <strong>Chưa chọn hồ sơ</strong></div>
+        <div class="pin-slot" data-era="past" title="Bấm để bỏ chọn mốc Quá khứ"><strong>QUÁ KHỨ:</strong> <span id="slot-past">Chưa chọn</span></div>
+        <div class="pin-slot" data-era="present" title="Bấm để bỏ chọn mốc Hiện tại"><strong>HIỆN TẠI:</strong> <span id="slot-present">Chưa chọn</span></div>
+        <div class="pin-slot" data-era="future" title="Bấm để bỏ chọn mốc Tương lai"><strong>TƯƠNG LAI:</strong> <span id="slot-future">Chưa chọn</span></div>
         <button id="btn-verify-cluster" class="btn btn-primary" disabled>Khóa Suy Luận</button>
       </div>
       <div id="pinboard-feedback" class="pinboard-feedback muted" aria-live="polite"></div>
 
       <div class="pinboard-columns">
-        <div>
-          <h3>Manh mối đã thu thập</h3>
-          <div id="pinboard-clues" class="pinboard-clues-grid"></div>
-        </div>
-        <div>
-          <h3>Hồ sơ Đã Giải Mã</h3>
+        <div class="pinboard-cases-col">
+          <h3>Hồ Sơ Vụ Án (Chọn vụ cần giải)</h3>
           <div id="pinboard-solved" class="pinboard-solved-list"></div>
+        </div>
+        <div class="pinboard-clues-col">
+          <h3>Kho Manh Mối Đã Thu Thập</h3>
+          <div id="pinboard-clues" class="pinboard-clues-grid"></div>
         </div>
       </div>
     </div>
@@ -382,7 +400,7 @@
       <div class="pinboard-header">
         <div>
           <h2>Bản Đồ Địa Hình &amp; Tuyến Bưu Chính 1998</h2>
-          <p class="muted">Dùng <strong>Bút Chì Đỏ</strong>: bấm 2 địa điểm để nối lộ trình đối chiếu, hoặc bấm 1 địa điểm rồi chọn <em>Khoanh tròn</em> (hoặc bấm đúp) để đánh dấu điểm mù.</p>
+          <p class="muted">Chọn chế độ <strong>Bút Chì Đỏ</strong>: <em>Nối lộ trình (2 điểm)</em> hoặc <em>Khoanh điểm mù (1 điểm)</em>, rồi bấm trực tiếp lên địa điểm trên bản đồ.</p>
         </div>
         <button id="btn-close-map" type="button" class="btn">Đóng</button>
       </div>
@@ -390,7 +408,10 @@
       <div class="map-toolbar">
         <span id="map-selection-hint" class="map-selection-hint">Chọn 1 địa điểm trên bản đồ để bắt đầu vẽ bút chì đỏ.</span>
         <div class="map-toolbar-actions">
-          <button id="btn-map-circle" type="button" class="btn btn-warn" disabled>Khoanh tròn điểm chọn</button>
+          <div class="map-mode-group" role="radiogroup" aria-label="Chế độ Bút Chì Đỏ">
+            <button id="btn-map-mode-connect" type="button" class="btn map-mode-btn is-active" aria-pressed="true">Nối lộ trình · 2 điểm</button>
+            <button id="btn-map-mode-circle" type="button" class="btn map-mode-btn" aria-pressed="false">Khoanh điểm mù · 1 điểm</button>
+          </div>
           <button id="btn-map-clear" type="button" class="btn">Xóa nét tạm</button>
           <button id="btn-map-help" type="button" class="btn btn-mini" title="Xem hướng dẫn dùng Bản đồ">?</button>
         </div>
@@ -405,10 +426,10 @@
           <div id="map-tutorial-overlay" class="map-tutorial-overlay hidden" role="region" aria-label="Hướng dẫn dùng Bản đồ">
             <h3>Cách dùng Bản Đồ &amp; Bút Chì Đỏ</h3>
             <ul>
-              <li><strong>Nối lộ trình:</strong> <span class="map-verb">Bấm</span> điểm A → <span class="map-verb">Bấm</span> điểm B để kiểm tra khoảng cách/đường đi.</li>
-              <li><strong>Khoanh điểm mù:</strong> <span class="map-verb">Bấm</span> 1 điểm → bấm nút <em>Khoanh tròn điểm chọn</em> (hoặc bấm lại chính điểm đó).</li>
+              <li><strong>Nối lộ trình · 2 điểm:</strong> Chọn chế độ <em>Nối lộ trình</em>, rồi <span class="map-verb">Bấm</span> điểm A → <span class="map-verb">Bấm</span> điểm B để kiểm tra khoảng cách/đường đi.</li>
+              <li><strong>Khoanh điểm mù · 1 điểm:</strong> Chọn chế độ <em>Khoanh điểm mù</em>, rồi <span class="map-verb">Bấm</span> thẳng vào 1 điểm cần khoanh dấu.</li>
             </ul>
-            <p class="map-tutorial-note">Xem cột <strong>Nghi vấn</strong> để biết cần kiểm chứng lời khai nào.</p>
+            <p class="map-tutorial-note">Xem cột <strong>Nghi vấn</strong> bên cạnh — các trích dẫn thư đã đọc sẽ hiện ngay dưới từng câu hỏi.</p>
             <button id="btn-map-tutorial-ok" type="button" class="btn btn-primary">Đã hiểu</button>
           </div>
         </div>
@@ -422,12 +443,24 @@
     </div>
   </div>
 
+  <!-- Modal Cảnh báo mềm trước khi giao thư chưa xử lý -->
+  <div id="soft-confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Xác nhận giao thư">
+    <div class="modal-card soft-confirm-card">
+      <h2 id="soft-confirm-title">Kiểm tra lại bưu phẩm?</h2>
+      <p id="soft-confirm-message" class="soft-confirm-message"></p>
+      <div class="modal-actions">
+        <button id="btn-soft-confirm-cancel" type="button" class="btn">Quay lại kiểm tra</button>
+        <button id="btn-soft-confirm-proceed" type="button" class="btn btn-primary">Vẫn giao thẳng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Bắt đầu Ca trực: Title Splash -> Mở đầu hoàn cảnh -> Hướng dẫn cách chơi -->
   <div id="start-shift-modal" class="modal modal-intro-backdrop" role="dialog" aria-modal="true" aria-label="Tiếp nhận Ca trực Bưu Điện Xuyên Thời Gian">
     <div id="intro-step-splash" class="intro-splash">
       <div id="chapter-selector" class="chapter-selector" role="group" aria-label="Chọn chương">
         <button type="button" class="chapter-tab active" data-chapter="chapter_1">Chương 1 · Khu Mỏ Cũ</button>
-        <button type="button" class="chapter-tab" data-chapter="chapter_2">Chương 2 · Ga Xép Đèo Mây · Đêm 1–2</button>
+        <button type="button" class="chapter-tab" data-chapter="chapter_2">Chương 2 · Ga Xép Đèo Mây · Đêm 1–3</button>
       </div>
       <div class="intro-splash-actions">
         <button id="btn-splash-continue" type="button" class="btn btn-primary btn-splash-main hidden">Tiếp tục ca trước →</button>
@@ -460,10 +493,10 @@
         <div class="intro-kicker">SỔ TAY NGHIỆP VỤ BƯU TÁ</div>
         <h2>Hướng Dẫn Nhanh Trước Khi Vào Ca</h2>
         <ul class="intro-guide-list">
-          <li><strong>1. Kiểm tra thư:</strong> Dùng <strong>Đèn X-Ray</strong>, <strong>Kính lúp</strong> để soi dấu bất thường và <strong>Ấm nước</strong> (2 lượt/đêm) để bóc phong bì kín.</li>
-          <li><strong>2. Xử lý &amp; Chuyển hướng:</strong> Giao thư vào đúng hộc thị trấn, cất thư gia đình vào <strong>Túi cá nhân</strong>, hoặc dán <strong>Nhãn Chuyển Hướng</strong> (<code>-15.000đ</code>) để can thiệp tương lai.</li>
-          <li><strong>3. Kiểm chứng trên Bản đồ:</strong> Mở <strong>Bản Đồ</strong>, xem cột <em>Nghi vấn</em> rồi nối 2 điểm hoặc khoanh tròn 1 điểm bằng bút chì đỏ.</li>
-          <li><strong>4. Ghép hồ sơ vụ án:</strong> Mở <strong>Bảng Điều Tra</strong>, nối đủ 3 mảnh (<em>Quá khứ + Hiện tại + Tương lai</em>) để khóa chân tướng.</li>
+          <li><strong>1. Kiểm tra thư:</strong> Dùng <strong>Đèn X-Ray</strong> (<code>L</code>) và <strong>Kính lúp</strong> (<code>K</code>) miễn phí trước, rồi giữ <strong>Ấm nước</strong> (<code>H</code>, 2 lượt/đêm) để bóc phong bì kín.</li>
+          <li><strong>2. Xử lý &amp; Chuyển hướng:</strong> Giao thư thường vào <strong>Hộc Phân Tuyến</strong>, cất thư gia đình vào <strong>Túi Cá Nhân</strong>, giữ tạm ở <strong>Ngăn Kéo</strong> (tối đa 2), hoặc dán <strong>Nhãn Chuyển Hướng</strong> (<code>-15.000đ</code>, <em>mở từ Đêm 2</em>) để can thiệp tương lai.</li>
+          <li><strong>3. Kiểm chứng trên Bản đồ:</strong> <strong>Bản Đồ</strong> (<em>mở ngay khi soi ra dấu mộc bất thường Đêm 1 hoặc sang Đêm 2</em>) cho phép xem <em>Nghi vấn</em> và dùng Bút Chì Đỏ nối 2 điểm hoặc khoanh tròn 1 điểm.</li>
+          <li><strong>4. Ghép hồ sơ vụ án:</strong> <strong>Bảng Điều Tra</strong> (<em>mở khi có đủ cặp Quá khứ – Tương lai ở Đêm 2 hoặc sang Đêm 3</em>) — chọn Hồ sơ Vụ án rồi lắp đủ 3 mảnh để khóa chân tướng.</li>
         </ul>
         <details class="guide-shortcuts">
           <summary>Phím tắt điều khiển</summary>
@@ -496,15 +529,15 @@
     <p id="coach-callout-text" class="coach-callout-text"></p>
   </div>
 
-  <script src="engine.js?v=20261210"></script>
-  <script src="js/audio-synth.js?v=20261210"></script>
-  <script src="js/ui-ledger.js?v=20261210"></script>
-  <script src="js/ui-onboarding.js?v=20261210"></script>
-  <script src="js/ui-pinboard.js?v=20261210"></script>
-  <script src="js/ui-map.js?v=20261210"></script>
-  <script src="js/ui-keyboard.js?v=20261210"></script>
-  <script src="js/ui-dev.js?v=20261210"></script>
-  <script src="app.js?v=20261210"></script>
+  <script src="engine.js?v=20261211"></script>
+  <script src="js/audio-synth.js?v=20261211"></script>
+  <script src="js/ui-ledger.js?v=20261211"></script>
+  <script src="js/ui-onboarding.js?v=20261211"></script>
+  <script src="js/ui-pinboard.js?v=20261211"></script>
+  <script src="js/ui-map.js?v=20261211"></script>
+  <script src="js/ui-keyboard.js?v=20261211"></script>
+  <script src="js/ui-dev.js?v=20261211"></script>
+  <script src="app.js?v=20261211"></script>
   <script>
     (function () {
       const debugPanel = document.getElementById("debug-panel");

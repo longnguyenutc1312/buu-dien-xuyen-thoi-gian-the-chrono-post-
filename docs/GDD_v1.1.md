@@ -16,7 +16,7 @@ Mỗi ngày trực ca gồm **3 pha**:
        1. **Đèn bàn (Lamp X-Ray):** Rê ánh sáng qua phong bì để thấy bóng mờ vật thể bên trong (chìa khóa, nửa tấm ảnh rách, lọ thuốc...) — tạo *Information Gap / Zeigarnik Effect*.
        2. **Kính lúp (Magnifier):** Bật/tắt để soi tem, dấu bưu điện, nét chữ và **vi chi tiết (`microClues`)** ẩn trên mặt ngoài/mép phong bì & nội dung thư (dấu mộc nhòe, vết tẩy xóa).
        3. **Ấm nước (Kettle Steam):** Giữ chuột (hoặc giữ phím `H`) hơ hơi nước để bóc trộm đọc nội dung bên trong. Giới hạn **2 lượt/ngày** (tài nguyên khan hiếm).
-   - **Bản Đồ Địa Hình & Bút Chì Đỏ:** Đối chiếu dấu mộc và lộ trình thực tế bằng cách nối 2 điểm hoặc khoanh tròn 1 điểm mù để lật tẩy bẫy địa lý. Cột *Nghi vấn & Phát hiện* mở gợi ý theo từng đêm (`hint` / `hintDay` trong `schemas/map.schema.json`), kèm khung hướng dẫn lần đầu mở bản đồ, nhãn địa điểm, nét preview trên desktop, nét sai tự mờ và vùng chạm tối thiểu `48px` trên thiết bị cảm ứng.
+   - **Bản Đồ Địa Hình & Bút Chì Đỏ:** Chuyển đổi rõ ràng giữa 2 chế độ đối xứng (**Nối lộ trình · 2 điểm** và **Khoanh điểm mù · 1 điểm**) để lật tẩy bẫy địa lý. Cột *Nghi vấn & Phát hiện* mở gợi ý theo từng đêm (`hint` / `hintDay` trong `schemas/map.schema.json`), nhúng trực tiếp trích dẫn thư/vi chi tiết đã thu thập (`evidenceRefs`) ngay dưới mỗi câu hỏi, kèm khung hướng dẫn lần đầu mở bản đồ, nhãn địa điểm, nét preview trên desktop, nét sai tự mờ và vùng chạm tối thiểu `48px` trên thiết bị cảm ứng.
    - Xử lý bưu phẩm:
      - Thả vào **Hộc Thị Trấn** (giao đúng địa chỉ ghi trên bì).
      - Dán **Nhãn Chuyển Hướng (`Re-routing Label`)** chọn đích danh người nhận ở hiện tại rồi thả vào hộc -> kích hoạt `State Flag` của thị trấn.
@@ -30,16 +30,15 @@ Mỗi ngày trực ca gồm **3 pha**:
    - Tự chọn **Đốt than sưởi ấm trạm (`20.000đ/đêm`)** hoặc tắt lò than chịu rét (phòng phủ sương, kính lúp rung, dấu mộc đóng lệch góc) để dồn tiền đạt mục tiêu **Quỹ gia đình (`40.000đ`)**.
 
 3. **Pha 3 — Bảng Điều Tra (Pinboard — Rule of Three):**
-   - Ghim các manh mối đã thu thập vào hồ sơ bí mật (danh sách manh mối chia rõ 3 nhóm niên đại `Quá khứ` / `Hiện tại` / `Tương lai`, cột bên phải hiển thị tiến độ toàn bộ các hồ sơ đã giải mã & chưa khép).
-   - **Quy tắc Bộ 3 (Anti-Brute-Force):** Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật (bao gồm cả các manh mối thay thế hợp lệ trong `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds`), sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`. Nếu ghép đúng 2/3 mốc (`partialMatch`), hệ thống gợi ý mốc còn lệch để tránh trúc trắc khi giải mã cuối.
+   - Thao tác theo luồng **chọn Hồ sơ Vụ án trước, lắp 3 mảnh sau** (hiển thị sẵn toàn bộ hồ sơ của chương với 3 ô cắm `[Quá khứ]` — `[Hiện tại]` — `[Tương lai]`; kho manh mối chia 3 nhóm niên đại và tự thu gọn các mảnh đã khép hồ sơ vào mục `✓ Đã dùng` ở cuối).
+   - **Quy tắc Bộ 3 (Anti-Brute-Force):** Chỉ khi người chơi nối đủ **3 mảnh (Quá khứ + Hiện tại + Tương lai)** của cùng một cụm bí mật (bao gồm cả các manh mối thay thế hợp lệ trong `altPastClueIds` / `altPresentClueIds` / `altFutureClueIds`), sợi chỉ đỏ mới căng lên và hồ sơ chuyển trạng thái `Solved`. Nếu ghép đúng 2/3 mốc (`partialMatch`), giao diện giữ nguyên 2 ô đúng với viền xanh lá và chỉ đẩy ra ô còn lệch kèm gợi ý niên đại cần kiểm tra lại.
    - Khi một `State Flag` thay đổi dòng thời gian, các manh mối cũ bị vô hiệu hóa sẽ tự động **gạch đỏ / cập nhật ghi chú**.
 
-- **Tinh giản UX, Phân tầng Mở Tính Năng & Hướng dẫn Ngữ cảnh (cập nhật 12/2026):**
-  - **Vào thẳng Đêm 1:** Bấm *Bắt đầu Ca trực →* trên màn hình bìa sẽ vào ngay mặt bàn với lá thư đầu tiên đặt sẵn; phần hoàn cảnh, lưu ý hư cấu và bảng phím tắt gọn trong nút `?` trên HUD.
-  - **Trục Trái–Giữa–Phải gọn chữ:** `1. Khay Thư` (1 dòng trạng thái + Sổ Tay thu gọn `<details>`) → Mặt bàn kiểm tra (gỡ nút bấm trùng lặp với 3 thẻ công cụ, giữ tối đa 2 nút hành động ngữ cảnh & dấu mực đỏ `#mail-reroute-stamp`) → `3. Hộc Thị Trấn` & `Ngăn Kéo Riêng`. Sổ Chi Tiêu (`#ledger-modal`) dùng 2 thẻ radio song song (*Đốt than -20.000đ* / *Không đốt than 0đ*).
-  - **Progressive Disclosure:** Đêm 1 ẩn Bản Đồ (mở ngay khi soi ra dấu mộc bất thường `08:15` / `01:20`), ẩn Nhãn Chuyển Hướng (mở từ Đêm 2) và ẩn Bảng Điều Tra (mở khi có cặp manh mối Quá khứ – Tương lai hoặc sang Đêm 3).
-  - **One-Time Contextual Highlight (`chronoPost.tutorialSeen.v1`):** Tự phát sáng Đèn X-Ray → Mở đọc/Hơ nước → Hộc Thị Trấn khi lần đầu gặp thư lạ, và phát sáng nút Dán nhãn đúng 1 lần khi mở khóa Nhãn Chuyển Hướng từ Đêm 2.
-  - **Kính lúp & X-Ray chuẩn xác trên thư dài:** `#magnifier-lens` dùng `position: fixed` theo `clientX/Y`, dò `microClues` bằng `document.elementsFromPoint`, cộng `scrollTop`/`scrollLeft` vào lớp X-Ray và cập nhật ngay khi cuộn thư.
+- **Tinh giản UX, Đường ray 4 lá Đêm 1 & Cảnh báo mềm (cập nhật 12/2026):**
+  - **Vào thẳng Đêm 1 & Đường ray 4 lá dẫn dắt:** Bấm *Bắt đầu Ca trực →* trên màn hình bìa sẽ vào ngay mặt bàn với lá đầu tiên mở sẵn (`freeOpen: true`); 4 bưu phẩm đầu Đêm 1 được mở tuần tự từng lá để người chơi thực hành tách bạch từng thao tác (đọc thư 2004 → Cất Túi Cá Nhân → soi Kính Lúp `08:15`/`01:20` mở Bản Đồ → soi X-Ray trước khi hơ Ấm Nước), kèm nút `Bỏ qua dẫn dắt`.
+  - **HUD có nhãn & Trục `1–2–3` liền mạch:** Toàn bộ thẻ HUD đều gắn nhãn chữ rõ ràng (*Tiền công*, *Quỹ bé An*, *Lò than*, *Hơi nước*, *Ngăn kéo* — hiển thị đầy đủ trên cả mobile); cột giữa có tiêu đề `2. Mặt Bàn Kiểm Tra`; 3 thẻ công cụ rút gọn thành 2 dòng (tên + phím tắt / trạng thái); Sổ Chi Tiêu (`#ledger-modal`) ghim tóm tắt kinh tế 1 dòng ở đầu bảng.
+  - **Tách bạch 4 đầu ra & Cảnh báo mềm (`Soft Guardrails`):** Thư lạc niên đại chưa mở ẩn nhãn `Tuyến:` cố định và thay bằng `Thư lạc niên đại · Cần kiểm tra`; Nhãn Chuyển Hướng chỉ hiện sau khi mở đọc thư có `rerouteOptions` (từ Đêm 2) kèm preview phí `-15.000đ` và tiền công dự kiến; khóa Hộc Phân Tuyến khi đang mở `isPersonalMail`; bật hộp thoại xác nhận mềm trước khi giao thẳng thư chưa kiểm tra/chưa chuyển hướng; và hiển thị thẻ xác nhận + nhấp nháy Sổ Tay ngay khi lưu manh mối.
+  - **Bản Đồ 2 chế độ đối xứng & Pinboard chọn Hồ sơ trước:** Bản Đồ tách 2 nút chế độ (*Nối lộ trình · 2 điểm* / *Khoanh điểm mù · 1 điểm*), nhúng trực tiếp trích dẫn thư đã thu thập (`evidenceRefs` trong `schemas/map.schema.json`) dưới mỗi nghi vấn. Pinboard hiển thị sẵn 3 khung Hồ sơ Vụ án để chọn trước khi lắp 3 mảnh, giữ nguyên 2 ô đúng viền xanh khi `partialMatch`, và gom manh mối đã khép hồ sơ (`✓ Đã dùng`) xuống cuối.
 
 ---
 
@@ -62,7 +61,7 @@ Toàn bộ nội dung kịch bản tách khỏi code UI, quản lý qua 4 schema
 - `schemas/letter.schema.json`: Định nghĩa bưu phẩm (`postcard`, `flyer`, `envelope`), thông tin mặt ngoài, bóng X-ray, `microClues` (Kính lúp vi chi tiết), `isFamilyMail`/`isPersonalMail`, nội dung ẩn & ảnh đính kèm, điều kiện `appearIf`, và `rerouteOptions`.
 - `schemas/pinboard.schema.json`: Định nghĩa các cụm suy luận 3 mảnh (`past`, `present`, `future`), các mảng manh mối thay thế hợp lệ (`altPastClueIds`, `altPresentClueIds`, `altFutureClueIds`) chống soft-lock, và quy tắc `invalidatedByFlag`.
 - `schemas/town-state.schema.json`: Định nghĩa thị trấn, các `State Flags` (2–3 biến boolean/thị trấn), hệ quả *Butterfly Guilt* chéo, và tham số kinh tế ngày (`dailyShiftPay`, `dailyHeatingCost`, `familyGoal`, `dailySteamLimit`, `maxPrivateDrawerItems`, `drawerOverflowPenalty`).
-- `schemas/map.schema.json`: Định nghĩa bản đồ địa hình (`image`, `viewBox`, `hotspots`, và các suy luận `deductions` dạng `connect` / `circle`).
+- `schemas/map.schema.json`: Định nghĩa bản đồ địa hình (`image`, `viewBox`, `hotspots`, và các suy luận `deductions` dạng `connect` / `circle` kèm `hint`, `hintDay` và `evidenceRefs`).
 
 Ngoài ra, game hỗ trợ **Auto-save theo mốc đầu ngày** vào `localStorage` (`chronoPost.save.v1`) và **điều khiển bàn phím + accessibility** (`js/ui-keyboard.js`, `role="dialog"`, `aria-live`, `:focus-visible`).
 

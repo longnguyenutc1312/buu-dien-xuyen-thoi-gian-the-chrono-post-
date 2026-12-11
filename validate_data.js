@@ -183,6 +183,14 @@ function validateFile(relPath, schemas, errors) {
     if (d.target && !hotspotIds.has(d.target)) {
       fileErrors.push(`${relPath}: Map deduction '${d.id}' target references unknown hotspot '${d.target}'`);
     }
+    for (const ref of d.evidenceRefs || []) {
+      if (ref.clueId && !clueIds.has(ref.clueId)) {
+        fileErrors.push(`${relPath}: Map deduction '${d.id}' evidenceRef references unknown clueId '${ref.clueId}'`);
+      }
+      if (ref.letterId && !letterIds.has(ref.letterId)) {
+        fileErrors.push(`${relPath}: Map deduction '${d.id}' evidenceRef references unknown letterId '${ref.letterId}'`);
+      }
+    }
   }
 
   if (fileErrors.length === 0) {

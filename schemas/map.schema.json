@@ -39,7 +39,23 @@
           "summary": { "type": "string" },
           "mapNote": { "type": "string" },
           "hint": { "type": "string" },
-          "hintDay": { "type": "integer", "minimum": 1 }
+          "hintDay": { "type": "integer", "minimum": 1 },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "text"],
+              "properties": {
+                "label": { "type": "string" },
+                "text": { "type": "string" },
+                "clueId": { "type": "string" },
+                "microClueId": { "type": "string" },
+                "letterId": { "type": "string" },
+                "mapNoteMatch": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
         },
         "additionalProperties": false
       }

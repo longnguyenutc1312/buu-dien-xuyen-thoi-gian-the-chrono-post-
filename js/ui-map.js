@@ -74,10 +74,19 @@ function ensureMapListeners() {
     btnHelp.addEventListener("click", () => showMapTutorial(true));
   }
 
+  const btnModeConnect = document.getElementById("btn-map-mode-connect");
+  if (btnModeConnect) {
+    btnModeConnect.addEventListener("click", () => setMapToolMode("connect"));
+  }
+  const btnModeCircle = document.getElementById("btn-map-mode-circle");
+  if (btnModeCircle) {
+    btnModeCircle.addEventListener("click", () => setMapToolMode("circle"));
+  }
+
   const svg = document.getElementById("map-svg-overlay");
   if (svg) {
     svg.addEventListener("pointermove", (e) => {
-      if (!state.mapSelection || e.pointerType === "touch") {
+      if ((state.mapToolMode || "connect") !== "connect" || !state.mapSelection || e.pointerType === "touch") {
         hideMapPreviewLine();
         return;
       }
@@ -118,6 +127,38 @@ function ensureMapListeners() {
   });
 }
 
+function setMapToolMode(mode) {
+  state.mapToolMode = mode === "circle" ? "circle" : "connect";
+  state.mapSelection = null;
+  hideMapPreviewLine();
+  const fb = document.getElementById("map-feedback");
+  if (fb) {
+    fb.textContent =
+      state.mapToolMode === "circle"
+        ? "Chế độ Khoanh điểm mù: bấm trực tiếp vào 1 địa điểm trên bản đồ."
+        : "Chế độ Nối lộ trình: bấm lần lượt 2 địa điểm để nối.";
+    fb.className = "pinboard-feedback muted";
+  }
+  renderMapModal();
+}
+
+function getCollectedEvidenceForDeduction(deduction) {
+  const refs = Array.isArray(deduction && deduction.evidenceRefs) ? deduction.evidenceRefs : [];
+  if (!refs.length) return [];
+  const clues = Array.isArray(state.clues) ? state.clues : [];
+  const micros = state.revealedMicroClues || {};
+  const opened = Array.isArray(state.openedLetterIds) ? state.openedLetterIds : [];
+  const mapNotes = Array.isArray(state.mapNotes) ? state.mapNotes : [];
+
+  return refs.filter((ref) => {
+    if (ref.clueId && clues.includes(ref.clueId)) return true;
+    if (ref.microClueId && Boolean(micros[ref.microClueId])) return true;
+    if (ref.letterId && opened.includes(ref.letterId)) return true;
+    if (ref.mapNoteMatch && mapNotes.some((n) => String(n).includes(ref.mapNoteMatch))) return true;
+    return false;
+  });
+}
+
 function openMapModal() {
   ensureMapListeners();
   const modal = document.getElementById("map-modal");
@@ -151,13 +192,19 @@ function scheduleWrongDrawingFade(tempId) {
 function handleMapHotspotClick(hotspotId) {
   const mapCfg = state.data && state.data.map;
   if (!mapCfg) return;
+  const mode = state.mapToolMode || "connect";
+
+  if (mode === "circle") {
+    circleMapHotspot(hotspotId);
+    return;
+  }
 
   if (!state.mapSelection) {
     state.mapSelection = hotspotId;
     const hs = mapCfg.hotspots.find((h) => h.id === hotspotId);
     const fb = document.getElementById("map-feedback");
     if (fb) {
-      fb.textContent = `Đã chấm bút chì tại "${hs ? hs.label : hotspotId}". ${isCoarsePointer() ? "Chạm" : "Bấm"} điểm thứ 2 để nối, hoặc bấm "Khoanh tròn điểm chọn".`;
+      fb.textContent = `Đã chấm điểm đầu tại "${hs ? hs.label : hotspotId}". ${isCoarsePointer() ? "Chạm" : "Bấm"} điểm thứ 2 để nối (hoặc bấm lại để bỏ chọn).`;
       fb.className = "pinboard-feedback";
     }
     renderMapModal();
@@ -165,7 +212,14 @@ function handleMapHotspotClick(hotspotId) {
   }
 
   if (state.mapSelection === hotspotId) {
-    circleSelectedMapHotspot();
+    state.mapSelection = null;
+    hideMapPreviewLine();
+    const fb = document.getElementById("map-feedback");
+    if (fb) {
+      fb.textContent = "Đã bỏ chọn điểm đầu tiên.";
+      fb.className = "pinboard-feedback muted";
+    }
+    renderMapModal();
     return;
   }
 
@@ -192,10 +246,9 @@ function handleMapHotspotClick(hotspotId) {
   }
 }
 
-function circleSelectedMapHotspot() {
+function circleMapHotspot(targetId) {
   const mapCfg = state.data && state.data.map;
-  if (!mapCfg || !state.mapSelection) return;
-  const targetId = state.mapSelection;
+  if (!mapCfg || !targetId) return;
   state.mapSelection = null;
   hideMapPreviewLine();
 
@@ -216,6 +269,10 @@ function circleSelectedMapHotspot() {
   }
 }
 
+function circleSelectedMapHotspot() {
+  if (state.mapSelection) circleMapHotspot(state.mapSelection);
+}
+
 function applyMapDeduction(deduction, drawing) {
   const already = state.mapDeductions.some((d) => d.id === deduction.id);
   if (!already) {
@@ -225,10 +282,11 @@ function applyMapDeduction(deduction, drawing) {
       state.mapNotes.push(deduction.mapNote);
     }
     if (audioSynth && typeof audioSynth.playStampThud === "function") audioSynth.playStampThud();
+    if (typeof flashNotebook === "function") flashNotebook();
   }
   const fb = document.getElementById("map-feedback");
   if (fb) {
-    fb.textContent = `Đã đối chiếu: ${deduction.title}`;
+    fb.textContent = `✓ Đã đối chiếu: ${deduction.title} — ${deduction.summary} (Đã ghi vào Sổ Tay)`;
     fb.className = "pinboard-feedback ok";
   }
   renderAll();
@@ -340,16 +398,27 @@ function renderMapModal() {
     });
   });
 
-  const btnCircle = document.getElementById("btn-map-circle");
-  if (btnCircle) btnCircle.disabled = !state.mapSelection;
+  const mode = state.mapToolMode || "connect";
+  const btnModeConnect = document.getElementById("btn-map-mode-connect");
+  const btnModeCircle = document.getElementById("btn-map-mode-circle");
+  if (btnModeConnect) {
+    btnModeConnect.classList.toggle("is-active", mode === "connect");
+    btnModeConnect.setAttribute("aria-pressed", mode === "connect" ? "true" : "false");
+  }
+  if (btnModeCircle) {
+    btnModeCircle.classList.toggle("is-active", mode === "circle");
+    btnModeCircle.setAttribute("aria-pressed", mode === "circle" ? "true" : "false");
+  }
 
   const hintEl = document.getElementById("map-selection-hint");
   if (hintEl) {
     const verb = isCoarsePointer() ? "Chạm" : "Bấm";
-    if (state.mapSelection && byId[state.mapSelection]) {
-      hintEl.textContent = `Đang chọn: ${byId[state.mapSelection].label} — ${verb.toLowerCase()} điểm thứ 2 để nối hoặc bấm "Khoanh tròn".`;
+    if (mode === "circle") {
+      hintEl.textContent = `Chế độ Khoanh điểm mù: ${verb.toLowerCase()} thẳng vào 1 địa điểm cần đánh dấu.`;
+    } else if (state.mapSelection && byId[state.mapSelection]) {
+      hintEl.textContent = `Đang chọn điểm đầu: ${byId[state.mapSelection].label} — ${verb.toLowerCase()} điểm thứ 2 để nối lộ trình.`;
     } else {
-      hintEl.textContent = `${verb} 1 địa điểm trên bản đồ để bắt đầu vẽ bút chì đỏ.`;
+      hintEl.textContent = `Chế độ Nối lộ trình: ${verb.toLowerCase()} lần lượt 2 địa điểm trên bản đồ.`;
     }
   }
 
@@ -369,14 +438,21 @@ function renderMapModal() {
       .map((d) => {
         const found = state.mapDeductions.some((x) => x.id === d.id);
         if (found) {
-          return `<div class="map-deduction-item is-found"><strong>${d.title}</strong><span>${d.summary}</span></div>`;
+          return `<div class="map-deduction-item is-found"><strong>✓ ${d.title}</strong><span>${d.summary}</span></div>`;
         }
-        const actionLabel = d.action === "connect" ? "Nối 2 điểm" : "Khoanh tròn 1 điểm";
+        const shortMode = d.action === "connect" ? "Nối" : "Khoanh";
+        const actionPill = `<button type="button" class="map-action-pill is-${d.action}" onclick="setMapToolMode('${d.action}')" title="Chuyển sang chế độ ${shortMode}">[${shortMode}]</button>`;
         const hintInfo = hintById[d.id];
         if (hintInfo && hintInfo.unlocked && hintInfo.hint) {
-          return `<div class="map-deduction-item is-hint"><strong>? Nghi vấn (${actionLabel})</strong><span>${hintInfo.hint}</span></div>`;
+          const collected = getCollectedEvidenceForDeduction(d);
+          const evidenceHtml = collected.length
+            ? `<div class="map-evidence-list">${collected
+                .map((ev) => `<div class="map-evidence-item"><strong>${ev.label}:</strong> ${ev.text}</div>`)
+                .join("")}</div>`
+            : `<div class="map-evidence-empty muted">Chưa có trích dẫn đối chiếu — hãy đọc &amp; soi thêm thư trong ca.</div>`;
+          return `<div class="map-deduction-item is-hint"><strong>? Nghi vấn ${actionPill}</strong><span>${hintInfo.hint}</span>${evidenceHtml}</div>`;
         }
-        return `<div class="map-deduction-item"><strong>? Chưa có nghi vấn (${actionLabel})</strong><span class="muted">Tiếp tục đọc thư ở các ca trực để phát hiện mâu thuẫn.</span></div>`;
+        return `<div class="map-deduction-item"><strong>? Chưa có nghi vấn ${actionPill}</strong><span class="muted">Tiếp tục đọc thư ở các ca trực để phát hiện mâu thuẫn.</span></div>`;
       })
       .join("");
   }

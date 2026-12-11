@@ -21,6 +21,7 @@ function devJumpDay(dayNum) {
   devCloseIntroIfOpen();
   const maxD = typeof getTotalDays === "function" ? getTotalDays() : 4;
   const target = Math.max(1, Math.min(maxD, Number(dayNum) || 1));
+  state.day1GuidedStep = 4;
   document.getElementById("ledger-modal")?.classList.add("hidden");
   startDay(target);
   showActionToast(`[DEV] Đã nhảy cóc tới Đêm ${target}/${maxD}.`);
@@ -29,7 +30,7 @@ function devJumpDay(dayNum) {
 function devToggleFlag(flagKey) {
   if (!(flagKey in state.flags)) return;
   state.flags[flagKey] = !state.flags[flagKey];
-  render();
+  if (typeof renderAll === "function") renderAll();
   showActionToast(`[DEV] ${flagKey} = ${state.flags[flagKey]}`);
 }
 
@@ -38,13 +39,21 @@ function devTriggerEnding(presetId) {
   const maxD = typeof getTotalDays === "function" ? getTotalDays() : 4;
 
   if (state.chapterId === "chapter_2") {
-    if (presetId === "c2_warn") {
+    if (presetId === "c2_true") {
       state.flags.train04_warned = true;
       state.flags.khai_exposed = true;
-      state.money = 15;
+      state.flags.xom_rung_supplied = true;
+      state.money = 40;
+      state.familyFundSaved = 40;
+    } else if (presetId === "c2_butterfly") {
+      state.flags.train04_warned = true;
+      state.flags.khai_exposed = false;
+      state.flags.xom_rung_supplied = false;
+      state.money = 30;
     } else {
       state.flags.train04_warned = false;
       state.flags.khai_exposed = false;
+      state.flags.xom_rung_supplied = false;
       state.money = 35;
     }
   } else {
@@ -64,9 +73,10 @@ function devTriggerEnding(presetId) {
   }
 
   state.day = maxD;
+  state.day1GuidedStep = 4;
   state.sack = [];
   state.activeMail = null;
-  render();
+  if (typeof renderAll === "function") renderAll();
   if (typeof endDay === "function") endDay();
 }
 
@@ -90,15 +100,16 @@ function devApplyQuickTool(action) {
       if (!state.clues.includes(c.id)) state.clues.push(c.id);
     }
     for (const d of state.data?.map?.deductions || []) {
-      if (!state.mapDeductions.includes(d.id)) state.mapDeductions.push(d.id);
+      if (!state.mapDeductions.some((x) => x.id === d.id)) state.mapDeductions.push(d);
     }
     showActionToast("[DEV] Đã mở toàn bộ Manh mối & Phát hiện Bản đồ.");
   } else if (action === "clearSack") {
+    state.day1GuidedStep = 4;
     state.sack = [];
     state.activeMail = null;
     showActionToast("[DEV] Đã dọn sạch Khay Thư — có thể bấm Kết thúc ca ngay.");
   }
-  render();
+  if (typeof renderAll === "function") renderAll();
 }
 
 function renderDevPanel() {
@@ -117,8 +128,9 @@ function renderDevPanel() {
   const endingBtns =
     state.chapterId === "chapter_2"
       ? `
-        <button type="button" class="dev-btn dev-btn-accent" onclick="devTriggerEnding('c2_default')">Xem Kết Đêm 1 (Chưa cảnh báo)</button>
-        <button type="button" class="dev-btn dev-btn-accent" onclick="devTriggerEnding('c2_warn')">Xem Kết Đêm 1 (Đã đặt Flag)</button>
+        <button type="button" class="dev-btn dev-btn-bad" onclick="devTriggerEnding('c2_default')">Kết Đêm 3 (Chưa can thiệp)</button>
+        <button type="button" class="dev-btn dev-btn-warn" onclick="devTriggerEnding('c2_butterfly')">Kết Đêm 3 (Butterfly Guilt)</button>
+        <button type="button" class="dev-btn dev-btn-good" onclick="devTriggerEnding('c2_true')">Kết Đêm 3 (Đủ 3 cờ · True)</button>
       `
       : `
         <button type="button" class="dev-btn dev-btn-bad" onclick="devTriggerEnding('ending_a')">Ending A (Đập vỡ)</button>
