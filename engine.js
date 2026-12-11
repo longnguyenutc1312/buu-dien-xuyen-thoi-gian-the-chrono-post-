@@ -106,9 +106,19 @@
     };
   }
 
-  function resolveFamilyOutcome(familyFundSaved, familyGoal = 40) {
+  function resolveFamilyOutcome(familyFundSaved, familyGoal = 40, chapterId = "chapter_1") {
     const saved = Math.max(0, Number(familyFundSaved) || 0);
     const metGoal = saved >= familyGoal;
+    if (chapterId === "chapter_2") {
+      return {
+        metGoal,
+        saved,
+        goal: familyGoal,
+        note: metGoal
+          ? "Anh à,\nEm vừa ra bưu điện huyện lĩnh đủ bốn mươi nghìn anh gửi rồi. Em đã mang trả tiền thuốc cho bác Hạnh và mua cho bé An cái áo len lót cổ cao màu đỏ. Sáng nay con bé đỡ ho hẳn, cứ đòi mặc áo mới ra sân xem nắng.\nChỉ có một chuyện em nhìn mãi trên tờ bưu phiếu: nét chữ ký tên anh ở góc dưới sao lần này run và nguệch ngoạc thế? Ở trên trạm anh lại tắt lò than chịu rét mấy đêm liền phải không..."
+          : "Anh à,\nEm nhận được số tiền anh gửi về rồi, thiếu một chút so với bốn mươi nghìn nhưng anh đừng bận tâm nhé. Em đã sang nói khéo với bác Hạnh khất tiền thuốc sang đầu tháng sau, còn áo len cho bé An em lấy cái áo len cũ của em tháo ra đan lại tạm cho con mặc đi học. Anh nhớ giữ ấm trên trạm, đừng cố sức quá."
+      };
+    }
     return {
       metGoal,
       saved,
@@ -174,56 +184,65 @@
     return ending;
   }
 
+  function resolveChapter2Ending(flags, money, options = {}) {
+    let ending;
+    if (flags.train04_warned && flags.khai_exposed && flags.xom_rung_supplied) {
+      ending = {
+        id: "ending_d",
+        tone: "good",
+        title: "KẾT CỤC D: NGÃ RẼ TRONG SƯƠNG MUỐI (TRUE ENDING)",
+        summary:
+          "Chuyến tàu đêm số 04 dừng an toàn, đội khảo sát Kỹ sư Nguyễn Lan Anh bình an, Hoàng Văn Khải bị khởi tố và cựu gác ghi Ông Ba Tín được minh oan. Lúc 05:25 rạng sáng 22/11, Trạm Gác Đèo Mây (⊕) đã mở ghi tách luồng đưa đoàn tàu tiếp tế số 06 vào thẳng Xóm Rừng cứu sống 18 cháu nhỏ nội trú."
+      };
+    } else if (flags.train04_warned) {
+      ending = {
+        id: "ending_b",
+        tone: "warn",
+        title: "KẾT CỤC B: CÁI GIÁ CỦA ĐƯỜNG RAY ĐƠN (BUTTERFLY GUILT)",
+        summary: flags.khai_exposed
+          ? "Chuyến tàu đêm số 04 và đội Kỹ sư Lan Anh an toàn, Hoàng Văn Khải đã bị bắt; nhưng chìa khóa mở ghi bị niêm phong chờ thẩm định 48 giờ tại Kho Tỉnh khiến đoàn tàu tiếp tế số 06 kẹt ngoài chân đèo — bé Mít và 3 cháu nhỏ Xóm Rừng không qua khỏi cơn rét 4°C."
+          : "Chuyến tàu đêm số 04 và đội Kỹ sư Lan Anh an toàn, nhưng Hoàng Văn Khải bỏ trốn mang theo lệnh khóa ghi liên động khiến đoàn tàu tiếp tế số 06 kẹt 48 giờ ngoài chân đèo — bé Mít và 3 cháu nhỏ Xóm Rừng không qua khỏi cơn rét 4°C."
+      };
+    } else if (flags.khai_exposed) {
+      ending = {
+        id: "ending_c",
+        tone: "info",
+        title: "KẾT CỤC C: CÔNG LÝ DƯỚI LỚP ĐẤT SẠT",
+        summary:
+          "01:40 rạng sáng 22/11/1998, Chuyến tàu đêm số 04 vẫn lao vào Nhánh Tránh Cũ [H] gây sạt lở Vách Ta-luy Tây. Tuy nhiên Hoàng Văn Khải đã bị bắt quả tang từ 21:15 cùng chìa khóa lục giác và sổ gốc Toa 07, giúp Trần Hùng và cựu gác ghi Ông Ba Tín được minh oan hoàn toàn."
+      };
+    } else {
+      ending = {
+        id: "ending_a",
+        tone: "bad",
+        title: "KẾT CỤC A: VÙI LẤP DƯỚI CHÂN TA-LUY",
+        summary:
+          "01:40 rạng sáng 22/11/1998, Chuyến tàu đêm số 04 trượt vào Nhánh Tránh Cũ [H] kéo sập Vách Ta-luy Tây, vùi lấp đội khảo sát của Kỹ sư Lan Anh và xác Toa số 7. Lái tàu Trần Hùng chịu án oan 12 năm tù, còn Hoàng Văn Khải thoát tội."
+      };
+    }
+
+    const notes = [];
+    if (typeof money === "number" && money < 0) {
+      notes.push("Trạm bưu điện âm quỹ — bạn phải chịu lạnh cóng để đổi lấy lựa chọn của mình.");
+    }
+    if (typeof options.coldNights === "number" && options.coldNights > 0) {
+      notes.push(`Bạn đã tắt lò than chịu rét ${options.coldNights} đêm để dồn tiền.`);
+    }
+    if (typeof options.familyFundSaved === "number") {
+      const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40, "chapter_2");
+      notes.push(
+        fam.metGoal
+          ? `Quỹ gửi về quê: Đủ ${fam.goal}.000đ cho chị Mai trả tiền thuốc & mua áo len cho bé An.`
+          : `Quỹ gửi về quê: Chỉ gửi được ${fam.saved}.000đ/${fam.goal}.000đ cho chị Mai & bé An.`
+      );
+    }
+    ending.financeNote = notes.join(" ");
+    return ending;
+  }
+
   function resolveChapterEnding(chapterId, flags, money, options = {}) {
     if (chapterId === "chapter_2") {
-      const notes = [];
-      const activeActions = [];
-      if (flags.train04_warned) {
-        activeActions.push("Đã phát lệnh dừng Chuyến tàu đêm số 04 & sơ tán Vách Ta-luy Tây.");
-      }
-      if (flags.khai_exposed) {
-        activeActions.push("Thanh tra Trung ương đã thu sổ Toa 07, chìa khóa ghi và bắt Hoàng Văn Khải ngay tại chòi trực Ga Xép Đèo Mây lúc 21:15.");
-      }
-      if (flags.xom_rung_supplied) {
-        activeActions.push("Đã chuyển thẳng Lệnh mở khóa ghi độc lập tới Trạm Gác Đèo Mây (⊕), dẫn đoàn tàu tiếp tế số 06 vào Xóm Rừng.");
-      }
-      if (flags.train04_warned && !flags.xom_rung_supplied) {
-        notes.push("CẢNH BÁO BUTTERFLY GUILT: Tuyến đơn Đèo Mây bị phong tỏa nhưng chốt ghi Trạm Gác Đèo Mây vẫn khóa — đoàn tàu tiếp tế số 06 kẹt ngoài đèo, đe dọa 18 cháu nhỏ Xóm Rừng.");
-      }
-      if (flags.train04_warned && flags.khai_exposed && flags.xom_rung_supplied) {
-        notes.push("Cả ba mũi can thiệp đã khóa chốt trước mốc 01:40 — Chuyến tàu 04, đội khoan Lan Anh và 18 cháu nhỏ Xóm Rừng đều có đường sống.");
-      }
-      if (typeof money === "number" && money < 0) {
-        notes.push("Trạm bưu điện âm quỹ — hơi lạnh đèo cao ngấm qua từng kẽ ngón tay.");
-      }
-      if (typeof options.coldNights === "number" && options.coldNights > 0) {
-        notes.push(`Bạn đã tắt lò than chịu rét ${options.coldNights} đêm để dồn tiền.`);
-      }
-      if (typeof options.familyFundSaved === "number") {
-        const fam = resolveFamilyOutcome(options.familyFundSaved, options.familyGoal || 40);
-        notes.push(`Quỹ gửi về quê (Đêm 1–3): ${fam.saved}.000đ / ${fam.goal}.000đ.`);
-      }
-      let tone = "info";
-      if (flags.train04_warned && flags.khai_exposed && flags.xom_rung_supplied) {
-        tone = "good";
-      } else if (flags.train04_warned && !flags.xom_rung_supplied) {
-        tone = "warn";
-      } else if (!flags.train04_warned && !flags.khai_exposed) {
-        tone = "bad";
-      }
-      const actionSummary = activeActions.length
-        ? `${activeActions.join(" ")} `
-        : "Chưa kích hoạt can thiệp chuyển hướng nào qua ba đêm trực. ";
-      return {
-        id: "c2_day3_slice_complete",
-        tone,
-        title: "HẾT CA ĐÊM 3 — 01:35 RẠNG SÁNG 22/11 (CHƯƠNG 2)",
-        summary:
-          actionSummary +
-          (options.nextChapterTeaser ||
-            "01:35 rạng sáng 22/11/1998. Chỉ còn 5 phút trước thời khắc 01:40. Ngoài màn sương muối trắng xóa phía Đèo Mây, những hồi còi tàu hỏa vang liên hồi suốt ba đêm qua đột ngột im bặt."),
-        financeNote: notes.join(" ")
-      };
+      return resolveChapter2Ending(flags, money, options);
     }
     return resolveChapter1Ending(flags, money, options);
   }
@@ -329,6 +348,7 @@
     calculateShiftLedger,
     resolveFamilyOutcome,
     resolveChapter1Ending,
+    resolveChapter2Ending,
     resolveChapterEnding,
     SAVE_VERSION,
     SAVE_FIELDS,
