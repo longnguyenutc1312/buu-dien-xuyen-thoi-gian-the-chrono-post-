@@ -3,12 +3,12 @@
     "chapterId": "chapter_2",
     "chapterNumber": 2,
     "title": "Chương 2: Chuyến Tàu Đêm Số 04",
-    "subtitle": "Ga Xép Đèo Mây — Đêm 1–3 (Vertical Slice)",
-    "totalDays": 3,
+    "subtitle": "Ga Xép Đèo Mây — Đêm 1–4",
+    "totalDays": 4,
     "startDayOfMonth": 19,
     "month": 11,
     "year": 1998,
-    "isVerticalSlice": true,
+    "isVerticalSlice": false,
     "splashImage": "Model_Props 2D/poster_chrono_post_1998_titled.jpg",
     "introKicker": "HỒ SƠ TIẾP NHẬN CA TRỰC · 19/11/1998",
     "introTitle": "Sương Mù Trên Đèo Mây",
@@ -19,7 +19,8 @@
     "sensoryNotes": {
       "1": "9°C. Sương mù đặc phủ kín khung cửa kính, hồi còi tàu hỏa từ phía Đèo Mây vọng qua hẻm núi ba nhịp ngắn rồi tan hẳn.",
       "2": "6°C. Sương muối đóng viền kính, tro than tàn nguội. Hồi còi tàu 3 nhịp vang ngắn và sát sườn đèo hơn — chỉ còn 27 tiếng trước mốc 01:40 đêm 21/11.",
-      "3": "4°C. Phòng phủ sương lạnh, tro lò nguội cứng. Hồi còi tàu 3 nhịp vang liên hồi ngoài hẻm núi — đồng hồ điểm 22:00, chỉ còn 3 giờ 40 phút trước mốc 01:40."
+      "3": "4°C. Phòng phủ sương lạnh, tro lò nguội cứng. Hồi còi tàu 3 nhịp vang liên hồi ngoài hẻm núi — đồng hồ điểm 22:00, chỉ còn 3 giờ 40 phút trước mốc 01:40.",
+      "4": "05:45 rạng sáng 22/11 (4°C). Nắng sáng xám bạc rọi qua lớp sương muối ngoài khung cửa kính; chuyến xe thư đầu ngày vừa thả xấp hồ sơ tổng kết xuống khay gỗ."
     },
     "dangerMailIds": [
       "c2_d1_env_report_2003",
@@ -29,9 +30,13 @@
       "c2_d2_env_inspector_1989",
       "c2_d3_ripple_xom_rung_2003",
       "c2_d3_red_alert_deomay_1998",
-      "c2_d3_env_independent_switch_order"
+      "c2_d3_env_independent_switch_order",
+      "c2_d4_env_ending_a",
+      "c2_d4_env_ending_b_escape",
+      "c2_d4_env_ending_b_sealed",
+      "c2_d4_letter_personal_b"
     ],
-    "nextChapterTeaser": "01:35 rạng sáng 22/11/1998. Chỉ còn 5 phút trước thời khắc 01:40. Ngoài màn sương muối trắng xóa phía Đèo Mây, những hồi còi tàu hỏa vang liên hồi suốt ba đêm qua đột ngột im bặt — chỉ còn tiếng kim giây gõ khô khốc tiến về con số mười hai, mở ra Hồ sơ Tổng kết Đêm 4.",
+    "nextChapterTeaser": "06:30 sáng 22/11/1998. Khe cửa sắt kêu cạch — một phong bì giấy xanh xám kết tinh muối biển mang dấu mỏ neo gãy 'TRẠM HẢI ĐĂNG MŨI ĐÁ ĐEN — THÁNG 09/1986' rơi xuống khay gỗ, hẹn mở ra Chương 3.",
     "economy": {
       "startingMoney": 0,
       "dailyShiftPay": 35,
@@ -863,6 +868,315 @@
           "salaryPenalty": 15
         }
       ]
+    },
+    {
+      "id": "c2_d4_env_ending_a",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "deo_may",
+      "freeOpen": true,
+      "appearIf": {
+        "allFlagsFalse": [
+          "train04_warned",
+          "khai_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Ban Điều Độ Đường Sắt Khu Vực",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Ga Xép Đèo Mây — Km 14",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn hỏa tốc sáng 22/11/1998 đóng dấu đỏ Khẩn, mép giấy lem bùn đỏ.",
+        "xrayObject": {
+          "shapeId": "broken_blueprint",
+          "hintText": "Bóng mờ báo cáo sạt lở Vách Ta-luy Tây và lệnh bắt giữ lái tàu Trần Hùng."
+        }
+      },
+      "body": {
+        "text": "BÁO CÁO KHẨN SÁNG 22/11/1998: Hồi 01:40 rạng sáng 22/11/1998, Chuyến tàu đêm số 04 đã trượt vào Nhánh Tránh Cũ / Hầm [H], chấn động kéo sập toàn bộ Vách Ta-luy Tây, vùi lấp lán trại đội khảo sát của Kỹ sư Nguyễn Lan Anh. Dự án mở hầm đình chỉ vô thời hạn, xác Toa số 7 chìm sâu vĩnh viễn. Công an đường sắt đã bắt giữ lái tàu Trần Hùng dựa trên cờ-lê dính bùn đỏ và bản vẽ tay thu trong tủ đồ ca-bin. Phó Ban Hoàng Văn Khải được giao chủ trì công tác khắc phục tuyến."
+      }
+    },
+    {
+      "id": "c2_d4_env_ending_b_escape",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_rung",
+      "freeOpen": true,
+      "appearIf": {
+        "allFlagsTrue": [
+          "train04_warned"
+        ],
+        "allFlagsFalse": [
+          "khai_exposed",
+          "xom_rung_supplied"
+        ]
+      },
+      "exterior": {
+        "senderName": "Hạt Quản Lý Đường Sắt Khu Vực",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Nhánh Tiếp Tế Xóm Rừng",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn sáng 22/11/1998 ghi nhận tuyến đơn phong tỏa kéo dài.",
+        "xrayObject": {
+          "shapeId": "empty_bottle",
+          "hintText": "Bóng mờ báo cáo đoàn tàu tiếp tế số 06 kẹt ngoài chân đèo."
+        }
+      },
+      "body": {
+        "text": "BÁO CÁO TÌNH HÌNH SÁNG 22/11/1998: Chuyến tàu đêm số 04 đã dừng an toàn tại Ga Đá Trắng, đội khảo sát của Kỹ sư Nguyễn Lan Anh sơ tán không có thương vong. Tuy nhiên Phó Ban Hoàng Văn Khải đã rời địa phương mang theo lệnh khóa ghi liên động. Do chốt ghi Trạm Gác Đèo Mây (⊕) không được mở kịp trong đêm, đoàn tàu tiếp tế số 06 kẹt cứng ngoài chân đèo suốt 48 giờ giữa đợt rét 4°C, không thể đưa dầu sưởi vào Xóm Rừng trước trưa 22/11."
+      }
+    },
+    {
+      "id": "c2_d4_env_ending_b_sealed",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "xom_rung",
+      "freeOpen": true,
+      "appearIf": {
+        "allFlagsTrue": [
+          "train04_warned",
+          "khai_exposed"
+        ],
+        "allFlagsFalse": [
+          "xom_rung_supplied"
+        ]
+      },
+      "exterior": {
+        "senderName": "Thanh Tra & Ban Điều Độ Tỉnh",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Nhánh Tiếp Tế Xóm Rừng",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn sáng 22/11/1998 kèm biên bản niêm phong tang vật 48 giờ tại Kho Tỉnh.",
+        "xrayObject": {
+          "shapeId": "empty_bottle",
+          "hintText": "Bóng mờ biên bản niêm phong chìa khóa mở ghi chờ thẩm định 48 giờ."
+        }
+      },
+      "body": {
+        "text": "BÁO CÁO TÌNH HÌNH SÁNG 22/11/1998: Chuyến tàu đêm số 04 đã dừng an toàn tại Ga Đá Trắng, đội khảo sát Kỹ sư Nguyễn Lan Anh không có thương vong và Hoàng Văn Khải đã bị bắt giữ. Tuy nhiên do chìa khóa dự phòng và lệnh mở ghi độc lập bị chuyển về Kho Tỉnh niêm phong chờ hội đồng thẩm định 48 giờ theo đúng quy trình, chốt ghi Trạm Gác Đèo Mây (⊕) không mở kịp trong đêm — đoàn tàu tiếp tế số 06 kẹt cứng ngoài chân đèo suốt hai ngày rét 4°C."
+      }
+    },
+    {
+      "id": "c2_d4_env_ending_c",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "deo_may",
+      "freeOpen": true,
+      "appearIf": {
+        "allFlagsTrue": [
+          "khai_exposed"
+        ],
+        "allFlagsFalse": [
+          "train04_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Thanh Tra Đường Sắt Trung Ương",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Ga Xép Đèo Mây — Km 14",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn hỏa tốc sáng 22/11/1998 đóng dấu đỏ Thanh Tra Trung Ương.",
+        "xrayObject": {
+          "shapeId": "key_tag",
+          "hintText": "Bóng mờ quyết định khởi tố Hoàng Văn Khải kèm chiếc chìa khóa lục giác."
+        }
+      },
+      "body": {
+        "text": "BÁO CÁO SÁNG 22/11/1998: Do không nhận được lệnh dừng khẩn cấp, hồi 01:40 rạng sáng 22/11/1998 Chuyến tàu đêm số 04 đã lao vào Nhánh Tránh Cũ [H] gây sạt lở nghiêm trọng Vách Ta-luy Tây, khiến đội khảo sát hầm thương vong nặng nề. Tuy nhiên, từ 21:15 tối 21/11 Thanh tra Trung ương đã bắt quả tang Hoàng Văn Khải tại chòi trực Ga Xép cùng chìa khóa lục giác mở đồng hồ tường và thu giữ toàn bộ sổ gốc Toa 07 năm 1989 — xác định cả hai vụ 1989 và 1998 đều do lão đơn độc sắp đặt."
+      }
+    },
+    {
+      "id": "c2_d4_env_ending_d",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "present",
+      "townId": "deo_may",
+      "freeOpen": true,
+      "appearIf": {
+        "allFlagsTrue": [
+          "train04_warned",
+          "khai_exposed",
+          "xom_rung_supplied"
+        ]
+      },
+      "exterior": {
+        "senderName": "Ban Điều Độ & Thanh Tra Đường Sắt TW",
+        "recipientName": "Trạm Bưu Điện Liên Huyện",
+        "addressText": "Tuyến Ga Đá Trắng — Đèo Mây — Xóm Rừng",
+        "postmarkYear": 1998,
+        "stampNote": "Công văn tổng hợp giấy vàng nhạt đóng hai con dấu đỏ giáp lai hồi 05:35 ngày 22/11/1998.",
+        "xrayObject": {
+          "shapeId": "medal_badge",
+          "hintText": "Bóng mờ hai con dấu giáp lai xác nhận tuyến chính và tuyến nhánh đều bình an."
+        }
+      },
+      "body": {
+        "text": "BÁO CÁO TỔNG HỢP TUYẾN ĐÈO MÂY — 05:35 NGÀY 22/11/1998\n1. Tuyến chính: Chuyến tàu đêm số 04 đã dừng an toàn tại Ga Đá Trắng; toàn bộ 7 cán bộ đội khảo sát Kỹ sư Nguyễn Lan Anh bình an (02:10 sườn Ta-luy Tây chỉ sạt nhẹ, không thiệt hại).\n2. Khởi tố & Minh oan: Đã khởi tố, bắt tạm giam nguyên Phó Ban Hoàng Văn Khải; hủy lệnh tạm giữ lái tàu Trần Hùng; chuyển hồ sơ tái thẩm minh oan cựu gác ghi Ông Ba Tín. Đội kỹ thuật tiến hành khai quật xác Toa số 07 ở độ sâu 12m làm vật chứng.\n3. Nhánh Xóm Rừng: Hồi 05:25 rạng sáng 22/11, Trạm Gác Đèo Mây (⊕) nhận lệnh mở khóa ghi độc lập tách luồng thành công cho đoàn tàu tiếp tế số 06 vào thẳng ga nhánh Xóm Rừng, bàn giao đủ dầu hỏa sưởi và gạo cho 30 hộ công nhân cùng khu nội trú 18 cháu nhỏ."
+      }
+    },
+    {
+      "id": "c2_d4_letter_personal_a",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "future",
+      "townId": "deo_may",
+      "appearIf": {
+        "allFlagsFalse": [
+          "train04_warned",
+          "khai_exposed"
+        ]
+      },
+      "exterior": {
+        "senderName": "Tòa Án Nhân Dân Tỉnh (Trích lục)",
+        "recipientName": "Hồ sơ Lưu trữ Trạm Liên Huyện",
+        "addressText": "Ga Xép Đèo Mây",
+        "postmarkYear": 2003,
+        "stampNote": "Trích lục bản án giấy trắng dày (2003), bên lề có dòng bút chì mờ."
+      },
+      "body": {
+        "text": "TRÍCH LỤC BẢN ÁN (2003): Tuyên phạt bị cáo Trần Hùng 12 năm tù giam về tội cố ý phá hoại an toàn đường sắt dựa trên cờ-lê dính bùn đỏ và bản vẽ tay.\n(Dòng bút chì mảnh bên lề của đồng nghiệp sống sót duy nhất): 'Chín năm trước họ kết án ông Ba Tín ngủ gật, năm nay lại kết án thằng Hùng phá ray — chỉ có chiếc đồng hồ ở hiên ga Đèo Mây là chưa một ai mở mặt kính ra xem.'"
+      }
+    },
+    {
+      "id": "c2_d4_letter_personal_b",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "future",
+      "townId": "xom_rung",
+      "appearIf": {
+        "allFlagsTrue": [
+          "train04_warned"
+        ],
+        "allFlagsFalse": [
+          "xom_rung_supplied"
+        ]
+      },
+      "exterior": {
+        "senderName": "Cô giáo Thảo (Xóm Rừng)",
+        "recipientName": "Người gác đêm Trạm Liên Huyện",
+        "addressText": "Khu Nội Trú Xóm Rừng",
+        "postmarkYear": 2003,
+        "stampNote": "Mặt giấy thấm vệt dầu hỏa cạn và nước mắt nhòe mực."
+      },
+      "body": {
+        "text": "Hôm nay trời nắng lên rồi, xe cứu hộ cũng vừa thông được đoạn đường đất vào Xóm Rừng — nhưng muộn mất một đêm. Sáng 22/11 năm ấy, khi người ta mở cửa phòng nội trú, bình dầu sưởi đã khô cong. Thằng bé Mít và ba cháu nhỏ lớp một không còn thở nữa. Trên đèo người ta nói may mà đêm ấy kịp dừng chuyến tàu 04... giá như họ mở được cái chốt ghi ở Trạm Gác sớm hơn một tiếng đồng hồ."
+      }
+    },
+    {
+      "id": "c2_d4_letter_personal_c",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "deo_may",
+      "appearIf": {
+        "allFlagsTrue": [
+          "khai_exposed"
+        ],
+        "allFlagsFalse": [
+          "train04_warned"
+        ]
+      },
+      "exterior": {
+        "senderName": "Tòa Án & Viện Kiểm Sát (Tái thẩm)",
+        "recipientName": "Cựu gác ghi Ông Ba Tín & Trần Hùng",
+        "addressText": "Thị trấn Đá Trắng — Đèo Mây",
+        "postmarkYear": 1999,
+        "stampNote": "Bản sao Quyết định Minh oan năm 1999, góc dưới có dòng viết tay run rẩy của Ông Ba Tín."
+      },
+      "body": {
+        "text": "QUYẾT ĐỊNH TÁI THẨM (1999): Đình chỉ điều tra vô điều kiện đối với lái tàu Trần Hùng và tuyên bố minh oan hoàn toàn cho cựu nhân viên gác ghi Ông Ba Tín sau chín năm mang án oan ngủ gật.\n(Ghi chú tay run rẩy của Ông Ba Tín ở góc giấy): 'Cuối cùng người ta cũng tin tôi không ngủ gật đêm năm tám chín... chỉ tiếc cho cô kỹ sư trẻ dưới chân ta-luy không kịp nghe thấy tờ giấy này.'"
+      }
+    },
+    {
+      "id": "c2_d4_letter_personal_d",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "future",
+      "townId": "xom_rung",
+      "appearIf": {
+        "allFlagsTrue": [
+          "train04_warned",
+          "khai_exposed",
+          "xom_rung_supplied"
+        ]
+      },
+      "exterior": {
+        "senderName": "Kỹ sư Nguyễn Lan Anh & Cô giáo Thảo",
+        "recipientName": "Người trực ca đêm Trạm Liên Huyện",
+        "addressText": "Nhà ga mới dưới chân Đèo Mây",
+        "postmarkYear": 2003,
+        "stampNote": "Giấy trắng dày in laser tháng 12/2003 khô ráo hoàn toàn, không còn vết cháy xém hay mùi dầu hỏa khét — chỉ thoảng mùi trà mạn ấm và giấy vở học trò mới."
+      },
+      "body": {
+        "text": "Gửi người trực ca đêm Trạm Bưu Điện Liên Huyện — Tháng 12/2003,\nTôi là Nguyễn Lan Anh, cùng cô giáo Thảo viết những dòng này tại nhà ga mới xây dưới chân Đèo Mây. Đường hầm xuyên Đèo Mây đã thông tuyến tròn hai năm sau khi người ta dọn sạch xác toa hàng cũ năm tám chín dưới chân ta-luy Tây. Ông Ba Tín được khôi phục hoàn toàn danh dự, về sống cùng gia đình chú Trần Hùng ở đầu thị trấn, chiều nào cũng ngồi uống trà trước hiên.\nCòn trên Xóm Rừng, chuyến tàu tiếp tế số 06 sáng sớm 22/11 năm ấy đã cứu sống tất cả mười tám đứa trẻ nội trú. Thằng bé Mít — đứa sốt rét nặng nhất đêm bốn độ hôm đó — năm nay đã lên lớp sáu rồi. Chiều nào tan học, nó cũng chạy ra đứng cạnh hàng rào Trạm Gác Đèo Mây, vẫy tay nhìn Chuyến tàu đêm số 04 chạy qua đúng giờ từng phút một. Cảm ơn anh vì đã không đi theo đúng quy trình đêm hôm đó.",
+        "attachmentImage": "Model_Props 2D/c2_d4_deo_may_2003_peace.jpg",
+        "attachmentCaption": "Bức thư tháng 12/2003 khô ráo hoàn toàn, thoảng mùi trà mạn ấm và giấy vở học trò mới."
+      }
+    },
+    {
+      "id": "c2_d4_payroll_summary",
+      "day": 4,
+      "itemType": "flyer",
+      "era": "present",
+      "townId": "deo_may",
+      "isPersonalMail": true,
+      "exterior": {
+        "senderName": "Kế toán Bưu Cục Liên Huyện",
+        "recipientName": "Nhân viên Trực Ca Đêm",
+        "addressText": "Phòng Trực Ban — Đợt Ca 19–22/11",
+        "postmarkYear": 1998,
+        "stampNote": "Phiếu quyết toán lương đợt ca đêm (19/11 – 22/11/1998) kẹp cùng biên nhận bưu phiếu gửi tiền về quê."
+      },
+      "body": {
+        "text": "PHIẾU QUYẾT TOÁN LƯƠNG ĐỢT CA ĐÊM (19/11 – 22/11/1998)\n• Tổng lương trực ca cố định (4 ca × 35.000đ): +{totalPay}\n• Chi phí than sưởi đã đốt ({coalNights}/4 đêm): -{totalHeat}\n• Tổng phạt chuyển hướng nghiệp vụ (Re-routing): -{totalPenalty}\n• Trích chuyển bưu phiếu về quê cho Chị Mai & Bé An: {familySent} / 40.000đ\n• Số dư tạm tính cuối đợt ca: {balance}{financeNote}"
+      }
+    },
+    {
+      "id": "c2_d4_family_epilogue",
+      "day": 4,
+      "itemType": "postcard",
+      "era": "present",
+      "townId": "deo_may",
+      "isFamilyMail": true,
+      "isPersonalMail": true,
+      "exterior": {
+        "senderName": "Chị Mai (Hồi đáp bưu phiếu sáng 22/11)",
+        "recipientName": "Anh (Trạm Bưu Điện Liên Huyện)",
+        "addressText": "Gửi kèm biên nhận chuyển tiền về quê",
+        "postmarkYear": 1998,
+        "stampNote": "Mảnh thư tay quen thuộc của chị Mai kẹp ngay sau Phiếu Quyết Toán (Cất vào Túi Cá Nhân)."
+      },
+      "body": {
+        "text": "{familyEpilogueNote}"
+      }
+    },
+    {
+      "id": "c2_d4_post_epilogue",
+      "day": 4,
+      "itemType": "envelope",
+      "era": "past",
+      "townId": "tuyen_tinh",
+      "freeOpen": true,
+      "exterior": {
+        "senderName": "Trạm Hải Đăng Mũi Đá Đen",
+        "recipientName": "Người trực ca đêm Trạm Liên Huyện",
+        "addressText": "Mũi Đá Đen — Tuyến Ngoại Ga / Biển Đông",
+        "postmarkYear": 1986,
+        "stampNote": "Phong bì giấy dày màu xanh xám kết tinh hạt muối biển trắng mịn dọc mép keo, mùi dầu đèn hải đăng và rong biển khô — con dấu mực xanh hình chiếc mỏ neo gãy: TRẠM HẢI ĐĂNG MŨI ĐÁ ĐEN (09/1986).",
+        "xrayObject": {
+          "shapeId": "ledger_page",
+          "hintText": "Bóng mờ cuộn giấy nhật ký trực đèn hải đăng thấm muối biển."
+        }
+      },
+      "body": {
+        "text": "TRẠM HẢI ĐĂNG MŨI ĐÁ ĐEN — THÁNG 09/1986\n(Dòng chữ mực tàu đen sắc lạnh viết tay ngay mặt sau bì thư, không cần hơ hơi nước):\n\"Đêm 25 này, ngọn đèn Hải đăng Mũi Đá Đen sẽ tắt đúng mười bảy phút trước khi con tàu khách rẽ vào luồng đá ngầm — nếu anh không tìm ra ai đã tráo cuộn nhật ký trực đèn năm 1986 trong bao thư tối mai.\"\n(Hết Chương 2 — Hẹn gặp ở Chương 3: Trạm Hải Đăng Mũi Đá Đen.)",
+        "attachmentImage": "Model_Props 2D/c2_d4_teaser_mui_da_den_1986.jpg",
+        "attachmentCaption": "Phong bì giấy xanh xám thấm muối biển kết tinh mang dấu mỏ neo gãy — 06:30 sáng 22/11/1998."
+      }
     }
   ],
   "pinboard": {

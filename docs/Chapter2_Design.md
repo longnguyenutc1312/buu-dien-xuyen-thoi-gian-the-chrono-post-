@@ -2,7 +2,7 @@
 
 > **Bối cảnh:** Trạm Bưu Điện Liên Huyện — Ca trực đêm (19/11/1998 – 22/11/1998)  
 > **Thị trấn chính:** Ga Xép Đèo Mây *(phụ: Xóm Rừng — Lâm Trường Cũ tạo hiệu ứng Butterfly Guilt; gia đình nhân vật chính: chị Mai & bé An)*  
-> **Trạng thái hiện tại:** Đã hoàn thiện **Đêm 1, Đêm 2 & Đêm 3 (`totalDays: 3`)** trong [data/chapter2_deo_may.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/chapter2_deo_may.json) (33 bưu phẩm JSON: 11 bưu phẩm Đêm 1 + 11 bưu phẩm Đêm 2 + 11 bưu phẩm Đêm 3), **4/4 Bẫy Bản đồ** trên bản đồ sạch [ban_do_deo_may_1998.jpg](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/Model_Props%202D/gemini-watermark-removed-5-images/ban_do_deo_may_1998.jpg), **3/3 Cụm Pinboard** đã giải mã được kèm hiệu ứng gạch đỏ dòng thời gian (`invalidatedByFlag`), đồng bộ thông báo chuyển chương với Chương 1 (`Chương 1: Khu Mỏ Cũ` ↔ `Chương 2: Chuyến Tàu Đêm Số 04`), và âm thanh còi tàu 3 nhịp (`_playTrainWhistle()`); Đêm 4 đang tiếp tục triển khai theo [MASTER RULEBOOK.txt](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/C%E1%BB%91t%20truy%E1%BB%87n/MASTER%20RULEBOOK.txt).
+> **Trạng thái hiện tại:** Đã hoàn thiện **trọn vẹn 4 Đêm (`totalDays: 4`)** trong [data/chapter2_deo_may.json](file:///D:/B%C6%B0u%20%C4%90i%E1%BB%87n%20Xuy%C3%AAn%20Th%E1%BB%9Di%20Gian/data/chapter2_deo_may.json) (45 bưu phẩm JSON: 11 Đêm 1 + 11 Đêm 2 + 11 Đêm 3 + 12 Đêm 4 cho Hồ sơ Tổng kết 4 mảnh, 4 Kết cục & Teaser Chương 3), **4/4 Bẫy Bản đồ** trên bản đồ sạch [ban_do_deo_may_1998.jpg](file:///D:/Bưu Điện Xuyên Thời Gian/Model_Props 2D/gemini-watermark-removed-5-images/ban_do_deo_may_1998.jpg), **3/3 Cụm Pinboard** kèm hiệu ứng gạch đỏ dòng thời gian (`invalidatedByFlag`), đồng bộ thông báo chuyển chương với Chương 1 (`Chương 1: Khu Mỏ Cũ` ↔ `Chương 2: Chuyến Tàu Đêm Số 04`), và âm thanh còi tàu 3 nhịp (`_playTrainWhistle()`).
 
 ---
 
@@ -84,7 +84,12 @@
 
 ---
 
-## 6. Lộ trình tiếp theo (Đêm 4)
-1. **Đêm 4 (`22/11/1998`):** Hồ sơ Tổng kết 4 mảnh, 4 kết cục Chương 2 (`resolveChapterEnding("chapter_2")`) và teaser Chương 3.
+## 6. Đêm 4 (`22/11/1998` — Hồ sơ Tổng kết 4 mảnh & 4 Kết cục)
+1. **Đêm 4 (`05:45 – 06:30` rạng sáng `22/11/1998`, 12 bưu phẩm trong JSON, mỗi nhánh hiển thị 5 lá miễn phí hơi nước `freeOpen: true`):**
+   - **Mảnh 1 (Công văn rạng sáng 22/11):** `c2_d4_env_ending_a`, `c2_d4_env_ending_b_escape`, `c2_d4_env_ending_b_sealed`, `c2_d4_env_ending_c`, `c2_d4_env_ending_d`.
+   - **Mảnh 2 (Thư hậu quả `1999 / 2003`):** `c2_d4_letter_personal_a`, `c2_d4_letter_personal_b`, `c2_d4_letter_personal_c`, `c2_d4_letter_personal_d` (kèm ảnh `c2_d4_deo_may_2003_peace.jpg`).
+   - **Mảnh 3 (Quyết toán & Gia đình):** `c2_d4_payroll_summary` & `c2_d4_family_epilogue` (hồi đáp động theo mốc `40.000đ` cho bé An qua `resolveFamilyOutcome(..., "chapter_2")`).
+   - **Mảnh 4 (Teaser Chương 3):** `c2_d4_post_epilogue` — Phong bì thấm muối biển & dấu mỏ neo gãy của **Trạm Hải Đăng Mũi Đá Đen (09/1986)** (kèm ảnh `c2_d4_teaser_mui_da_den_1986.jpg`).
+2. **4 Kết cục (`resolveChapter2Ending`):** `ending_a` (*Vùi Lấp Dưới Chân Ta-luy*), `ending_b` (*Cái Giá Của Đường Ray Đơn — Butterfly Guilt*), `ending_c` (*Công Lý Dưới Lớp Đất Sạt*), `ending_d` (*Ngã Rẽ Trong Sương Muối — True Ending*).
 
 > **Cập nhật hệ thống UX (2026-12-11):** Chương 2 kế thừa đồng bộ toàn bộ nâng cấp UX mới — đường ray dẫn dắt 4 lá đầu Đêm 1 (`c2_d1_ticket_intro` → `c2_d1_family_mai` → `c2_d1_postcard_passenger_1989` → `c2_d1_env_manifest_1989`), phân tầng mở tính năng (`mc_c2_d1_bag_time` soi ra `01:20` mở khóa Bản Đồ ngay Đêm 1; Nhãn Chuyển Hướng mở ở Đêm 2 sau khi đọc thư; Pinboard mở khi có cặp Quá khứ – Tương lai), HUD gắn nhãn chữ đầy đủ, cảnh báo mềm trước khi giao thư chưa kiểm tra/chuyển hướng, Bản Đồ 2 chế độ đối xứng kèm trích dẫn `evidenceRefs` cho cả 3 bẫy, Pinboard chọn Hồ sơ trước (giữ 2 ô đúng khi `partialMatch`), kính lúp `position: fixed` chuẩn xác trên thư dài và Sổ Chi Tiêu có tóm tắt kinh tế.

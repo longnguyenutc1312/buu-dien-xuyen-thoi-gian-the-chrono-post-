@@ -39,22 +39,30 @@ function devTriggerEnding(presetId) {
   const maxD = typeof getTotalDays === "function" ? getTotalDays() : 4;
 
   if (state.chapterId === "chapter_2") {
-    if (presetId === "c2_true") {
+    if (presetId === "ending_d" || presetId === "c2_true") {
       state.flags.train04_warned = true;
       state.flags.khai_exposed = true;
       state.flags.xom_rung_supplied = true;
-      state.money = 40;
+      state.money = 55;
       state.familyFundSaved = 40;
-    } else if (presetId === "c2_butterfly") {
+    } else if (presetId === "ending_b" || presetId === "c2_butterfly") {
       state.flags.train04_warned = true;
       state.flags.khai_exposed = false;
       state.flags.xom_rung_supplied = false;
       state.money = 30;
+      state.familyFundSaved = 30;
+    } else if (presetId === "ending_c") {
+      state.flags.train04_warned = false;
+      state.flags.khai_exposed = true;
+      state.flags.xom_rung_supplied = false;
+      state.money = 25;
+      state.familyFundSaved = 25;
     } else {
       state.flags.train04_warned = false;
       state.flags.khai_exposed = false;
       state.flags.xom_rung_supplied = false;
       state.money = 35;
+      state.familyFundSaved = 35;
     }
   } else {
     state.flags.dam_warned = presetId === "ending_b" || presetId === "ending_d";
@@ -128,9 +136,10 @@ function renderDevPanel() {
   const endingBtns =
     state.chapterId === "chapter_2"
       ? `
-        <button type="button" class="dev-btn dev-btn-bad" onclick="devTriggerEnding('c2_default')">Kết Đêm 3 (Chưa can thiệp)</button>
-        <button type="button" class="dev-btn dev-btn-warn" onclick="devTriggerEnding('c2_butterfly')">Kết Đêm 3 (Butterfly Guilt)</button>
-        <button type="button" class="dev-btn dev-btn-good" onclick="devTriggerEnding('c2_true')">Kết Đêm 3 (Đủ 3 cờ · True)</button>
+        <button type="button" class="dev-btn dev-btn-bad" onclick="devTriggerEnding('ending_a')">Ending A (Vùi lấp Ta-luy)</button>
+        <button type="button" class="dev-btn dev-btn-warn" onclick="devTriggerEnding('ending_b')">Ending B (Butterfly Xóm Rừng)</button>
+        <button type="button" class="dev-btn dev-btn-info" onclick="devTriggerEnding('ending_c')">Ending C (Công lý muộn)</button>
+        <button type="button" class="dev-btn dev-btn-good" onclick="devTriggerEnding('ending_d')">Ending D (True End · Đèo Mây)</button>
       `
       : `
         <button type="button" class="dev-btn dev-btn-bad" onclick="devTriggerEnding('ending_a')">Ending A (Đập vỡ)</button>

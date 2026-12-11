@@ -406,7 +406,16 @@ function getSensoryMotif(dayNum, money, coldTonight) {
     3: "Gió bão giật mạnh trên mái tôn, tiếng rì rầm từ phía đập vọng về mỗi lúc một rõ.",
     4: "02:15 cận kề — mưa xối xả, hơi lạnh thấm qua từng kẽ ngón tay."
   };
-  const base = customNotes[String(dayNum)] || dayNotes[dayNum] || dayNotes[1];
+  let base = customNotes[String(dayNum)] || dayNotes[dayNum] || dayNotes[1];
+  if (state.chapterId === "chapter_2" && dayNum === 4) {
+    if (!state.flags.train04_warned) {
+      base = "01:40 — Một tiếng rầm trầm đục vọng dài từ hướng Vách Ta-luy Tây rồi im bặt. 05:45 sáng, ánh xám bạc hắt qua kính phủ sương; xe thư sớm thả xấp hồ sơ tổng kết xuống khay.";
+    } else if (state.flags.xom_rung_supplied) {
+      base = "01:40 — Không có tiếng đất đá đổ sập. Gần 05:00 sáng, một hồi còi tàu dài, đều và ấm vang từ Trạm Gác Đèo Mây (⊕) tiến về Xóm Rừng; 05:45 xe thư sớm thả hồ sơ tổng kết xuống khay.";
+    } else {
+      base = "01:40 — Không có tiếng sạt lở từ Ta-luy Tây, nhưng suốt bốn tiếng rạng sáng phía ngõ cụt Xóm Rừng im ắng lạ thường, không một hồi còi tàu tiếp tế.";
+    }
+  }
   if (coldTonight || money < 0) {
     return `${base} [Tắt lò than: hơi thở bốc khói, kính lúp rung nhẹ, dấu mộc đóng lệch góc]`;
   }
@@ -448,7 +457,7 @@ function updateMusicMood() {
   }
   const m = state.activeMail;
   if (m) {
-    if (m.isFamilyMail) {
+    if (m.isFamilyMail || m.id === "c2_d4_env_ending_d" || m.id === "c2_d4_letter_personal_d") {
       audioSynth.setMood("warm_family");
       return;
     }
@@ -588,6 +597,13 @@ function startDay(dayNum) {
   resetToolOutputs();
   renderAll();
   if (state.coldTonight && audioSynth) audioSynth.playStinger("cold_shiver");
+  if (state.chapterId === "chapter_2" && dayNum === 4 && audioSynth) {
+    if (!state.flags.train04_warned) {
+      audioSynth.playStinger("danger_reveal");
+    } else if (state.flags.xom_rung_supplied) {
+      audioSynth.playStinger("train_whistle");
+    }
+  }
   updateMusicMood();
 }
 
@@ -1335,7 +1351,7 @@ function renderAll() {
 
     document.getElementById("mail-body-box").classList.toggle("hidden", !m._opened);
     let bodyText = m.body.text;
-    if (m.id === "d4_payroll_summary" || m.id === "d4_family_epilogue") {
+    if (m.id === "d4_payroll_summary" || m.id === "d4_family_epilogue" || m.id === "c2_d4_payroll_summary" || m.id === "c2_d4_family_epilogue") {
       const shiftPay = eco.dailyShiftPay != null ? eco.dailyShiftPay : 35;
       const coalCost = eco.dailyHeatingCost != null ? eco.dailyHeatingCost : 20;
       const totalPay = 4 * shiftPay;
@@ -1343,8 +1359,8 @@ function renderAll() {
       const totalPenalty = state.totalReroutePenalty + state.dayStats.reroutePenalty;
       const projectedBalance = state.money + shiftPay - state.dayStats.reroutePenalty;
       const projectedFamily = Math.min(familyGoal, Math.max(0, projectedBalance));
-      const famOutcome = ChronoEngine.resolveFamilyOutcome(projectedFamily, familyGoal);
-      if (m.id === "d4_payroll_summary") {
+      const famOutcome = ChronoEngine.resolveFamilyOutcome(projectedFamily, familyGoal, state.chapterId);
+      if (m.id === "d4_payroll_summary" || m.id === "c2_d4_payroll_summary") {
         const note =
           state.coldNightsCount > 0 || projectedBalance < 0
             ? ` (Đã tắt lò than ${state.coldNightsCount} đêm để dồn tiền.)`

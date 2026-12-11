@@ -176,7 +176,7 @@ assert.strictEqual(parsedSnap.chapterId, "chapter_1", "Legacy snapshot without c
 
 // 12. Chapter 2 (Ga Xep Deo May) Day 1, Day 2 & Day 3 tests
 const ch2Data = JSON.parse(fs.readFileSync(path.join(__dirname, "data/chapter2_deo_may.json"), "utf8"));
-assert.strictEqual(ch2Data.campaign.totalDays, 3, "Chapter 2 campaign.totalDays must be 3");
+assert.strictEqual(ch2Data.campaign.totalDays, 4, "Chapter 2 campaign.totalDays must be 4");
 const ch2Flags = { train04_warned: false, khai_exposed: false, xom_rung_supplied: false };
 const ch2Day1 = ChronoEngine.buildDaySack(ch2Data, 1, ch2Flags);
 assert.strictEqual(ch2Day1.length, 11, "Chapter 2 Day 1 must load 11 items (7 open/side + 3 sealed + ticket intro)");
@@ -311,34 +311,82 @@ assert(
   "c2_clue_xom_rung_2003_d3 must be invalidated when xom_rung_supplied is true"
 );
 
-const ch2EndingWarn = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true, khai_exposed: true }, 25, {
-  coldNights: 2,
-  familyFundSaved: 25,
-  familyGoal: 40,
-  nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
-});
-assert.strictEqual(ch2EndingWarn.id, "c2_day3_slice_complete", "Chapter 2 Day 3 ending must resolve cleanly");
-assert.strictEqual(ch2EndingWarn.tone, "warn", "Chapter 2 Day 3 ending must be warn when train04_warned && !xom_rung_supplied");
-assert(ch2EndingWarn.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 3 ending must warn about Butterfly Guilt when train04_warned && !xom_rung_supplied");
-
-const ch2EndingGood = ChronoEngine.resolveChapterEnding(
-  "chapter_2",
-  { train04_warned: true, khai_exposed: true, xom_rung_supplied: true },
-  40,
-  {
-    coldNights: 2,
-    familyFundSaved: 40,
-    familyGoal: 40,
-    nextChapterTeaser: ch2Data.campaign.nextChapterTeaser
-  }
+const ch2D4A = ChronoEngine.buildDaySack(ch2Data, 4, ch2Flags);
+assert.strictEqual(ch2D4A.length, 5, "Chapter 2 Day 4 Ending A must load 5 items");
+assert(
+  ["c2_d4_env_ending_a", "c2_d4_letter_personal_a", "c2_d4_payroll_summary", "c2_d4_family_epilogue", "c2_d4_post_epilogue"].every(
+    (id) => ch2D4A.some((l) => l.id === id)
+  ),
+  "Chapter 2 Day 4 Ending A must load all expected pieces"
 );
-assert.strictEqual(ch2EndingGood.id, "c2_day3_slice_complete", "Chapter 2 Day 3 good ending must resolve cleanly");
-assert.strictEqual(ch2EndingGood.tone, "good", "Chapter 2 Day 3 ending must be good when all 3 flags true");
-assert(!ch2EndingGood.financeNote.includes("BUTTERFLY GUILT"), "Chapter 2 Day 3 good ending must not warn about Butterfly Guilt");
 
-const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 3, day1GuidedStep: 4, openedLetterIds: ["c2_d1_ticket_intro"] });
-const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 3);
-assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2" && ch2Parsed.day === 3, "Chapter 2 Day 3 snapshot must preserve chapterId and day");
+const ch2D4BEscape = ChronoEngine.buildDaySack(ch2Data, 4, { ...ch2Flags, train04_warned: true });
+assert.strictEqual(ch2D4BEscape.length, 5, "Chapter 2 Day 4 Ending B (escape) must load 5 items");
+assert(
+  ch2D4BEscape.some((l) => l.id === "c2_d4_env_ending_b_escape") && ch2D4BEscape.some((l) => l.id === "c2_d4_letter_personal_b"),
+  "Chapter 2 Day 4 Ending B (escape) must include escape report and Co Thao letter"
+);
+
+const ch2D4BSealed = ChronoEngine.buildDaySack(ch2Data, 4, { ...ch2Flags, train04_warned: true, khai_exposed: true });
+assert.strictEqual(ch2D4BSealed.length, 5, "Chapter 2 Day 4 Ending B (sealed) must load 5 items");
+assert(
+  ch2D4BSealed.some((l) => l.id === "c2_d4_env_ending_b_sealed") && ch2D4BSealed.some((l) => l.id === "c2_d4_letter_personal_b"),
+  "Chapter 2 Day 4 Ending B (sealed) must include sealed report and Co Thao letter"
+);
+
+const ch2D4C = ChronoEngine.buildDaySack(ch2Data, 4, { ...ch2Flags, khai_exposed: true });
+assert.strictEqual(ch2D4C.length, 5, "Chapter 2 Day 4 Ending C must load 5 items");
+assert(
+  ch2D4C.some((l) => l.id === "c2_d4_env_ending_c") && ch2D4C.some((l) => l.id === "c2_d4_letter_personal_c"),
+  "Chapter 2 Day 4 Ending C must include arrest report and Ong Ba Tin exoneration"
+);
+
+const ch2D4D = ChronoEngine.buildDaySack(ch2Data, 4, { train04_warned: true, khai_exposed: true, xom_rung_supplied: true });
+assert.strictEqual(ch2D4D.length, 5, "Chapter 2 Day 4 Ending D must load 5 items");
+assert(
+  ["c2_d4_env_ending_d", "c2_d4_letter_personal_d", "c2_d4_payroll_summary", "c2_d4_family_epilogue", "c2_d4_post_epilogue"].every(
+    (id) => ch2D4D.some((l) => l.id === id)
+  ),
+  "Chapter 2 Day 4 Ending D must load True Ending dossier"
+);
+assert(
+  ch2Data.letters.filter((l) => l.day === 4 && l.itemType === "envelope").every((l) => l.freeOpen === true),
+  "All Chapter 2 Day 4 envelopes must have freeOpen: true"
+);
+
+const ch2EndA = ChronoEngine.resolveChapterEnding("chapter_2", ch2Flags, 50, { coldNights: 1, familyFundSaved: 40, familyGoal: 40 });
+assert.strictEqual(ch2EndA.id, "ending_a");
+assert.strictEqual(ch2EndA.tone, "bad");
+
+const ch2EndBEscape = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true }, 35, { coldNights: 2, familyFundSaved: 35, familyGoal: 40 });
+assert.strictEqual(ch2EndBEscape.id, "ending_b");
+assert.strictEqual(ch2EndBEscape.tone, "warn");
+assert(ch2EndBEscape.summary.includes("bỏ trốn"), "Ending B without khai_exposed must mention Khai escaping");
+
+const ch2EndBSealed = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, train04_warned: true, khai_exposed: true }, 25, { coldNights: 2, familyFundSaved: 25, familyGoal: 40 });
+assert.strictEqual(ch2EndBSealed.id, "ending_b");
+assert.strictEqual(ch2EndBSealed.tone, "warn");
+assert(ch2EndBSealed.summary.includes("niêm phong"), "Ending B with khai_exposed must mention 48h Kho Tinh seal");
+
+const ch2EndC = ChronoEngine.resolveChapterEnding("chapter_2", { ...ch2Flags, khai_exposed: true }, 40, { coldNights: 2, familyFundSaved: 40, familyGoal: 40 });
+assert.strictEqual(ch2EndC.id, "ending_c");
+assert.strictEqual(ch2EndC.tone, "info");
+
+const ch2EndD = ChronoEngine.resolveChapterEnding("chapter_2", { train04_warned: true, khai_exposed: true, xom_rung_supplied: true }, 55, { coldNights: 2, familyFundSaved: 40, familyGoal: 40 });
+assert.strictEqual(ch2EndD.id, "ending_d");
+assert.strictEqual(ch2EndD.tone, "good");
+assert(ch2EndD.financeNote.includes("áo len cho bé An"), "Chapter 2 Ending D financeNote must include family outcome");
+
+const ch2FamMet = ChronoEngine.resolveFamilyOutcome(40, 40, "chapter_2");
+assert.strictEqual(ch2FamMet.metGoal, true);
+assert(ch2FamMet.note.includes("nguệch ngoạc"), "Chapter 2 family outcome metGoal must mention shaky signature");
+const ch2FamMiss = ChronoEngine.resolveFamilyOutcome(25, 40, "chapter_2");
+assert.strictEqual(ch2FamMiss.metGoal, false);
+assert(ch2FamMiss.note.includes("tháo ra đan lại"), "Chapter 2 family outcome missed goal must mention re-knitting old sweater");
+
+const ch2Snap = ChronoEngine.createSaveSnapshot({ ...mockState, chapterId: "chapter_2", day: 4, day1GuidedStep: 4, openedLetterIds: ["c2_d1_ticket_intro"] });
+const ch2Parsed = ChronoEngine.parseSaveSnapshot(JSON.stringify(ch2Snap), 4);
+assert(ch2Parsed && ch2Parsed.chapterId === "chapter_2" && ch2Parsed.day === 4, "Chapter 2 Day 4 snapshot must preserve chapterId and day");
 assert.strictEqual(ch2Parsed.day1GuidedStep, 4, "Snapshot must preserve day1GuidedStep");
 assert.deepStrictEqual(ch2Parsed.openedLetterIds, ["c2_d1_ticket_intro"], "Snapshot must preserve openedLetterIds");
 assert(ChronoEngine.SAVE_FIELDS.includes("day1GuidedStep") && ChronoEngine.SAVE_FIELDS.includes("openedLetterIds"), "SAVE_FIELDS must include day1GuidedStep & openedLetterIds");

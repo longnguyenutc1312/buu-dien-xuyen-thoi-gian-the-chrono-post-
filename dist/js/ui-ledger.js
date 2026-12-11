@@ -24,7 +24,13 @@ const SHIFT_NEWS_BY_LETTER = {
   c2_d3_sos_xom_rung_1998: "Thư cầu cứu dầu sưởi khẩn của Cô giáo Thảo đã tới đầu mối Xóm Rừng.",
   c2_d3_red_alert_deomay_1998: "BÁO ĐỘNG ĐỎ: Tàu 04 lao vào sương mù Đèo Mây, điện báo Ga Xép đứt đoạn trước 01:40.",
   c2_d3_inspector_arrest_khai: "Thanh tra Đường sắt Trung ương hoàn tất bắt giữ Hoàng Văn Khải lúc 21:15 ngay tại chòi trực 1989.",
-  c2_d3_guard_log_escape: "Nhật ký Trạm Gác Đèo Mây ghi nhận Hoàng Văn Khải ôm lệnh khóa ghi trốn về tỉnh lúc 21:20."
+  c2_d3_guard_log_escape: "Nhật ký Trạm Gác Đèo Mây ghi nhận Hoàng Văn Khải ôm lệnh khóa ghi trốn về tỉnh lúc 21:20.",
+  c2_d4_env_ending_a: "Báo cáo khẩn xác nhận Vách Ta-luy Tây sạt lở lúc 01:40; Trần Hùng bị tạm giữ, Hoàng Văn Khải thoát tội.",
+  c2_d4_env_ending_b_escape: "Tàu 04 an toàn nhưng Khải trốn mang lệnh khóa ghi khiến đoàn tàu tiếp tế số 06 kẹt 48 giờ ngoài chân đèo.",
+  c2_d4_env_ending_b_sealed: "Tàu 04 an toàn và Khải bị bắt, nhưng chìa khóa bị niêm phong 48 giờ tại Kho Tỉnh khiến Xóm Rừng đứt nguồn dầu sưởi.",
+  c2_d4_env_ending_c: "Sạt lở Ta-luy Tây vẫn xảy ra lúc 01:40, nhưng Hoàng Văn Khải đã bị khởi tố và Trần Hùng – Ông Ba Tín được minh oan.",
+  c2_d4_env_ending_d: "Tổng hợp 05:35: Tàu 04 & đội Lan Anh an toàn, Khải bị khởi tố, Ông Ba Tín minh oan, tàu 06 đã vào thẳng Xóm Rừng lúc 05:25.",
+  c2_d4_post_epilogue: "Phong bì thấm muối biển mang dấu mỏ neo gãy của Trạm Hải Đăng Mũi Đá Đen (09/1986) đã chuyển vào hồ sơ mở Chương 3."
 };
 
 function getShiftReportNews(log) {
@@ -155,7 +161,7 @@ function updateLedgerPreview() {
       ${ending.financeNote ? `<div class="ending-finance">${ending.financeNote}</div>` : ""}
     `;
     endingBox.classList.remove("hidden");
-    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Chương 2 (Đêm 1–3)" : "Chơi lại Chương 1";
+    nextBtn.textContent = state.chapterId === "chapter_2" ? "Chơi lại Chương 2" : "Chơi lại Chương 1";
   } else {
     endingBox.classList.add("hidden");
     endingBox.innerHTML = "";
